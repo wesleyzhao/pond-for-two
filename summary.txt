@@ -1,0 +1,263 @@
+RESULT: PASS
+
+commit:     ad87b91b4590ccdde770606d6d0816ed77f6cfb8
+what:       snapshots
+run:        https://github.com/wesleyzhao/pond-for-two/actions/runs/50890776376 (number 1, attempt 1), job status when this was written: success
+runner:     macos26 20261215.0569.1, macOS 26.7.3, arm64
+Xcode:      Xcode 26.6 Build version 17F113 (/Applications/Xcode_26.6.app)
+XcodeGen:   Version: 2.49.1
+simulator:  iPhone 17 Pro, iOS 26.5 (8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F)
+schemes:    Pond PondSnapshots
+signing:    the simulator's default, ad hoc
+
+PHASES
+  prepare      66 s  exit 0
+  generate     13 s  exit 0
+  build       370 s  exit 0
+  boot        459 s  exit 0
+  test        807 s  exit 0
+  (the simulator boots while the build runs: its time is not added to the others)
+  the whole job so far: 1333 s
+
+TESTS
+  Executed 152 tests, with 0 failures (0 unexpected) in 733.164 (733.292) seconds
+  passed 152, failed 0, started and never finished 0
+  pictures the tests counted (POND_SNAPSHOT_COUNT): 150
+  still changing when taken: shell-join.png, caption-editor.png, caption-editor-empty.png, feed-no-album-link.png, search-suggestions.png, search-results.png, search-no-results.png, story.png, story-highlight.png, 03-ripple-prompt.png, 28-ripple-prompt-dark.png, ripple-prompt-on-time.png, ripple-prompt-large-text.png
+
+PICTURES
+  150 in png/, found through: the POND_SNAPSHOT_DIR line of the test log
+  01-feed-pond-button-attention.png             786x1704     768 KB
+  01-feed-pond-button.png                       786x1704     768 KB
+  02-switcher.png                               786x1704     430 KB
+  03-ripple-prompt.png                          786x1704     218 KB
+  04-ripple-waiting.png                         786x1704     304 KB
+  05-ripple-revealed.png                        786x1704     326 KB
+  06-ripple-history.png                         786x1704     300 KB
+  14-pond-settings-dark.png                     786x1704     252 KB
+  14-pond-settings.png                          786x1704     198 KB
+  15-welcome-dark.png                           786x1704     262 KB
+  15-welcome-large-type.png                     786x1704     284 KB
+  15-welcome.png                                786x1704     264 KB
+  16-switcher-dark.png                          786x1704     293 KB
+  17-ripple-revealed-dark.png                   786x1704     319 KB
+  20-ripple-before-moment.png                   786x1704     335 KB
+  21-ripple-sending.png                         786x1704     271 KB
+  22-ripple-missed.png                          786x1704     109 KB
+  28-ripple-prompt-dark.png                     786x1704     215 KB
+  29-ripple-waiting-dark.png                    786x1704     303 KB
+  35-ripple-camera.png                          786x1704     193 KB
+  36-ripple-camera-now-you.png                  786x1704     271 KB
+  37-ripple-review.png                          786x1704     279 KB
+  39-ripple-camera-denied.png                   786x1704      70 KB
+  41-pond-settings-more-dark.png                786x1704     319 KB
+  41-pond-settings-more.png                     786x1704     252 KB
+  42-ripple-solo.png                            786x1704     113 KB
+  44-profile-pond-button.png                    786x1704     761 KB
+  46-pond-settings-reordering-dark.png          786x1704     247 KB
+  46-pond-settings-reordering.png               786x1704     193 KB
+  activity-empty.png                            786x1704      69 KB
+  activity.png                                  786x1704     403 KB
+  caption-editor-empty.png                      786x1704      71 KB
+  caption-editor.png                            786x1704      77 KB
+  comments-dark.png                             786x1704     290 KB
+  comments-empty.png                            786x1704     262 KB
+  comments.png                                  786x1704     301 KB
+  deepend-coming-soon-dark.png                  786x1704      88 KB
+  deepend-coming-soon.png                       786x1704      90 KB
+  feed-caught-up.png                            786x1704     580 KB
+  feed-could-not-load.png                       786x1704      69 KB
+  feed-dark.png                                 786x1704     769 KB
+  feed-empty.png                                786x1704      67 KB
+  feed-from-the-start.png                       786x1704     817 KB
+  feed-latest.png                               786x1704    1014 KB
+  feed-loading.png                              786x1704      47 KB
+  feed-new-photos.png                           786x1704     774 KB
+  feed-no-album-dark.png                        786x1704      77 KB
+  feed-no-album-large-type.png                  786x1704     136 KB
+  feed-no-album-link-refused.png                786x1704      97 KB
+  feed-no-album-link.png                        786x1704      79 KB
+  feed-no-album.png                             786x1704      82 KB
+  feed-scrolled.png                             786x1704     819 KB
+  feed.png                                      786x1704     768 KB
+  gallery-bar-and-header-dark.png               786x1704     104 KB
+  gallery-bar-and-header.png                    786x1704     108 KB
+  gallery-buttons-dark.png                      786x1704     129 KB
+  gallery-buttons.png                           786x1704     132 KB
+  gallery-cards-dark.png                        786x1704     251 KB
+  gallery-cards.png                             786x1704     248 KB
+  gallery-chips-and-hearts-dark.png             786x1704     112 KB
+  gallery-chips-and-hearts.png                  786x1704     115 KB
+  gallery-notes-dark.png                        786x1704     188 KB
+  gallery-notes.png                             786x1704     195 KB
+  gallery-option-rows-dark.png                  786x1704     121 KB
+  gallery-option-rows.png                       786x1704     122 KB
+  gallery-pond-button-dark.png                  786x1704     222 KB
+  gallery-pond-button.png                       786x1704     228 KB
+  gallery-settings-rows-dark.png                786x1704     143 KB
+  gallery-settings-rows.png                     786x1704     137 KB
+  grocery-empty.png                             786x1704      57 KB
+  grocery-list.png                              786x1704      84 KB
+  paddle-coming-soon-dark.png                   786x1704      79 KB
+  paddle-coming-soon.png                        786x1704      83 KB
+  places-empty.png                              786x1704      74 KB
+  places-map-dark.png                           786x1704    1603 KB
+  places-map.png                                786x1704    1835 KB
+  places-place.png                              786x1704     402 KB
+  pond-settings-arranged.png                    786x1704     196 KB
+  pond-settings-diagnostics-dark.png            786x1704     123 KB
+  pond-settings-diagnostics-not-saved.png       786x1704     110 KB
+  pond-settings-diagnostics.png                 786x1704      78 KB
+  pond-settings-instaduck-dark.png              786x1704     211 KB
+  pond-settings-instaduck.png                   786x1704     158 KB
+  pond-settings-reordering-moved.png            786x1704     193 KB
+  pond-settings-reordering-update.png           786x1704     199 KB
+  pond-settings-time-zone-dark.png              786x1704     206 KB
+  pond-settings-time-zone-nothing-found.png     786x1704      66 KB
+  pond-settings-time-zone-search.png            786x1704      97 KB
+  pond-settings-time-zone-update-dark.png       786x1704     117 KB
+  pond-settings-time-zone-update.png            786x1704      79 KB
+  pond-settings-time-zone.png                   786x1704     147 KB
+  pond-settings-update.png                      786x1704     199 KB
+  profile-dark.png                              786x1704     760 KB
+  profile-edit.png                              786x1704     104 KB
+  profile-empty.png                             786x1704     127 KB
+  profile-posts.png                             786x1704     906 KB
+  profile.png                                   786x1704     761 KB
+  ripple-camera-front-failed.png                786x1704     261 KB
+  ripple-first-round.png                        786x1704      73 KB
+  ripple-from-the-shell-dark.png                786x1704      70 KB
+  ripple-from-the-shell.png                     786x1704      73 KB
+  ripple-history-first-month.png                786x1704      90 KB
+  ripple-history-full-month.png                 786x1704     333 KB
+  ripple-nobody-posted.png                      786x1704      95 KB
+  ripple-not-sent.png                           786x1704     280 KB
+  ripple-only-you.png                           786x1704     167 KB
+  ripple-prompt-large-text.png                  786x1704     198 KB
+  ripple-prompt-on-time.png                     786x1704     211 KB
+  ripple-sending-offline.png                    786x1704     253 KB
+  ripple-settings.png                           786x1704     116 KB
+  ripple-space-full.png                         786x1704     277 KB
+  search-dark.png                               786x1704    1320 KB
+  search-empty.png                              786x1704      69 KB
+  search-no-results.png                         786x1704     657 KB
+  search-results.png                            786x1704     754 KB
+  search-suggestions.png                        786x1704     832 KB
+  search-trip.png                               786x1704    1032 KB
+  search.png                                    786x1704    1319 KB
+  settings-dark.png                             786x1704     162 KB
+  settings-two-albums.png                       786x1704     176 KB
+  settings.png                                  786x1704     167 KB
+  shell-choose-member-chosen-dark.png           786x1704      87 KB
+  shell-choose-member-chosen.png                786x1704      91 KB
+  shell-choose-member-dark.png                  786x1704      83 KB
+  shell-choose-member-large-type.png            786x1704     134 KB
+  shell-choose-member.png                       786x1704      86 KB
+  shell-join-refused-dark.png                   786x1704      56 KB
+  shell-join-refused.png                        786x1704      63 KB
+  shell-join.png                                786x1704      48 KB
+  shell-launch.png                              786x1704      26 KB
+  shell-new-space-filled-dark.png               786x1704      61 KB
+  shell-new-space-filled.png                    786x1704      66 KB
+  shell-new-space-large-type.png                786x1704     109 KB
+  shell-new-space.png                           786x1704      62 KB
+  shell-unreachable.png                         786x1704      50 KB
+  shell-welcome-from-choose-member.png          786x1704     258 KB
+  shell-welcome-invite-stopped.png              786x1704     270 KB
+  story-highlight.png                           786x1704    1119 KB
+  story.png                                     786x1704     749 KB
+  switcher-arranged.png                         786x1704     388 KB
+  switcher-design-dark.png                      786x1704     284 KB
+  switcher-design.png                           786x1704     398 KB
+  switcher-from-ripple.png                      786x1704     396 KB
+  switcher-no-anniversary.png                   786x1704     440 KB
+  switcher-one-tile.png                         786x1704     487 KB
+  switcher-ripple-your-turn-dark.png            786x1704     294 KB
+  switcher-ripple-your-turn.png                 786x1704     435 KB
+  switcher-three-tiles.png                      786x1704     374 KB
+  switcher-update-dark.png                      786x1704     286 KB
+  switcher-update.png                           786x1704     419 KB
+
+WARNINGS OF THE BUILD (6 different)
+  ios/Pond/MiniApps/Daily/RippleCamera.swift:77:13: warning: capture of 'session' with non-Sendable type 'AVCaptureSession' in a '@Sendable' closure
+  ios/Pond/MiniApps/Daily/RippleCamera.swift:1:1: warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'AVFoundation'
+  ios/Pond/MiniApps/Daily/RippleCamera.swift:89:42: warning: capture of 'output' with non-Sendable type 'AVCapturePhotoOutput' in a '@Sendable' closure
+  ios/Pond/MiniApps/Daily/RippleCamera.swift:104:16: warning: capture of 'session' with non-Sendable type 'AVCaptureSession' in a '@Sendable' closure
+  ios/Pond/MiniApps/Daily/RippleCamera.swift:139:40: warning: capture of 'output' with non-Sendable type 'AVCapturePhotoOutput' in a '@Sendable' closure
+  ios/PondSnapshotTests/Cases/RippleSnapshots.swift:229:59: warning: main actor-isolated static property 'today' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+
+LAST 60 LINES OF logs/test.log
+  2026-12-21 20:43:33.503580+0000 Pond[14366:44984] POND_SNAPSHOT ripple-nobody-posted.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_ripple_nobody_posted]' passed (9.546 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_35_ripple_camera]' started.
+  2026-12-21 20:43:33.594504+0000 Pond[14366:44984] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+  2026-12-21 20:43:33.595678+0000 Pond[14366:44984] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+  2026-12-21 20:43:33.596539+0000 Pond[14366:44984] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+  2026-12-21 20:43:33.596851+0000 Pond[14366:44984] [] (Fig) signalled err=-12710 at <>:601
+  2026-12-21 20:43:33.597564+0000 Pond[14366:44984] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+  2026-12-21 20:43:33.597752+0000 Pond[14366:44984] [] (Fig) signalled err=-12710 at <>:601
+  2026-12-21 20:43:33.598206+0000 Pond[14366:44984] [] <<<< FormatDescription >>>> signalled err=-12710 at <>:1002
+  2026-12-21 20:43:33.598389+0000 Pond[14366:44984] [] (Fig) signalled err=-12710 at <>:601
+  2026-12-21 20:43:33.598529+0000 Pond[14366:44984] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+  2026-12-21 20:43:33.598615+0000 Pond[14366:44984] [] <<<< FigCaptureSourceSimulator >>>> signalled err=-12784 at <>:259
+  2026-12-21 20:43:42.667693+0000 Pond[14366:44984] POND_SNAPSHOT 35-ripple-camera.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_35_ripple_camera]' passed (9.156 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_36_ripple_camera_now_you]' started.
+  2026-12-21 20:43:51.478844+0000 Pond[14366:44984] POND_SNAPSHOT 36-ripple-camera-now-you.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_36_ripple_camera_now_you]' passed (8.811 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_37_ripple_review]' started.
+  2026-12-21 20:44:00.938498+0000 Pond[14366:44984] POND_SNAPSHOT 37-ripple-review.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_37_ripple_review]' passed (9.459 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_ripple_camera_front_failed]' started.
+  2026-12-21 20:44:09.862303+0000 Pond[14366:44984] POND_SNAPSHOT ripple-camera-front-failed.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_ripple_camera_front_failed]' passed (8.921 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_39_ripple_camera_denied]' started.
+  2026-12-21 20:44:18.941450+0000 Pond[14366:44984] POND_SNAPSHOT 39-ripple-camera-denied.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_39_ripple_camera_denied]' passed (9.076 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_42_ripple_solo]' started.
+  2026-12-21 20:44:21.816092+0000 Pond[14366:44984] POND_SNAPSHOT 42-ripple-solo.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_42_ripple_solo]' passed (2.873 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_ripple_first_round]' started.
+  2026-12-21 20:44:24.607678+0000 Pond[14366:44984] POND_SNAPSHOT ripple-first-round.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_ripple_first_round]' passed (2.793 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_switcher_ripple_your_turn]' started.
+  2026-12-21 20:44:34.741171+0000 Pond[14366:44984] POND_SNAPSHOT switcher-ripple-your-turn.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_switcher_ripple_your_turn]' passed (10.133 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_switcher_ripple_your_turn_dark]' started.
+  2026-12-21 20:44:44.814097+0000 Pond[14366:44984] POND_SNAPSHOT switcher-ripple-your-turn-dark.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_switcher_ripple_your_turn_dark]' passed (10.080 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_ripple_settings]' started.
+  2026-12-21 20:44:47.667614+0000 Pond[14366:44984] POND_SNAPSHOT ripple-settings.png settled
+  Test Case '-[PondSnapshotTests.PondSnapshotTests test_ripple_settings]' passed (2.844 seconds).
+  Test Case '-[PondSnapshotTests.PondSnapshotTests testZZEveryRegisteredSnapshotWasWritten]' started.
+  2026-12-21 20:44:47.682218+0000 Pond[14366:44984] POND_SNAPSHOT_COUNT=150
+  Test Case '-[PondSnapshotTests.PondSnapshotTests testZZEveryRegisteredSnapshotWasWritten]' passed (0.007 seconds).
+  Test Suite 'PondSnapshotTests' passed at 2026-12-21 20:44:47.684.
+  Executed 152 tests, with 0 failures (0 unexpected) in 733.164 (733.290) seconds
+  Test Suite 'PondSnapshotTests.xctest' passed at 2026-12-21 20:44:47.684.
+  Executed 152 tests, with 0 failures (0 unexpected) in 733.164 (733.291) seconds
+  Test Suite 'All tests' passed at 2026-12-21 20:44:47.685.
+  Executed 152 tests, with 0 failures (0 unexpected) in 733.164 (733.292) seconds
+  2026-12-21 20:44:49.691 xcodebuild[12176:39028] [MT] IDETestOperationsObserverDebug: 790.923 elapsed -- Testing started completed.
+  2026-12-21 20:44:49.691 xcodebuild[12176:39028] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+  2026-12-21 20:44:49.691 xcodebuild[12176:39028] [MT] IDETestOperationsObserverDebug: 790.923 sec, +790.923 sec -- end
+  
+  Test session results, code coverage, and logs:
+  <workspace>/derived/Logs/Test/Test-PondSnapshots-2026.12.21_20-31-33-+0000.xcresult
+  
+  ** TEST EXECUTE SUCCEEDED **
+  
+
+FILES
+  summary.txt
+  SHA256SUMS (of png/; check with: shasum -a 256 -c SHA256SUMS)
+  png/ (150 pictures)
+  logs/boot.log.gz
+  logs/brew.log.gz
+  logs/build.log.gz
+  logs/pick.log.gz
+  logs/simctl.log.gz
+  logs/simulators.json.gz
+  logs/test.log.gz
+  logs/xcode-version.txt.gz
+  logs/xcodegen.log.gz
