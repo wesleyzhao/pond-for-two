@@ -1,7 +1,7 @@
 #!/bin/bash
-# Builds the app in this repository and sends it to TestFlight, on a Mac of your own, which costs
-# nothing. There is one other way a build of this app reaches Apple, and it runs this same script:
-# .github/workflows/testflight.yml, started by hand, on one of GitHub's Macs, which costs money.
+# Builds the app in this repository and sends it to TestFlight, on a Mac of your own. There is one
+# other way a build of this app reaches Apple, and it runs this same script:
+# .github/workflows/testflight.yml, started by hand, on one of GitHub's Macs.
 #
 #   scripts/testflight_local.sh --work <the setup helper's work folder>
 #   ASC_KEY_ID=... ASC_ISSUER_ID=... APPLE_TEAM_ID=... scripts/testflight_local.sh

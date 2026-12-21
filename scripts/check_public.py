@@ -50,6 +50,8 @@ Standard library only.
 """
 
 import argparse
+import bisect
+import itertools
 import os
 import re
 import subprocess
@@ -302,22 +304,127 @@ WHOLE_TEXT_RULES = [
 ]
 
 
+def _words(*words):
+    """Where in a text any of these words is (case as written)."""
+    def find(text):
+        for word in words:
+            at = text.find(word)
+            while at >= 0:
+                yield at
+                at = text.find(word, at + 1)
+    return find
+
+
+def _shape(pattern):
+    found = re.compile(pattern)
+    return lambda text: (m.start() for m in found.finditer(text))
+
+
+# The letters other than A to Z that re, ignoring case, takes for one of them: dotted and dotless
+# I, long s and the Kelvin sign.
+_FOLDS_TO_ASCII = "\u0130\u0131\u017f\u212a"
+
+
+def _words_any_case(*words):
+    """Where any of these words (in small letters) is, in any case, as re's (?i:) finds them:
+    found in text.lower() when that is as long as the text and has none of the letters above,
+    else with re itself."""
+    slow = _shape("(?i:" + "|".join(re.escape(word) for word in words) + ")")
+    def find(text):
+        lowered = text.lower()
+        if len(lowered) != len(text) or any(letter in text for letter in _FOLDS_TO_ASCII):
+            return slow(text)
+        return _words(*words)(lowered)
+    return find
+
+
+# For each pattern of RULES, a piece that every match of it holds, found over the whole text in
+# one pass: only the lines where it is are then read with the pattern itself, one by one, as
+# before. Reading every line with every pattern took about 4 s for 10 MB of build log, which a
+# large log of a run cannot afford several times over. A piece is plain text, or a shape
+# without anchors, lookarounds, \s or "." (so it never runs past the end of a line); where
+# a pattern ignores case, so does its piece, with the same re rules (U+212A is a K to both).
+# A pattern missing here is read on every line. test_check_public.py holds the old way of
+# reading and checks that both find the same, on every file here and on made-up texts.
+_PHOTOS_PAGE = _words("photos.google.com/")
+_KEY = _words("key")
+_DECIMALS = _shape(r"\.\d{5}")
+PIECES = {
+    HOME: _words("/Users", "/home"),
+    WINDOWS_HOME: _words("Users"),
+    EMAIL: _words("@", "%40", "u0040", "u{40}"),
+    SHORT_LINK: _words("goo.gl"),
+    PHOTO_PAGE: _PHOTOS_PAGE,
+    PHOTO_KEY_QUERY: _PHOTOS_PAGE,
+    PHOTO_KEY: _words("AF1Qip"),
+    DEDUP_KEY: _KEY,
+    DEDUP_KEY_BARE: _KEY,
+    PHOTO_KEY_CALL: _words("PhotoKey("),
+    PHOTO_URL: _words("googleusercontent.com/"),
+    COORD_AFTER_WORD: _words_any_case("lat", "lng", "lon", "coordinate"),
+    COORD_PAIR: _DECIMALS,
+    COORD_SPACE_PAIR: _DECIMALS,
+    COORD_HEMISPHERE: _DECIMALS,
+    TEAM_ID: _words_any_case("team"),
+    VERCEL_ID: _words("team_", "dpl_", "prj_"),
+    APP_ID: _shape(r"(?i:app(?:le)?[ _-]?id)"),
+    APP_STORE_URL: _words("apple.com/"),
+    TESTFLIGHT_URL: _words("testflight.apple.com/join/"),
+    DEVICE: _shape("['\u2019]s (?:iPhone|iPad|Mac)"),
+    DEVICE_HOST: _shape(r"-(?:MacBook|iPhone|iPad|iMac|Mac-mini|Mac-Studio)"),
+    COUPLE: _words(" & ", " &amp; "),
+}
+
+
+# A pattern of WHOLE_TEXT_RULES whose every match STARTS with its piece: it is tried only where
+# the piece is, which gives what finditer gives (no match starts anywhere else).
+WHOLE_TEXT_PIECES = {
+    COORD_NEXT_LINE: PIECES[COORD_AFTER_WORD],
+}
+
+
+def _whole_text_matches(pattern, text):
+    piece = WHOLE_TEXT_PIECES.get(pattern)
+    if piece is None:
+        yield from pattern.finditer(text)
+        return
+    end = 0
+    for at in sorted(piece(text)):
+        if at >= end:
+            m = pattern.match(text, at)
+            if m:
+                yield m
+                end = max(m.end(), at + 1)
+
+
 def find_spans(path, text):
     """[(start, end, line, column, rule)] for every finding in one file's text: where in `text`
     the whole match runs (start and end offsets), and where scan_text says it is. The one place
-    the rules are applied: scan_text and redact_bytes both use it."""
-    spans = []
-    offset = 0
-    for number, line in enumerate(text.splitlines(True), 1):
-        body = line.splitlines()[0] if line.splitlines() else ""
-        for rule, pattern, is_finding in RULES:
+    the rules are applied: scan_text and redact_bytes both use it. A pattern of RULES is applied
+    to each line apart (without its line break), on the lines that hold its piece (PIECES)."""
+    lines = text.splitlines(True)
+    starts = list(itertools.accumulate(map(len, lines), initial=0))
+    found, lines_of = [], {}
+    for index, (rule, pattern, is_finding) in enumerate(RULES):
+        piece = PIECES.get(pattern)
+        if piece is None:
+            numbers = range(len(lines))
+        else:
+            if piece not in lines_of:
+                lines_of[piece] = sorted(set(bisect.bisect_right(starts, at) - 1 for at in piece(text)))
+            numbers = lines_of[piece]
+        for number in numbers:
+            line = lines[number]
+            body = line.splitlines()[0] if line.splitlines() else ""
             for m in pattern.finditer(body):
                 if is_finding(m, path):
-                    spans.append((offset + m.start(), offset + m.end(), number, m.start() + 1, rule))
-        offset += len(line)
+                    found.append((number, index, m.start(), m.end(), rule))
+    found.sort()
+    spans = [(starts[number] + start, starts[number] + end, number + 1, start + 1, rule)
+             for number, _, start, end, rule in found]
     # Shapes that can span lines.
     for rule, pattern, is_finding in WHOLE_TEXT_RULES:
-        for m in pattern.finditer(text):
+        for m in _whole_text_matches(pattern, text):
             if is_finding(m):
                 line = text.count("\n", 0, m.start()) + 1
                 column = m.start() - (text.rfind("\n", 0, m.start()) + 1) + 1

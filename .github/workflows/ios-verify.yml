@@ -1,9 +1,12 @@
 # Compiles one commit of Pond on a GitHub Mac and, when asked, draws every registered screen.
 #
-# THIS COSTS MONEY. The repository is private, and a macOS runner is billed at $0.062 a minute.
-# So it runs only when a person starts it (Actions > ios-verify > Run workflow, or the REST call
-# in the README): never on a push, a pull request or a schedule. scripts/test_check_workflows.py
-# is part of scripts/check.sh and fails when any of that stops being true.
+# The repository is public, so GitHub's standard runners, the Mac included, cost nothing. A Mac
+# minute is still the scarcest thing this repository uses (a few at a time per account, and a
+# run here takes about 25 of them), so this runs only when a person starts it (Actions >
+# ios-verify > Run workflow, or the REST call in the README): never on a push, a pull request
+# or a schedule, with a time limit on every job and step and a concurrency that cancels.
+# scripts/test_check_workflows.py is part of scripts/check.sh and fails when any of that stops
+# being true.
 #
 # What a run does, in two jobs:
 #   verify (macos-26, may only read the repository) builds and, when asked, draws:
@@ -24,8 +27,9 @@
 # do is written here: nothing is called from the commit's scripts/ folder. The two scripts
 # taken from the repository are scripts/check_public.py and scripts/ios_verify_results.py of
 # the commit this file comes from (GITHUB_WORKFLOW_SHA): a results branch, a run's log and its
-# artifact are public once the repository is. Each job uses them on the results before they
-# leave its machine. They first replace, in every file of the results but the pictures,
+# artifact are public. Each job uses them on the results before they leave its machine. They
+# take each picture apart and keep only the chunks a picture needs (no text, no Exif; one that
+# is not a whole, plain PNG is left out). They replace, in every other file of the results,
 # whatever the check would flag by [redacted:<rule>], and say in summary.txt how many per file
 # and rule; a log still flagged after that, or a file whose name is flagged, is left out and
 # named (by the rule only when it is the name). Then they run the check. A summary that is
@@ -70,10 +74,11 @@
 #              scripts, the packages' plugins, the tests), as the same user as every step after
 #              it. That job can write nothing to the repository; what it can do is lie in the
 #              artifact. So the job that publishes takes from the artifact only the files the
-#              results may hold (summary.txt, png/*.png that are PNGs, logs/*.gz; no link, no
+#              results may hold (summary.txt, png/*.png that are plain PNGs, logs/*.gz; no link, no
 #              "..", no absolute path, no flagged name, within limits), redacts and checks them
 #              again, writes SHA256SUMS itself, and calls the run a PASS only when the summary
-#              says so and the Mac job succeeded. What the commit can still do is put wrong
+#              says so and the Mac job succeeded (else summary.txt is made to start with
+#              "RESULT: FAIL" and why). What the commit can still do is put wrong
 #              pictures or a wrong summary on its own results branch, and use the Mac's minutes.
 #              So only start this for a commit whose code you would run on your own machine:
 #              never for a sha from a fork or from someone you do not know.
@@ -84,10 +89,15 @@
 #              further). The step that draws has 22: in December 2026 the suite was about 153
 #              tests at about 3.5 s each, 9 minutes, and run 5 was cut off by the 9 it had then,
 #              149 tests in. 22 is twice that suite (18 minutes) with the 2 of the simulator
-#              wait and 2 for xcodebuild to start. Every step has a limit of its own, and the
-#              limits of all its steps add up to 44 minutes (1 + 1 + 2 + 4 + 11 + 22 + 2 + 1),
-#              so even if each one used all of its time the job would not be stopped first.
-#              The job that publishes has 5 minutes on Linux (2 + 3 for its steps).
+#              wait and 2 for xcodebuild to start. The first run in this repository, on a slow
+#              runner, used 66 s to prepare, 370 s to build and 807 s to draw 150 pictures, of
+#              180, 660 and 1320. The step that redacts has 3: with two logs of 95 MB each (the
+#              largest the summary script packs is 100 MB) the summary and the redaction took
+#              about 60 s on a Linux machine of December 2026; the logs of that first run were
+#              0.5 MB. Every step has a limit of its own, and the limits of all its steps add up
+#              to 44 minutes (1 + 1 + 2 + 3 + 11 + 22 + 3 + 1), so even if each one used all of
+#              its time the job would not be stopped first. The job that publishes has 6
+#              minutes on Linux (2 + 4 for its steps).
 #              scripts/test_ios_verify_workflow.py fails when that stops adding up. A suite cut
 #              off by its limit is said so in summary.txt: how many had passed, which was running.
 name: ios-verify
@@ -565,7 +575,7 @@ jobs:
 
           def brief(name):
               """Counts only. No line of a log is printed before the last step has redacted it: the
-              job log is public once the repository is. What the lines say is in the summary that
+              job log is public. What the lines say is in the summary that
               the last step prints, redacted."""
               log = lines_of(name)
               errors, warnings, commands = build_trouble(log)
@@ -635,7 +645,7 @@ jobs:
           persist-credentials: false
 
       - name: Choose Xcode, install XcodeGen, pick a simulator
-        timeout-minutes: 4
+        timeout-minutes: 3
         run: |
           note() { printf '%s\t%s\n' "$1" "$2" >> "$WORK/facts.tsv"; }
           fail() { note failed "$1"; echo "${2:-$1}"; exit 1; }
@@ -802,7 +812,7 @@ jobs:
       - name: Redact the results
         id: redact
         if: always()
-        timeout-minutes: 2
+        timeout-minutes: 3
         shell: /bin/bash --noprofile --norc -p -e -o pipefail {0}
         env:
           JOB_STATUS: ${{ job.status }}
@@ -814,7 +824,7 @@ jobs:
           HANDOVER="$WORK/handover"
           rm -rf "$HANDOVER"
 
-          REPORT_SHA256=921ad426da9af57717bf02db78189d4a75af050b4bb2b5d31f25541922fda2e3
+          REPORT_SHA256=c09f4c9829e4d2f415ee56e451aedf71fe73eafe3f221e252a28fecd77efe469
           FOUND="$(shasum -a 256 "$WORK/report.py" 2> /dev/null | cut -d ' ' -f 1 || true)"
           rm -f "$WORK/short.json" "$WORK/short-redacted.json"
           if [ "$FOUND" = "$REPORT_SHA256" ]; then
@@ -896,7 +906,7 @@ jobs:
     needs: verify
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     permissions:
       contents: write
     steps:
@@ -913,9 +923,11 @@ jobs:
       #   - ios_verify_results.py and check_public.py are fetched from the workflow's own commit
       #     (GITHUB_WORKFLOW_SHA), never from the artifact or the built commit. "publish" takes
       #     only the files the layout allows out of the zip (summary.txt, png/*.png that are
-      #     PNGs, logs/*.gz; no link, no "..", no absolute path, no flagged name, within the
-      #     limits it names), then redacts, leaves out and checks it all again, and writes
-      #     SHA256SUMS from the pictures that are there.
+      #     whole, plain PNGs, kept with only the chunks a picture needs; logs/*.gz; no link,
+      #     no "..", no absolute path, no flagged name, within the limits it names), makes
+      #     summary.txt start with "RESULT: FAIL" and why unless the Mac job succeeded, then
+      #     redacts, leaves out and checks it all again, and writes SHA256SUMS from the
+      #     pictures that are there.
       #   - the PATH is the system's and git reads no configuration but its own, so nothing a
       #     download could have written into the home folder is run.
       #   - the token is taken out of the environment at once; git gets it for the fetch and the
@@ -924,7 +936,7 @@ jobs:
       # and the job fails, saying file and rule, never the text.
       - name: Push the results to a branch
         if: always()
-        timeout-minutes: 3
+        timeout-minutes: 4
         shell: /bin/bash --noprofile --norc -p -e -o pipefail {0}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -970,7 +982,7 @@ jobs:
           fi
 
           CHECKED=0
-          python3 -I "$GUARD/ios_verify_results.py" publish "$INCOMING" "$RESULTS" || CHECKED=$?
+          python3 -I "$GUARD/ios_verify_results.py" publish "$INCOMING" "$RESULTS" "$VERIFY" || CHECKED=$?
           if [ "$CHECKED" -eq 1 ]; then
             echo "::error::ios-verify: the summary still holds private-looking values after the redaction (the lines above say where, not what), so nothing was pushed"
             exit 1

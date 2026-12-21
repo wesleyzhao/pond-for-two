@@ -1,7 +1,7 @@
 {
   "name": "Pond",
   "bundleId": "com.wesleyzhao.pond",
-  "repo": "wesleyzhao/pond",
+  "repo": "wesleyzhao/pond-for-two",
   "sku": "pond",
   "nameIfTaken": "Pond for Two",
   "iosDir": "ios",

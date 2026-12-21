@@ -226,9 +226,9 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(len(publish), 2)
         self.assertIn("    runs-on: ubuntu-latest\n", publish[1])
         on_a_mac = publish[0] + "\n  publish:\n" + publish[1].replace("runs-on: ubuntu-latest", "runs-on: macos-26", 1) \
-            .replace("timeout-minutes: 5\n", "timeout-minutes: 45\n", 1)
+            .replace("timeout-minutes: 6\n", "timeout-minutes: 45\n", 1)
         self.assertIn("the job publish may run 45 minutes. The limit is 30 on macOS", "\n".join(tool.problems(path, on_a_mac)))
-        longer = text.replace("    timeout-minutes: 5\n", "    timeout-minutes: 16\n", 1)
+        longer = text.replace("    timeout-minutes: 6\n", "    timeout-minutes: 16\n", 1)
         self.assertIn("the job publish may run 16 minutes. The limit is 15", "\n".join(tool.problems(path, longer)))
 
     def test_the_limits_themselves_pass(self):

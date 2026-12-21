@@ -1,16 +1,20 @@
-# Making Pond public
+# How Pond became public
 
-Why: GitHub's standard runners, the Macs included, cost nothing in a public repository. In
-this private one every Mac minute costs money (`README.md` has the prices). Public, the two
-hand-started workflows (`ios-verify.yml` for a commit's screens, `testflight.yml` for an upload)
-run for free, and Xcode Cloud is no longer needed.
+Pond's code has lived here, in a public repository, since 21 December 2026. An older private
+repository holds its history before that; it is frozen and kept only for that history. This file
+is the record of how the switch was made, what is public besides the code, and the rules for
+working here, which still hold.
 
-This repository cannot itself be made public. The tree at `main` holds nothing private any more
-(`scripts/check_public.py` sees to that, as the `public` check of `scripts/check.sh`), but its
-history and the refs GitHub keeps for old pull requests still do, and neither can be rewritten
-away on GitHub's side. So the public repository is a new one: a copy of one commit's tree with a
-single commit of its own, made by `scripts/export_public.py`. After the switch it is the only
-home of the code. This repository is archived and kept only for its history.
+Why public: GitHub's standard runners, the Macs included, cost nothing in a public repository,
+so the two hand-started workflows (`ios-verify.yml` for a commit's screens, `testflight.yml` for
+an upload) run for free. Xcode Cloud is no longer the way builds reach TestFlight: that is
+`testflight.yml`, started by hand (`README.md`).
+
+The older repository could not itself be made public. Its tree held nothing private any more
+(`scripts/check_public.py` saw to that, as the `public` check of `scripts/check.sh`), but its
+history and the refs GitHub keeps for old pull requests still did, and neither can be rewritten
+away on GitHub's side. So this repository is a new one: a copy of one commit's tree with a single
+commit of its own, made by `scripts/export_public.py`, which stays here as the record of how.
 
 The licence is MIT (`LICENSE`, "the Pond contributors").
 
@@ -45,27 +49,27 @@ and compared. Run `scripts/check.sh` inside the export before it goes anywhere.
 `check_public.py` finds values by their shape. A real person's first name has no shape it can
 find, so read names in new text yourself.
 
-## The switch, by hand
+## How the switch was made
 
-1. **Before exporting, merged here and live:**
-   - the backend hardening (branch `harden-public-backend`: ceilings and reserves a stranger
-     cannot use up). Once the source is public, anyone can read exactly how the live backend
-     answers, so it must be merged, deployed to `pond-api` and checked live BEFORE the
-     repository is made public, not after.
-   - (done) the second job for `ios-verify.yml`'s results push: the Mac job, where the built
-     commit's code runs, may only read; the push is a job of its own on Linux that gets only
-     the results, as an artifact.
-2. **Export** `main` as above and run `scripts/check.sh` inside the export.
-3. **Make the repository.** Create a new, empty repository on GitHub, private at first. Add it
-   as the only remote of the exported folder, run
-   `python3 scripts/pre_push.py --verify-installed` there, and push `main`. Set the settings
-   below, read the pushed tree once on GitHub, then make it public (Settings, General, Danger
-   Zone).
-4. **Archive this one** (Settings, General, Archive) once the three things below point at the
-   new repository. Do not delete it: its history is the only record of the decisions before
-   the export.
+The runbook's steps, in the order it set them:
 
-## Settings of the public repository
+1. **Before the export, merged and live:** the backend hardening (ceilings and reserves a
+   stranger cannot use up), to be deployed and checked live before the code was public, since
+   anyone can now read exactly how the live backend answers; and the second job of `ios-verify.yml`,
+   so that the job where a built commit's code runs holds no token that can write.
+2. **Export** of `main` as above, with `scripts/check.sh` run inside the export.
+3. **The repository**: created empty on GitHub, private at first; the export pushed to it as
+   its only remote after `python3 scripts/pre_push.py --verify-installed`; the settings below
+   set; the pushed tree read once on GitHub; then made public.
+4. **The older repository** frozen, not deleted: its history is the only record of the
+   decisions before the export.
+
+The first `ios-verify.yml` run here (`what=snapshots`, on the exported commit) passed end to
+end and published its 150 pictures.
+
+## Its settings
+
+Set by hand by the owner; Settings on GitHub is where to check them.
 
 - Actions, General, "Fork pull request workflows from outside collaborators": require approval
   for all outside collaborators.
@@ -75,9 +79,10 @@ find, so read names in new text yourself.
   for read.
 - Code security: secret scanning on, and push protection on.
 
-## What is pointed at the new repository afterwards
+## What had to be pointed here afterwards
 
-Nothing moves by itself; until each is done it still works against the old repository.
+Nothing moved by itself: each of these is done by hand by the owner, and until it is done it
+still works against the older repository. Check the one in question when in doubt.
 
 1. **The four Actions secrets** that `testflight.yml` reads: `ASC_KEY_ID`, `ASC_ISSUER_ID`,
    `ASC_PRIVATE_KEY` and `APPLE_TEAM_ID`. Secrets do not travel with the code. They are stored
@@ -95,23 +100,22 @@ Nothing moves by itself; until each is done it still works against the old repos
    reads every commit the remote does not have; a fresh clone is still the rule.) Old clones
    of the private repository are deleted, not repointed.
 
-No longer needed: Xcode Cloud and the `testflight` branch it builds from. The testflight
-workflow on a free GitHub Mac does the same upload. Xcode Cloud's step,
-`ios/ci_scripts/ci_post_clone.sh`, is on `main` and goes along with the export, tested by
-`scripts/test_ci_post_clone.py`, so Xcode Cloud can be pointed at the new repository later if
-it is wanted. It is optional: nothing depends on it. Old `ci-results/*` branches are not
-exported; delete them as `README.md` says.
+Xcode Cloud: not needed and not the build route any more. It still points at the older private
+repository and builds nothing from here. Its step, `ios/ci_scripts/ci_post_clone.sh`, came
+along with the export, tested by `scripts/test_ci_post_clone.py`, so Xcode Cloud can be pointed
+at this repository later if it is ever wanted. It is optional: nothing depends on it.
 
 ## What else is public
 
-Not only the code. In a public repository anyone can also read:
+Not only the code. Anyone can also read:
 
 - every branch, the `ci-results/*` branches included: `ios-verify.yml` pushes a run's summary,
   logs and screenshots there. It has two jobs. The Mac job builds the commit and runs its code,
   so it may only read the repository. Its step "Redact the results" takes the workflow's own
   commit's `check_public.py` and `ios_verify_results.py` (fetched before the commit is), copies
-  only what the results may hold, unpacks the gzipped logs, and in every file but the pictures
-  replaces each span the check would flag by `[redacted:<rule>]` (`check_public.redact_bytes`:
+  only what the results may hold, takes each picture apart (a whole, plain PNG, kept with only
+  the chunks a picture needs: no text chunk, no Exif), unpacks the gzipped logs, and in every
+  other file replaces each span the check would flag by `[redacted:<rule>]` (`check_public.redact_bytes`:
   the same rules, no second set; again until nothing changes; UTF-16 and UTF-32 logs in their
   own encoding, a binary log in its text runs). `summary.txt` gets a `REDACTED` part with how
   many per file and rule, never the text. A log still flagged after that, or a file whose name
@@ -124,13 +128,15 @@ Not only the code. In a public repository anyone can also read:
 - that second job, on Linux, is the only one that may write. It never checks out or runs the
   commit, and takes the artifact as data that may be hostile: the zip is read member by member
   (no link, no `..` or absolute path, no flagged name, only `summary.txt`, `png/*.png` that are
-  PNGs and `logs/*.gz`, within sizes and a count), then redacted and checked again with the
-  workflow's own commit's scripts, and `SHA256SUMS` is written from the pictures that are there.
+  whole, plain PNGs and `logs/*.gz`, within sizes and a count), the pictures taken apart again,
+  everything else redacted and checked again with the workflow's own commit's scripts, and
+  `SHA256SUMS` written from the pictures that are there. `summary.txt` starts with
+  `RESULT: PASS` only when the Mac job succeeded.
   Only a summary that is still not clean, or a check that cannot be fetched or run, pushes
   nothing and fails the job, and even then the job log and annotations say which file and rule,
-  never the text. So a log the tools fill with address-shaped text (run 5's test log had 638
-  such spans) does not cost the pictures and the summary of a paid run. The screenshots are of
-  the made-up couple; pictures are not read by the check, so keep it that way.
+  never the text. So a log the tools fill with address-shaped text (one test log once had 638
+  such spans) does not cost the pictures and the summary of a run. The screenshots are of the
+  made-up couple; what a picture shows is not read by the check, so keep it that way.
 - every Actions run's log and annotations. `ios-verify.yml` prints no line of a build or test
   log before its step "Redact the results" (xcodebuild writes to its log files only; the steps
   print counts), and that step prints the summary's short form and the annotations only after
@@ -160,19 +166,18 @@ push, not only before a merge.
   everything else the push would send: every new file (`decisions.tsv` included, which is
   published as it is from now on, and text inside binary or UTF-16 files), and every new
   commit's and tag's author, committer and message. One finding, or a check that cannot run,
-  refuses the push and says where, never the value. Never push with `--no-verify`. (It is not
-  for this private repository: here `decisions.tsv` still holds raw values, so it would
-  refuse.)
+  refuses the push and says where, never the value. Never push with `--no-verify`.
 - **Day to day:** work on a branch; run `scripts/check.sh` (the Linux gate) before every push;
   a second agent reviews the change; merge to `main`; then start the TestFlight upload by hand
   from `main` (Actions, `testflight`, Run workflow, or `gh workflow run testflight.yml --ref
   main -f what=upload`). `ios-verify.yml` draws a commit's screens the same way when they are
   wanted.
 - **The workflow rules stay.** No workflow runs on a pull request, a push, a tag or a schedule;
-  each is started by a person. Only `testflight.yml` may read a stored key. Free minutes do not
-  change either rule: in a public repository anyone can open a pull request, and a workflow
-  that ran on one would run a stranger's code. `scripts/check_workflows.py` already enforces
-  both for every file in `.github/workflows`, and its tests are part of `scripts/check.sh`.
-- **First changes in the new repository:** take `decisions.tsv` out of `check_public.py`'s
-  `SKIP` (it is now published as it is, and the export left it clean), and update the price
-  notes in `README.md`.
+  each is started by a person, every job and step has a time limit, and starting one again
+  cancels the run still going. Only `testflight.yml` may read a stored key. Free minutes do not
+  change these rules: in a public repository anyone can open a pull request, and a workflow
+  that ran on one would run a stranger's code; and a Mac minute, free or not, is the scarcest
+  thing the repository uses. `scripts/check_workflows.py` enforces them for every file in
+  `.github/workflows`, and its tests are part of `scripts/check.sh`.
+- **Still open from the switch:** take `decisions.tsv` out of `check_public.py`'s `SKIP` (it is
+  published as it is, the export left it clean, and the pre-push hook already reads it).

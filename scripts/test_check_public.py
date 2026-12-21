@@ -10,10 +10,13 @@ import io
 import os
 import subprocess
 import tempfile
+import time
 import unittest
 
 import check_public as tool
 import public_scrub_decisions as scrub
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def join(*parts):
@@ -336,6 +339,75 @@ class RedactTests(unittest.TestCase):
             self.assertEqual(tool.scan_text("logs/test.log", redacted), [], "case %d" % case)
             data, _ = tool.redact_bytes("logs/test.log", text.encode("utf-16"))
             self.assertEqual(tool.scan_text("logs/test.log", tool.decode_text(data)), [], "case %d" % case)
+
+
+def every_line(path, text):
+    """find_spans as it was before PIECES: every pattern of RULES on every line. Kept here, so
+    that the faster way can be held to it."""
+    spans = []
+    offset = 0
+    for number, line in enumerate(text.splitlines(True), 1):
+        body = line.splitlines()[0] if line.splitlines() else ""
+        for rule, pattern, is_finding in tool.RULES:
+            for m in pattern.finditer(body):
+                if is_finding(m, path):
+                    spans.append((offset + m.start(), offset + m.end(), number, m.start() + 1, rule))
+        offset += len(line)
+    for rule, pattern, is_finding in tool.WHOLE_TEXT_RULES:
+        for m in pattern.finditer(text):
+            if is_finding(m):
+                line = text.count("\n", 0, m.start()) + 1
+                column = m.start() - (text.rfind("\n", 0, m.start()) + 1) + 1
+                spans.append((m.start(), m.end(), line, column, rule))
+    return spans
+
+
+class PieceTests(unittest.TestCase):
+    """find_spans reads a line with a pattern only when the line holds the pattern's piece."""
+
+    def test_every_pattern_has_a_piece(self):
+        self.assertEqual([rule for rule, pattern, _ in tool.RULES if pattern not in tool.PIECES], [])
+
+    def test_the_pieces_find_what_every_line_finds_in_every_file_here(self):
+        root = os.path.dirname(HERE)
+        for path in tool.tracked_files(root):
+            with open(os.path.join(root, path), "rb") as file:
+                text = tool.decode_text(file.read())
+            if text is not None:
+                self.assertEqual(tool.find_spans(path, text), every_line(path, text), path)
+
+    def test_the_pieces_find_what_every_line_finds_in_made_up_texts(self):
+        # Each value next to each kind of line break, in another case, with the escapes of the
+        # @ and with the letters that ignoring case makes equal to others (KELVIN SIGN, dotted I).
+        values = [
+            join("pat.lee", "@", "mailhost.net"), join("pat.lee", "%40", "mailhost.net"),
+            join("pat.lee", "\\u0040", "mailhost.net"), join("pat.lee", "\\u{40}", "mailhost.net"),
+            join("/Us", "ers/pat"), join("/ho", "me/pat"), join("C:\\Us", "ers\\pat"),
+            join("LAT", ": 12.34", "56789"), join("lng ", "-98.76", "54321"), join("Lat", "itude\n  12.34", "56789"),
+            join("12.34", "56789, -98.76", "54321"), join("12.34", "56789 ", "98.76", "54321"),
+            join("12.34", "56789", "\u00b0 N"), join("Team", "ID: ABCD", "E12345"), join("DEVELOPMENT", "_TEAM = ABCD", "E12345"),
+            join("\u212aEY: ", "abcDEF123456", "ghiJKL7890"), join("key", ": abcDEF123456", "ghiJKL7890"),
+            join("App", "le ID ", "1234567891"), join("APP_", "ID=", "1234567891"), join("apps.apple", ".com/us/app/x/id", "12345678"),
+            join("testflight.apple", ".com/join/", "AbCdEf12"), join("Pat", "'s iPhone"), join("Pat", "\u2019s Mac"),
+            join("Pats", "-MacBook-Pro"), join("Pat & ", "Lee"), join("Pat &amp; ", "Lee"), join("team", "_abcdefgh12"),
+            join("dpl", "_abcdefgh12"), join("photos.app", ".goo.gl/", "AbCdEf"), join("photos.google", ".com/share/", "AbCdEf"),
+            join("AF1Q", "ipAbCdEf"), join("Photo", "Key(\"abcDEF123456", "ghiJKL7890\")"),
+            join("googleuser", "content.com/", "abcdefghijklmnopqrstuvwxyz"), join("coord", "\u0130nate 12.34", "56789"),
+        ]
+        breaks = ["\n", "\r\n", "\r", "\x0b", "\x0c", "\x1c", "\x85", "\u2028", " ", ""]
+        for value in values:
+            for before in breaks:
+                for after in breaks:
+                    for text in (before + value + after + "tail", "x" + before + value.upper() + after,
+                                 value + before + value.lower() + after + value):
+                        self.assertEqual(tool.find_spans("a.log", text), every_line("a.log", text), repr(text))
+
+    def test_a_large_log_is_read_in_seconds(self):
+        line = "CompileSwift normal arm64 /Users/runner/work/p/ios/Pond/Feed/FeedView.swift (in target 'Pond')\n"
+        text = line * 200000  # about 20 MB
+        started = time.monotonic()
+        self.assertEqual(tool.find_spans("logs/build.log", text), [])
+        self.assertLess(time.monotonic() - started, 10)
 
 
 class TreeTests(unittest.TestCase):
