@@ -1,0 +1,1006 @@
+# Compiles one commit of Pond on a GitHub Mac and, when asked, draws every registered screen.
+#
+# THIS COSTS MONEY. The repository is private, and a macOS runner is billed at $0.062 a minute.
+# So it runs only when a person starts it (Actions > ios-verify > Run workflow, or the REST call
+# in the README): never on a push, a pull request or a schedule. scripts/test_check_workflows.py
+# is part of scripts/check.sh and fails when any of that stops being true.
+#
+# What a run does, in two jobs:
+#   verify (macos-26, may only read the repository) builds and, when asked, draws:
+#     what=snapshots  builds the PondSnapshots scheme for an iPhone simulator and runs it. The
+#                     test bundle draws each screen into a PNG, which also proves the app compiles.
+#     what=build      only compiles: build-for-testing of the Pond scheme, which builds the app,
+#                     the UI tests and the snapshot cases, and runs nothing.
+#     Its step "Redact the results" runs whatever happened before it, and hands the redacted
+#     results to the next job as an artifact (ios-verify-results, kept one day).
+#   publish (ubuntu-latest, the one job that may write) runs whatever happened in the first. It
+#     never checks out or runs the commit, takes the artifact apart as data that may be hostile,
+#     redacts and checks it all again, and pushes one commit without a parent, and without the
+#     source, to the branch ci-results/<first 12 of the commit>-<run number>: summary.txt,
+#     SHA256SUMS, png/ and logs/ (every log, gzipped). A run that is started again under the
+#     same number adds .<attempt> to the branch name.
+#
+# The commit that is built is usually not the one this file comes from, so everything the jobs
+# do is written here: nothing is called from the commit's scripts/ folder. The two scripts
+# taken from the repository are scripts/check_public.py and scripts/ios_verify_results.py of
+# the commit this file comes from (GITHUB_WORKFLOW_SHA): a results branch, a run's log and its
+# artifact are public once the repository is. Each job uses them on the results before they
+# leave its machine. They first replace, in every file of the results but the pictures,
+# whatever the check would flag by [redacted:<rule>], and say in summary.txt how many per file
+# and rule; a log still flagged after that, or a file whose name is flagged, is left out and
+# named (by the rule only when it is the name). Then they run the check. A summary that is
+# still not clean, or a check that cannot be fetched or run, hands over nothing in the Mac job,
+# and pushes nothing and fails the job in the one that publishes. The job log gets the same: no
+# step prints a line of a log (counts only); the Mac job's last step prints the summary's short
+# form and the annotations once they are redacted.
+#
+# What was chosen, and why:
+#   Runner     macos-26 (Apple silicon, the standard size). Named, not macos-latest: that label
+#              moves to the next macOS by itself. This image built this repository's first
+#              TestFlight upload and ran a sibling project's simulator tests. Its readme
+#              (actions/runner-images, images/macos/macos-26-arm64-Readme.md, image 20261207)
+#              lists Xcode 26.0.1 to 26.6 with simulators for iOS 26.2, 26.4 and 26.5.
+#   Xcode      26.6, the newest on that image, picked by path through DEVELOPER_DIR so that a
+#              new default cannot change it. The app needs iOS 18 or later and Swift 5 mode
+#              (ios/project.yml), the package swift-tools 5.9. When the path is gone the image's
+#              default Xcode is used and summary.txt says so.
+#   Simulator  taken at run time from "xcrun simctl list devices available -j": the newest iOS
+#              installed, and there an "iPhone <n> Pro", else an "iPhone <n>", else any iPhone.
+#              On this image that is an iPhone 17 Pro on iOS 26.5. Its screen is 402 x 874
+#              points, so the 393 x 852 window the pictures are drawn in fits on it.
+#   Signing    what=snapshots keeps the simulator's own default, an ad hoc signature that needs
+#              no team and no certificate: the test bundle is loaded into the app, and that is
+#              the way Xcode itself starts such tests. If that build stops at signing all the
+#              same (it asks for a team or a certificate), it is built once more with signing
+#              off, which a simulator also runs, and summary.txt says so. what=build runs
+#              nothing, so it turns signing off from the start (CODE_SIGNING_ALLOWED=NO), as
+#              scripts/ui_tests_local.sh does.
+#   Actions    actions/checkout (in the Mac job, twice: the workflow's own two scripts, then the
+#              commit), actions/upload-artifact and actions/download-artifact, each pinned to
+#              the full commit of a release: a tag can be moved to other code, a commit cannot.
+#              The download keeps the artifact as the one zip it is (skip-decompress), so no
+#              path in it is ever written to disk by name.
+#   Cache      none. The only thing worth keeping would be the checkout of one Swift package
+#              (Nuke), a few seconds, and a cache is written by the run of one commit and read
+#              by the run of the next: not worth a second action and that door.
+#   Token      the Mac job's token can only read, and no step there reads it from the github
+#              context; the checkouts do not keep it. The token that can write is the publish
+#              job's, read in its last step only, to push the results branch. No stored key.
+#   Trust      THE COMMIT THAT IS BUILT RUNS ITS OWN CODE in the Mac job (the project file's
+#              scripts, the packages' plugins, the tests), as the same user as every step after
+#              it. That job can write nothing to the repository; what it can do is lie in the
+#              artifact. So the job that publishes takes from the artifact only the files the
+#              results may hold (summary.txt, png/*.png that are PNGs, logs/*.gz; no link, no
+#              "..", no absolute path, no flagged name, within limits), redacts and checks them
+#              again, writes SHA256SUMS itself, and calls the run a PASS only when the summary
+#              says so and the Mac job succeeded. What the commit can still do is put wrong
+#              pictures or a wrong summary on its own results branch, and use the Mac's minutes.
+#              So only start this for a commit whose code you would run on your own machine:
+#              never for a sha from a fork or from someone you do not know.
+#   Inputs     reach the shell only as the environment variables COMMIT and WHAT, and COMMIT is
+#              checked against ^[0-9a-f]{40}$ before anything uses it.
+#   Time       the Mac job stops after 45 minutes at the latest (scripts/check_workflows.py lets
+#              this one job of this one file go past the 30 of every other Mac job, and no
+#              further). The step that draws has 22: in December 2026 the suite was about 153
+#              tests at about 3.5 s each, 9 minutes, and run 5 was cut off by the 9 it had then,
+#              149 tests in. 22 is twice that suite (18 minutes) with the 2 of the simulator
+#              wait and 2 for xcodebuild to start. Every step has a limit of its own, and the
+#              limits of all its steps add up to 44 minutes (1 + 1 + 2 + 4 + 11 + 22 + 2 + 1),
+#              so even if each one used all of its time the job would not be stopped first.
+#              The job that publishes has 5 minutes on Linux (2 + 3 for its steps).
+#              scripts/test_ios_verify_workflow.py fails when that stops adding up. A suite cut
+#              off by its limit is said so in summary.txt: how many had passed, which was running.
+name: ios-verify
+# What the list of runs shows for each one, so that a run can be told from the others.
+run-name: ios-verify ${{ inputs.what }} ${{ inputs.commit }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "The commit to build: all 40 characters of its sha. Any commit of this repository."
+        required: true
+        type: string
+      what:
+        description: "snapshots: build the app and draw every screen. build: only compile."
+        required: true
+        type: choice
+        default: snapshots
+        options:
+          - snapshots
+          - build
+
+# What every job may do unless it says otherwise: read. Only the job that publishes may write.
+permissions:
+  contents: read
+
+# Starting the same check of the same commit again stops the one still running.
+concurrency:
+  group: ios-verify-${{ inputs.commit }}-${{ inputs.what }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  COMMIT: ${{ inputs.commit }}
+  WHAT: ${{ inputs.what }}
+  XCODE_APP: /Applications/Xcode_26.6.app
+  # How long the step that draws the screens waits for the simulator before it starts the
+  # tests anyway. It comes out of that step's 22 minutes.
+  BOOT_WAIT_SECONDS: "120"
+  APP_SCHEME: Pond
+  SNAPSHOT_SCHEME: PondSnapshots
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+  HOMEBREW_NO_INSTALL_CLEANUP: "1"
+  HOMEBREW_NO_ENV_HINTS: "1"
+  HOMEBREW_NO_ANALYTICS: "1"
+  # xcodebuild writes each line to its log as it happens, so a build that is stopped leaves
+  # everything up to that moment.
+  NSUnbufferedIO: "YES"
+  # What a build log says when signing is what stopped the build. See the step that builds.
+  SIGNING_TROUBLE: "requires a development team|No signing certificate|No profiles for|requires a provisioning profile|Code Signing Error|Command CodeSign failed"
+
+jobs:
+  verify:
+    name: Build one commit on a Mac
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Check what was asked for
+        timeout-minutes: 1
+        run: |
+          WORK="$RUNNER_TEMP/ios-verify"
+          mkdir -p "$WORK/logs"
+          echo "WORK=$WORK" >> "$GITHUB_ENV"
+          note() { printf '%s\t%s\n' "$1" "$2" >> "$WORK/facts.tsv"; }
+          fail() { note failed "$1"; echo "${2:-$1}"; exit 1; }
+          note started "$(date +%s)"
+
+          # The script that reads the logs. It is written first, so that the last step has it
+          # whatever happens next. "simulator <list>" picks the simulator, "brief <log>" prints
+          # a few lines about one log, "final" writes the results folder.
+          cat > "$WORK/report.py" <<'PY'
+          import glob
+          import gzip
+          import hashlib
+          import json
+          import os
+          import plistlib
+          import re
+          import shutil
+          import struct
+          import subprocess
+          import sys
+          import time
+          import traceback
+
+          # A log can hold any character, and the shell this runs in may only know ASCII.
+          for stream in (sys.stdout, sys.stderr):
+              try:
+                  stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+              except Exception:
+                  pass
+
+          WORK = os.environ["WORK"]
+          LOGS = os.path.join(WORK, "logs")
+          OUT = os.path.join(WORK, "results")
+          WORKSPACE = os.environ.get("GITHUB_WORKSPACE") or os.getcwd()
+          SRC = os.path.join(WORKSPACE, "src")
+          HOME = os.path.expanduser("~")
+          COMMIT = os.environ.get("COMMIT", "")
+          WHAT = os.environ.get("WHAT", "")
+          PHASES = {"build": ["prepare", "generate", "build"], "snapshots": ["prepare", "generate", "build", "test"]}
+          SAID = {
+              "prepare": "choosing Xcode, XcodeGen and a simulator",
+              "generate": "xcodegen generate",
+              "build": "the build",
+              "test": "the snapshot tests",
+          }
+
+          ERROR = re.compile(r": (fatal )?error: |^(xcodebuild: )?error: |^fatal error: |^ld: |^clang: error: |^Undefined symbols")
+          WARNING = re.compile(r": warning: |^warning: ")
+          CASE = re.compile(r"Test Case '-\[(\S+) ([^\]]+)\]' (started|passed|failed)")
+          EXECUTED = re.compile(r"Executed \d+ tests?, with \d+ failures? \(\d+ unexpected\) in [\d.]+ \([\d.]+\) seconds")
+          FAILURE = re.compile(r"error: -\[(\S+) ([^\]]+)\] : (.*)$")
+          TROUBLE = re.compile(
+              r"encountered an error|crashed|unexpected exit|Failed to (load|launch|install|background)|code signature"
+              r"|not valid for use in process|couldn.t be loaded|Fatal error|Terminating app|Testing failed"
+              r"|Testing cancelled|\*\* [A-Z ]*FAILED \*\*|timed out|Unable to (boot|find|install|launch)"
+          )
+
+
+          def lines_of(name):
+              try:
+                  with open(os.path.join(LOGS, name), encoding="utf-8", errors="replace") as log:
+                      return [line.rstrip("\r\n") for line in log]
+              except OSError:
+                  return []
+
+
+          def read_facts():
+              facts, failed = {}, []
+              try:
+                  with open(os.path.join(WORK, "facts.tsv"), encoding="utf-8", errors="replace") as file:
+                      for line in file:
+                          key, _, value = line.rstrip("\n").partition("\t")
+                          if key == "failed":
+                              failed.append(value)
+                          else:
+                              facts[key] = value
+              except OSError:
+                  pass
+              return facts, failed
+
+
+          def tidy(line, limit=400):
+              """A log line without this machine's folders in front of its paths, and not endless."""
+              for folder, short in ((SRC, ""), (WORK, "<work>/"), (WORKSPACE, "<workspace>/"), (HOME, "~/")):
+                  if folder:
+                      line = line.replace("/private" + folder + "/", short).replace(folder + "/", short)
+              line = line.strip()
+              return line if len(line) <= limit else line[:limit] + " ..."
+
+
+          def unique(items):
+              seen, kept = set(), []
+              for item in items:
+                  if item not in seen:
+                      seen.add(item)
+                      kept.append(item)
+              return kept
+
+
+          def build_trouble(log):
+              errors = unique(tidy(line) for line in log if ERROR.search(line) and not FAILURE.search(line))
+              warnings = unique(tidy(line) for line in log if WARNING.search(line))
+              commands = []
+              for index, line in enumerate(log):
+                  if line.startswith("The following build commands failed:"):
+                      for following in log[index + 1:]:
+                          if not following.strip() or following.startswith("("):
+                              break
+                          commands.append(tidy(following))
+              return errors, warnings, unique(commands)
+
+
+          def test_results(log):
+              state, order, messages = {}, [], {}
+              for line in log:
+                  case = CASE.search(line)
+                  if case:
+                      if case.group(2) not in state:
+                          order.append(case.group(2))
+                      state[case.group(2)] = case.group(3)
+                      continue
+                  failure = FAILURE.search(line)
+                  if failure:
+                      messages.setdefault(failure.group(2), []).append(tidy(failure.group(3)))
+              executed = [found.group(0) for found in (EXECUTED.search(line) for line in log) if found]
+              return {
+                  "executed": executed[-1] if executed else "",
+                  "passed": [name for name in order if state[name] == "passed"],
+                  "failed": [name for name in order if state[name] == "failed"],
+                  "unfinished": [name for name in order if state[name] == "started"],
+                  "messages": dict((name, unique(texts)) for name, texts in messages.items()),
+                  "changing": unique(found.group(1) for found in (re.search(r"POND_SNAPSHOT (\S+\.png) still changing", line) for line in log) if found),
+                  "registered": ([found.group(1) for found in (re.search(r"POND_SNAPSHOT_COUNT=(\d+)", line) for line in log) if found] or [""])[-1],
+                  "trouble": unique(
+                      tidy(line) for line in log
+                      if (TROUBLE.search(line) or ERROR.search(line)) and not CASE.search(line) and not FAILURE.search(line)),
+              }
+
+
+          def bundle_id():
+              for plist in sorted(glob.glob(os.path.join(WORKSPACE, "derived/Build/Products/*-iphonesimulator/*.app/Info.plist"))):
+                  if plist.endswith("-Runner.app/Info.plist"):
+                      continue
+                  try:
+                      with open(plist, "rb") as file:
+                          found = plistlib.load(file).get("CFBundleIdentifier")
+                      if found:
+                          return found
+                  except Exception:
+                      pass
+              return "com.wesleyzhao.pond"
+
+
+          def picture_folder(log):
+              """Where the tests wrote: Documents/snapshots of the app, inside the simulator's files."""
+              tried = []
+              said = [found.group(1).strip() for found in (re.search(r"POND_SNAPSHOT_DIR=(.+)$", line) for line in log) if found]
+              if said and os.path.isdir(said[-1]):
+                  return said[-1], "the POND_SNAPSHOT_DIR line of the test log"
+              tried.append("the test log names %s, which is not there" % tidy(said[-1]) if said else "the test log has no POND_SNAPSHOT_DIR line")
+              udid = os.environ.get("UDID", "")
+              if udid:
+                  command = ["xcrun", "simctl", "get_app_container", udid, bundle_id(), "data"]
+                  try:
+                      done = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=60)
+                      folder = os.path.join(done.stdout.strip(), "Documents", "snapshots")
+                      if done.returncode == 0 and done.stdout.strip() and os.path.isdir(folder):
+                          return folder, "xcrun simctl get_app_container"
+                      tried.append("%s: exit %s %s" % (" ".join(command[1:]), done.returncode, tidy(done.stderr, 200)))
+                  except (OSError, subprocess.SubprocessError) as problem:
+                      tried.append("%s: %s" % (" ".join(command[1:]), problem))
+              found = []
+              for devices in ("CoreSimulator/Devices", "XCTestDevices"):
+                  found += glob.glob(os.path.join(HOME, "Library/Developer", devices, "*/data/Containers/Data/Application/*/Documents/snapshots"))
+              found = [folder for folder in found if glob.glob(os.path.join(folder, "*.png"))]
+              if found:
+                  return max(found, key=os.path.getmtime), "a search of the simulators' app folders"
+              tried.append("no Documents/snapshots with a PNG in it under ~/Library/Developer")
+              return None, "; ".join(tried)
+
+
+          def collect_pictures(log):
+              folder, how = picture_folder(log)
+              pictures = []
+              if folder:
+                  os.makedirs(os.path.join(OUT, "png"), exist_ok=True)
+                  for path in sorted(glob.glob(os.path.join(folder, "*.png"))):
+                      name = os.path.basename(path)
+                      shutil.copyfile(path, os.path.join(OUT, "png", name))
+                      with open(path, "rb") as file:
+                          data = file.read()
+                      size = "not a PNG"
+                      if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+                          size = "%dx%d" % struct.unpack(">II", data[16:24])
+                      pictures.append((name, size, len(data), hashlib.sha256(data).hexdigest()))
+              return pictures, how
+
+
+          def simulator(listing):
+              """The newest iOS that is installed, and on it the phone the 393 x 852 window fits."""
+              with open(listing, encoding="utf-8") as file:
+                  listed = json.load(file)["devices"]
+              found = []
+              for runtime, devices in listed.items():
+                  version = re.search(r"SimRuntime\.iOS-(\d+(?:-\d+)*)$", runtime)
+                  if not version:
+                      continue
+                  for device in devices:
+                      name = device.get("name", "")
+                      if not name.startswith("iPhone") or device.get("isAvailable") is False:
+                          continue
+                      number = re.match(r"iPhone (\d+)", name)
+                      kind = 2 if re.match(r"iPhone \d+ Pro$", name) else 1 if re.match(r"iPhone \d+$", name) else 0
+                      found.append((
+                          tuple(int(part) for part in version.group(1).split("-")), kind,
+                          int(number.group(1)) if number else 0, name, device["udid"]))
+              if found:
+                  version, _, _, name, udid = max(found)
+                  print("%s\t%s\t%s" % (udid, ".".join(str(part) for part in version), name))
+
+
+          def seconds(facts, phase):
+              try:
+                  return "%d s" % (int(facts[phase + ".end"]) - int(facts[phase + ".start"]))
+              except (KeyError, ValueError):
+                  return ""
+
+
+          def cut_off(tests, job):
+              """The snapshot tests stopped half way: by what, how many had passed, which one was running."""
+              if job == "cancelled":
+                  how = "stopped before they finished (the run was cancelled, or reached the job's time limit)"
+              else:
+                  # Nothing but a time limit stops this step half way and lets the job go on.
+                  how = "cut off by the time limit of the step \"Draw the screens\""
+              running = tests["unfinished"]
+              return "the snapshot tests were %s: %d passed%s, and %s" % (
+                  how, len(tests["passed"]), ", %d failed" % len(tests["failed"]) if tests["failed"] else "",
+                  "%s was running" % running[-1] if running else "no test had started")
+
+
+          def verdict(facts, failed, tests, pictures, job):
+              """Why the run is not a pass: nothing when it is one."""
+              reasons = list(failed)
+              if not reasons:
+                  if facts.get("inputs") != "ok":
+                      reasons.append("the inputs were never checked")
+                  elif not os.path.isdir(SRC):
+                      reasons.append("the commit was not fetched: is %s a commit of this repository?" % COMMIT)
+                  else:
+                      for phase in PHASES[WHAT]:
+                          code = facts.get(phase + ".exit")
+                          if phase + ".start" not in facts:
+                              reasons.append("%s never started" % SAID[phase])
+                          elif code is None and phase == "test":
+                              reasons.append(cut_off(tests, job))
+                          elif code is None:
+                              reasons.append("%s started and did not finish (stopped by its time limit, or cancelled)" % SAID[phase])
+                          elif code != "0":
+                              reasons.append("%s failed (exit %s)" % (SAID[phase], code))
+                          if reasons:
+                              break
+              if not reasons and WHAT == "snapshots":
+                  if not pictures:
+                      reasons.append("the tests passed and no picture was found")
+                  elif tests["registered"] and int(tests["registered"]) != len(pictures):
+                      reasons.append("the tests counted %s pictures and %d were found" % (tests["registered"], len(pictures)))
+              if job == "cancelled":
+                  reasons.insert(0, "the run was cancelled or reached its time limit")
+              return reasons
+
+
+          def section(title, lines, shown=None, tail=False):
+              """A part of the summary. The file gets all of it, the job log `shown` lines: the first, or with `tail` the last."""
+              return {"title": title, "lines": list(lines), "shown": shown, "tail": tail}
+
+
+          def pack_logs():
+              """Every log, gzipped, into the results. Done first: it must not wait on the parsing."""
+              shutil.rmtree(OUT, ignore_errors=True)
+              os.makedirs(os.path.join(OUT, "logs"))
+              kept = []
+              for path in sorted(glob.glob(os.path.join(LOGS, "*"))):
+                  if os.path.isfile(path) and os.path.getsize(path) <= 100 * 1024 * 1024:
+                      name = os.path.basename(path) + ".gz"
+                      with open(path, "rb") as source, gzip.open(os.path.join(OUT, "logs", name), "wb") as packed:
+                          shutil.copyfileobj(source, packed)
+                      kept.append(name)
+              return kept
+
+
+          def final(kept):
+              facts, failed = read_facts()
+              job = os.environ.get("JOB_STATUS", "")
+              build_log, test_log = lines_of("build.log"), lines_of("test.log")
+              errors, warnings, commands = build_trouble(lines_of("xcodegen.log") + build_log)
+              tests = test_results(test_log)
+              pictures, found_how = ([], "not looked for")
+              if WHAT == "snapshots" and "test.start" in facts:
+                  pictures, found_how = collect_pictures(test_log)
+              reasons = verdict(facts, failed, tests, pictures, job)
+              result = "FAIL" if reasons else "PASS"
+
+              run = "%s/%s/actions/runs/%s" % (
+                  os.environ.get("GITHUB_SERVER_URL", ""), os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_RUN_ID", ""))
+              head = ["RESULT: " + result]
+              head += ["why: " + reason for reason in reasons]
+              head += [
+                  "",
+                  "commit:     " + (COMMIT if facts.get("inputs") == "ok" else "(not accepted)"),
+                  "what:       " + (WHAT if facts.get("inputs") == "ok" else "(not accepted)"),
+                  "run:        %s (number %s, attempt %s), job status when this was written: %s" % (
+                      run, os.environ.get("GITHUB_RUN_NUMBER", "?"), os.environ.get("GITHUB_RUN_ATTEMPT", "?"), job or "?"),
+                  "runner:     " + facts.get("runner", "?"),
+                  "Xcode:      %s (%s)" % (facts.get("xcode", "?"), facts.get("xcode.chosen", "?")),
+                  "XcodeGen:   " + facts.get("xcodegen", "?"),
+                  "simulator:  " + facts.get("simulator", "?"),
+                  "schemes:    " + facts.get("schemes", "?"),
+                  "signing:    " + (tidy(facts["signing"], 600) if "signing" in facts else "the build was not started"),
+              ]
+              parts = [section("", head)]
+
+              phases = []
+              for phase in ["prepare", "generate", "build", "boot", "test"]:
+                  if phase + ".start" not in facts:
+                      phases.append("%-9s not started" % phase)
+                      continue
+                  code = facts.get(phase + ".exit")
+                  if code is None:
+                      code = "started, and the run ended before it was waited for" if phase == "boot" else "did not finish"
+                  else:
+                      code = "exit " + code + (
+                          " (not up after %s s)" % os.environ.get("BOOT_WAIT_SECONDS", "?") if phase == "boot" and code == "142" else "")
+                  phases.append("%-9s %7s  %s" % (phase, seconds(facts, phase) or "?", code))
+              if "boot.start" in facts:
+                  phases.append("(the simulator boots while the build runs: its time is not added to the others)")
+              if facts.get("started", "").isdigit():
+                  phases.append("the whole job so far: %d s" % (time.time() - int(facts["started"])))
+              parts.append(section("PHASES", phases))
+
+              if test_log:
+                  lines = [tests["executed"] or "no \"Executed N tests\" line in the log"]
+                  lines.append("passed %d, failed %d, started and never finished %d" % (
+                      len(tests["passed"]), len(tests["failed"]), len(tests["unfinished"])))
+                  if tests["registered"]:
+                      lines.append("pictures the tests counted (POND_SNAPSHOT_COUNT): " + tests["registered"])
+                  for name in tests["failed"]:
+                      lines.append("FAILED " + name)
+                      lines += ["    " + text for text in tests["messages"].get(name, ["(no message in the log)"])]
+                  for name in tests["unfinished"]:
+                      lines.append("NEVER FINISHED " + name)
+                  if tests["changing"]:
+                      lines.append("still changing when taken: " + ", ".join(tests["changing"]))
+                  parts.append(section("TESTS", lines, 30))
+                  if tests["trouble"]:
+                      parts.append(section("OTHER TROUBLE IN THE TEST LOG (%d)" % len(tests["trouble"]), tests["trouble"][:40], 10))
+
+              if WHAT == "snapshots":
+                  lines = ["%d in png/, found through: %s" % (len(pictures), found_how)]
+                  if pictures and not tests["registered"]:
+                      # The app's own output does not always reach xcodebuild's. Not a fault.
+                      lines.append("not compared with the tests' own count: the test log has no POND_SNAPSHOT_COUNT line")
+                  lines += ["%-44s %9s %7d KB" % (name, size, round(length / 1024.0)) for name, size, length, _ in pictures]
+                  parts.append(section("PICTURES", lines, 1))
+
+              if errors:
+                  parts.append(section("ERRORS OF XCODEGEN AND THE BUILD (%d different)" % len(errors), errors[:200], 20))
+              if commands:
+                  parts.append(section("BUILD COMMANDS THAT FAILED", commands[:40], 10))
+              parts.append(section(
+                  "WARNINGS OF THE BUILD (%d different%s)" % (len(warnings), ", the first 80" if len(warnings) > 80 else ""),
+                  warnings[:80], 0))
+
+              last = ""
+              for name in ["brew.log", "xcodegen.log", "build.log", "test.log"]:
+                  if lines_of(name):
+                      last = name
+              if last:
+                  parts.append(section("LAST 60 LINES OF logs/" + last, [tidy(line, 300) for line in lines_of(last)[-60:]], 8, tail=True))
+
+              parts.append(section("FILES", ["summary.txt", "SHA256SUMS (of png/; check with: shasum -a 256 -c SHA256SUMS)"]
+                                   + ["png/ (%d pictures)" % len(pictures)] + ["logs/" + name for name in kept]))
+
+              with open(os.path.join(OUT, "summary.txt"), "w", encoding="utf-8") as file:
+                  for part in parts:
+                      if part["title"]:
+                          file.write("\n" + part["title"] + "\n")
+                      for line in part["lines"]:
+                          file.write(("  " if part["title"] else "") + line + "\n")
+              with open(os.path.join(OUT, "SHA256SUMS"), "w", encoding="utf-8") as file:
+                  for name, _, _, digest in pictures:
+                      file.write("%s  png/%s\n" % (digest, name))
+              with open(os.path.join(WORK, "outcome"), "w", encoding="utf-8") as file:
+                  file.write(result + "\n")
+
+              # What the REST API can read without the job log: a few annotations on the run. They
+              # and the short form are not printed here: they hold lines of the logs, and the job
+              # log is public. The last step redacts this file as it redacts the results, and
+              # only then prints it ("show").
+              annotations = [["notice" if result == "PASS" else "error", "ios-verify %s %s: %s%s" % (
+                  COMMIT[:12] if facts.get("inputs") == "ok" else "", WHAT if facts.get("inputs") == "ok" else "",
+                  result, "".join("; " + reason for reason in reasons))]]
+              for line in (errors + ["FAILED %s: %s" % (name, " / ".join(tests["messages"].get(name, []))) for name in tests["failed"]])[:8]:
+                  annotations.append(["error", line])
+              with open(os.path.join(WORK, "short.json"), "w", encoding="utf-8") as file:
+                  json.dump({"annotations": annotations, "parts": parts}, file)
+
+
+          def brief(name):
+              """Counts only. No line of a log is printed before the last step has redacted it: the
+              job log is public once the repository is. What the lines say is in the summary that
+              the last step prints, redacted."""
+              log = lines_of(name)
+              errors, warnings, commands = build_trouble(log)
+              print("logs/%s: %d lines, %d different errors, %d different warnings, %d build commands that failed" % (
+                  name, len(log), len(errors), len(warnings), len(commands)))
+              if name == "test.log":
+                  tests = test_results(log)
+                  print("tests: %d passed, %d failed, %d started and never finished" % (
+                      len(tests["passed"]), len(tests["failed"]), len(tests["unfinished"])))
+              print("What they say is in the summary at the end of the job, redacted.")
+              sys.stdout.flush()
+
+
+          if __name__ == "__main__":
+              if sys.argv[1:2] == ["brief"]:
+                  brief(sys.argv[2])
+              elif sys.argv[1:2] == ["simulator"]:
+                  simulator(sys.argv[2])
+              else:
+                  try:
+                      final(pack_logs())
+                  except Exception:
+                      # A summary is pushed even when this script is what broke.
+                      os.makedirs(OUT, exist_ok=True)
+                      with open(os.path.join(OUT, "summary.txt"), "w", encoding="utf-8") as file:
+                          file.write("RESULT: FAIL\nwhy: the script that writes this summary failed\n\n" + traceback.format_exc())
+                      # Its kind only: the traceback can quote a log. It is in summary.txt, redacted.
+                      print("the script that writes the summary failed: %s" % sys.exc_info()[0].__name__)
+                      sys.exit(1)
+          PY
+
+          export LC_ALL=C
+          if [[ ! "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            fail "commit must be the full sha: 40 characters, 0-9 and a-f. What was given has ${#COMMIT} characters."
+          fi
+          case "$WHAT" in
+            snapshots | build) ;;
+            *) fail "what must be snapshots or build." ;;
+          esac
+          note inputs ok
+          echo "Building $COMMIT ($WHAT)."
+
+      # The check of the results, from the commit this file comes from, fetched before the
+      # commit that is built has run anything: the last step's first pass uses it. Also after
+      # inputs that were refused, so that the summary that says so is handed over.
+      - name: Fetch the check of the results
+        if: always()
+        timeout-minutes: 1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: guard
+          sparse-checkout: |
+            scripts/check_public.py
+            scripts/ios_verify_results.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      # Any commit of the repository can be fetched by its sha, also one on a branch that does
+      # not have this file. The token is not kept in the checkout.
+      - name: Fetch the commit
+        timeout-minutes: 2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit }}
+          path: src
+          persist-credentials: false
+
+      - name: Choose Xcode, install XcodeGen, pick a simulator
+        timeout-minutes: 4
+        run: |
+          note() { printf '%s\t%s\n' "$1" "$2" >> "$WORK/facts.tsv"; }
+          fail() { note failed "$1"; echo "${2:-$1}"; exit 1; }
+          note prepare.start "$(date +%s)"
+          note runner "${ImageOS:-?} ${ImageVersion:-?}, macOS $(sw_vers -productVersion 2> /dev/null || echo '?'), $(uname -m)"
+
+          if [ -d "$XCODE_APP" ]; then
+            export DEVELOPER_DIR="$XCODE_APP/Contents/Developer"
+            echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+            note xcode.chosen "$XCODE_APP"
+          else
+            note xcode.chosen "the image's default, because $XCODE_APP is not on it. It has: $(echo /Applications/Xcode*.app)"
+          fi
+          xcodebuild -version > "$WORK/logs/xcode-version.txt" 2>&1 \
+            || fail "xcodebuild -version failed. What it said is in logs/xcode-version.txt."
+          XCODE="$(tr '\n' ' ' < "$WORK/logs/xcode-version.txt" | sed -e 's/ *$//')"
+          note xcode "$XCODE"
+
+          if ! command -v xcodegen > /dev/null 2>&1; then
+            brew install xcodegen > "$WORK/logs/brew.log" 2>&1 \
+              || brew install xcodegen >> "$WORK/logs/brew.log" 2>&1 \
+              || fail "brew install xcodegen failed twice."
+          fi
+          note xcodegen "$(xcodegen --version 2>&1 | tail -1)"
+
+          xcrun simctl list devices available -j > "$WORK/logs/simulators.json" 2> "$WORK/logs/simctl.log" \
+            || fail "xcrun simctl list devices failed."
+          PICKED="$(python3 "$WORK/report.py" simulator "$WORK/logs/simulators.json" 2> "$WORK/logs/pick.log")" \
+            || { fail "The list of simulators could not be read. It is in logs/simulators.json, and what went wrong in logs/pick.log."; }
+          [ -n "$PICKED" ] || fail "This Xcode lists no iPhone simulator. What it lists is in logs/simulators.json."
+          IFS=$'\t' read -r UDID SIMULATOR_OS SIMULATOR_NAME <<< "$PICKED"
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          note simulator "$SIMULATOR_NAME, iOS $SIMULATOR_OS ($UDID)"
+
+          if [ "$WHAT" = snapshots ]; then
+            # Started now, so that it is up when the build ends. The tests wait for it.
+            note boot.start "$(date +%s)"
+            xcrun simctl boot "$UDID" > "$WORK/logs/boot.log" 2>&1 || true
+          fi
+          note prepare.exit 0
+          note prepare.end "$(date +%s)"
+          echo "Xcode, XcodeGen and a simulator are chosen. The summary at the end of the job says which."
+
+      - name: Generate the Xcode project and build
+        timeout-minutes: 11
+        working-directory: src
+        run: |
+          note() { printf '%s\t%s\n' "$1" "$2" >> "$WORK/facts.tsv"; }
+          fail() { note failed "$1"; echo "${2:-$1}"; exit 1; }
+          [ -f ios/project.yml ] || fail "This commit has no ios/project.yml."
+          cd ios
+
+          note generate.start "$(date +%s)"
+          STATUS=0
+          xcodegen generate > "$WORK/logs/xcodegen.log" 2>&1 || STATUS=$?
+          note generate.exit "$STATUS"
+          note generate.end "$(date +%s)"
+          if [ "$STATUS" -ne 0 ]; then
+            python3 "$WORK/report.py" brief xcodegen.log || true
+            fail "xcodegen generate failed (exit $STATUS)."
+          fi
+          PROJECT=""
+          for candidate in *.xcodeproj; do
+            if [ -d "$candidate" ]; then PROJECT="$candidate"; break; fi
+          done
+          [ -n "$PROJECT" ] || fail "xcodegen made no Xcode project in ios/."
+          printf '%s' "$PROJECT" > "$WORK/project"
+
+          SCHEME="$SNAPSHOT_SCHEME"
+          ARGUMENTS=()
+          SIGNING="the simulator's default, ad hoc"
+          if [ "$WHAT" = build ]; then
+            SCHEME="$APP_SCHEME"
+            ARGUMENTS=(CODE_SIGNING_ALLOWED=NO)
+            SIGNING="off (CODE_SIGNING_ALLOWED=NO)"
+          fi
+          SCHEMES=""
+          for file in "$PROJECT"/xcshareddata/xcschemes/*.xcscheme; do
+            if [ -f "$file" ]; then SCHEMES="$SCHEMES $(basename "$file" .xcscheme)"; fi
+          done
+          note schemes "${SCHEMES# }"
+          [ -f "$PROJECT/xcshareddata/xcschemes/$SCHEME.xcscheme" ] \
+            || fail "This commit has no scheme $SCHEME. Its schemes:${SCHEMES:- none}." "This commit has no scheme $SCHEME."
+
+          compile() {
+            STATUS=0
+            xcodebuild build-for-testing -project "$PROJECT" -scheme "$SCHEME" \
+              -destination "platform=iOS Simulator,id=$UDID" \
+              -derivedDataPath "$GITHUB_WORKSPACE/derived" \
+              -skipPackagePluginValidation -skipMacroValidation \
+              COMPILER_INDEX_STORE_ENABLE=NO ${ARGUMENTS[@]+"${ARGUMENTS[@]}"} \
+              > "$WORK/logs/build.log" 2>&1 || STATUS=$?
+          }
+          note build.start "$(date +%s)"
+          compile
+          # A simulator needs no team and no certificate, and Xcode signs for it by itself. If
+          # this Xcode asks for one all the same, the build stops before it compiles much. It
+          # is then made once more with signing off, which a simulator runs as well, so that a
+          # run is not spent on that question. The first log is kept beside the second.
+          if [ "$STATUS" -ne 0 ] && [ "${#ARGUMENTS[@]}" -eq 0 ] \
+            && ASKED_FOR="$(grep -a -m 1 -E "$SIGNING_TROUBLE" "$WORK/logs/build.log")"; then
+            mv "$WORK/logs/build.log" "$WORK/logs/build-signed.log"
+            echo "The build stopped at signing (exit $STATUS). Building once more with signing off."
+            ARGUMENTS=(CODE_SIGNING_ALLOWED=NO)
+            SIGNING="off (CODE_SIGNING_ALLOWED=NO): the first build, with the simulator's default signing, stopped (exit $STATUS, logs/build-signed.log) at: ${ASKED_FOR:0:300}"
+            compile
+          fi
+          note signing "$SIGNING"
+          note build.exit "$STATUS"
+          note build.end "$(date +%s)"
+          echo "xcodebuild build-for-testing of the scheme $SCHEME: exit $STATUS."
+          python3 "$WORK/report.py" brief build.log || true
+          [ "$STATUS" -eq 0 ] || fail "The build of the scheme $SCHEME failed (xcodebuild exit $STATUS)."
+
+      - name: Draw the screens
+        timeout-minutes: 22
+        working-directory: src/ios
+        run: |
+          note() { printf '%s\t%s\n' "$1" "$2" >> "$WORK/facts.tsv"; }
+          fail() { note failed "$1"; echo "${2:-$1}"; exit 1; }
+          if [ "$WHAT" != snapshots ]; then
+            echo "what=build: nothing is run."
+            exit 0
+          fi
+          PROJECT="$(cat "$WORK/project")"
+
+          # The simulator was started before the build. Wait until it is up, two minutes at
+          # most: perl sets an alarm for itself and becomes the command, which the alarm then
+          # ends (exit 142). Whatever the wait says, xcodebuild is started next: it waits for a
+          # simulator itself, and starts one. The wait is here to be measured, not to decide.
+          STATUS=0
+          perl -e 'alarm shift; exec @ARGV' "$BOOT_WAIT_SECONDS" xcrun simctl bootstatus "$UDID" -b \
+            >> "$WORK/logs/boot.log" 2>&1 || STATUS=$?
+          note boot.exit "$STATUS"
+          note boot.end "$(date +%s)"
+
+          note test.start "$(date +%s)"
+          STATUS=0
+          xcodebuild test-without-building -project "$PROJECT" -scheme "$SNAPSHOT_SCHEME" \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -derivedDataPath "$GITHUB_WORKSPACE/derived" \
+            -parallel-testing-enabled NO \
+            > "$WORK/logs/test.log" 2>&1 || STATUS=$?
+          note test.exit "$STATUS"
+          note test.end "$(date +%s)"
+          echo "xcodebuild test-without-building of the scheme $SNAPSHOT_SCHEME: exit $STATUS."
+          python3 "$WORK/report.py" brief test.log || true
+          [ "$STATUS" -eq 0 ] || fail "The snapshot tests failed (xcodebuild exit $STATUS)."
+
+      # Runs after a failure, a time limit and a cancellation too: the summary is what says why.
+      #
+      # This job holds no token that can write (permissions: contents: read), and the commit's
+      # own code has run on this machine. So what this step does is a first pass, for the job log
+      # and the artifact (which anyone signed in to GitHub can download from a public
+      # repository): the job that publishes does all of it again and trusts none of it.
+      #   - the script that writes the summary is run only when its sha256 is the one written
+      #     below, which scripts/test_ios_verify_workflow.py keeps equal to the script above.
+      #   - ios_verify_results.py and check_public.py are the workflow's own commit's, fetched
+      #     before the commit was: "hand-over" copies only what the results may hold (plain
+      #     files of the layout, no link) into a new folder, replaces what the check flags by
+      #     [redacted:<rule>], leaves out a log still flagged and names it, and checks. Only
+      #     that folder is uploaded, and only when it is clean.
+      #   - its shell reads no start-up file and takes no functions from the environment.
+      - name: Redact the results
+        id: redact
+        if: always()
+        timeout-minutes: 2
+        shell: /bin/bash --noprofile --norc -p -e -o pipefail {0}
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          WORK="$RUNNER_TEMP/ios-verify"
+          export WORK
+          mkdir -p "$WORK/logs"
+          GUARD="$GITHUB_WORKSPACE/guard/scripts"
+          HANDOVER="$WORK/handover"
+          rm -rf "$HANDOVER"
+
+          REPORT_SHA256=921ad426da9af57717bf02db78189d4a75af050b4bb2b5d31f25541922fda2e3
+          FOUND="$(shasum -a 256 "$WORK/report.py" 2> /dev/null | cut -d ' ' -f 1 || true)"
+          rm -f "$WORK/short.json" "$WORK/short-redacted.json"
+          if [ "$FOUND" = "$REPORT_SHA256" ]; then
+            mkdir -p "$WORK/results"
+            python3 "$WORK/report.py" final || true
+          else
+            # Not run. What there is goes out as it lies there: what the steps wrote down,
+            # every log, and the pictures the simulators hold.
+            echo "::error::ios-verify: the script that writes the summary is not the one this workflow wrote, so it was not run"
+            rm -rf "$WORK/results" "$WORK/outcome"
+            mkdir -p "$WORK/results/logs"
+            {
+              printf 'RESULT: FAIL\n'
+              printf 'why: the script that writes the summary is not the one this workflow wrote, so it was not run.\n'
+              printf '     Its sha256 is %s and %s was expected. Either the run changed it\n' "${FOUND:-(there is no file)}" "$REPORT_SHA256"
+              printf '     (the commit that was built runs its own code), or the workflow file was changed\n'
+              printf '     without the number in its last step. The logs of the run are in logs/, and the\n'
+              printf '     pictures the simulators hold, if any, in png/. Nothing has looked at either.\n'
+              printf '\nWHAT THE STEPS WROTE DOWN\n'
+              sed -e 's/^/  /' "$WORK/facts.tsv" 2> /dev/null || true
+            } > "$WORK/results/summary.txt"
+            for log in "$WORK"/logs/*; do
+              if [ -f "$log" ]; then gzip -c "$log" > "$WORK/results/logs/$(basename "$log").gz" || true; fi
+            done
+            mkdir -p "$WORK/results/png"
+            find "$HOME/Library/Developer/CoreSimulator/Devices" -path '*/Documents/snapshots/*.png' \
+              -exec cp {} "$WORK/results/png/" \; 2> /dev/null || true
+            (cd "$WORK/results" && shasum -a 256 png/*.png > SHA256SUMS 2> /dev/null) || : > "$WORK/results/SHA256SUMS"
+          fi
+          mkdir -p "$WORK/results"
+          [ -f "$WORK/results/summary.txt" ] \
+            || printf 'RESULT: FAIL\nwhy: the script that writes the summary did not run\n' > "$WORK/results/summary.txt"
+          OUTCOME="$(cat "$WORK/outcome" 2> /dev/null || echo FAIL)"
+
+          # The first pass of the check. See the comment above the step.
+          READY=no
+          if [ -f "$GUARD/ios_verify_results.py" ] && [ -f "$GUARD/check_public.py" ]; then
+            CHECKED=0
+            python3 -I "$GUARD/ios_verify_results.py" hand-over "$WORK/results" "$HANDOVER" \
+              "$WORK/short.json" "$WORK/short-redacted.json" || CHECKED=$?
+            # The short form of the summary and the annotations, redacted: only from the
+            # summary script this workflow wrote.
+            if [ "$CHECKED" -ne 2 ] && [ -f "$WORK/short-redacted.json" ] && [ "$FOUND" = "$REPORT_SHA256" ]; then
+              python3 -I "$GUARD/ios_verify_results.py" show "$WORK/short-redacted.json" || true
+            fi
+            if [ "$CHECKED" -eq 0 ]; then
+              READY=yes
+            elif [ "$CHECKED" -eq 1 ]; then
+              echo "::error::ios-verify: the summary still holds private-looking values after the redaction (the lines above say where, not what), so nothing is handed over"
+            else
+              echo "::error::ios-verify: the check of the results could not run (exit $CHECKED), so nothing is handed over"
+            fi
+          else
+            echo "::error::ios-verify: the check of the results was not fetched (see the step that fetches it), so nothing is handed over"
+          fi
+          if [ "$READY" != yes ]; then rm -rf "$HANDOVER"; fi
+          echo "ready=$READY" >> "$GITHUB_OUTPUT"
+          [ "$OUTCOME" = PASS ] && [ "$READY" = yes ]
+
+      # Only the folder the step above made, and only when it is clean. Kept one day: the job
+      # that publishes takes it minutes later.
+      - name: Hand the results to the job that publishes them
+        if: always() && steps.redact.outputs.ready == 'yes'
+        timeout-minutes: 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-verify-results
+          path: ${{ runner.temp }}/ios-verify/handover
+          retention-days: 1
+          if-no-files-found: error
+          include-hidden-files: false
+
+  # On Linux, minutes after the Mac job and on another machine. It never checks out or runs the
+  # commit that was built, and nothing of the artifact is run either: the artifact is one zip,
+  # downloaded as it is (skip-decompress) and read member by member. This job is the only one
+  # with a token that can write, for the results branch.
+  publish:
+    name: Publish the results to a branch
+    needs: verify
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Take the results from the Mac job
+        timeout-minutes: 2
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ios-verify-results
+          path: ${{ runner.temp }}/incoming
+          skip-decompress: true
+
+      # Runs when there is no artifact too: a run that handed nothing over still gets a summary
+      # that says so. What the Mac job left is untrusted data here:
+      #   - ios_verify_results.py and check_public.py are fetched from the workflow's own commit
+      #     (GITHUB_WORKFLOW_SHA), never from the artifact or the built commit. "publish" takes
+      #     only the files the layout allows out of the zip (summary.txt, png/*.png that are
+      #     PNGs, logs/*.gz; no link, no "..", no absolute path, no flagged name, within the
+      #     limits it names), then redacts, leaves out and checks it all again, and writes
+      #     SHA256SUMS from the pictures that are there.
+      #   - the PATH is the system's and git reads no configuration but its own, so nothing a
+      #     download could have written into the home folder is run.
+      #   - the token is taken out of the environment at once; git gets it for the fetch and the
+      #     push alone, in a header.
+      # summary.txt still flagged, or a check that cannot be fetched or run: nothing is pushed
+      # and the job fails, saying file and rule, never the text.
+      - name: Push the results to a branch
+        if: always()
+        timeout-minutes: 3
+        shell: /bin/bash --noprofile --norc -p -e -o pipefail {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY: ${{ needs.verify.result }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          TOKEN="$GH_TOKEN"
+          unset GH_TOKEN
+          export PATH=/usr/bin:/bin
+          export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 LC_ALL=C
+          INCOMING="$RUNNER_TEMP/incoming"
+          PUBLISH="$RUNNER_TEMP/ios-verify-publish"
+          GUARD="$PUBLISH/guard"
+          RESULTS="$PUBLISH/results"
+          rm -rf "$PUBLISH"
+          mkdir -p "$GUARD"
+
+          # The branch is named after the commit only once the commit is known to be a sha.
+          SHORT=invalid
+          if [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then SHORT="${COMMIT:0:12}"; fi
+          case "$WHAT" in
+            snapshots | build) ASKED="$WHAT" ;;
+            *) ASKED=invalid ;;
+          esac
+          BRANCH="ci-results/$SHORT-$GITHUB_RUN_NUMBER"
+          if [ "${GITHUB_RUN_ATTEMPT:-1}" != 1 ]; then BRANCH="$BRANCH.$GITHUB_RUN_ATTEMPT"; fi
+
+          # The token goes to git in a header, as actions/checkout does it: it is in no URL
+          # and in no file, and its encoded form is hidden in the log like the token itself.
+          BASIC="$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::$BASIC"
+          REMOTE="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git() { command git -c core.hooksPath=/dev/null -c "http.$GITHUB_SERVER_URL/.extraheader=AUTHORIZATION: basic $BASIC" "$@"; }
+
+          if ! [[ "${GITHUB_WORKFLOW_SHA:-}" =~ ^[0-9a-f]{40}$ ]] \
+            || ! git -C "$GUARD" init -q > "$PUBLISH/guard.log" 2>&1 \
+            || ! git -C "$GUARD" fetch -q --depth 1 "$REMOTE" "$GITHUB_WORKFLOW_SHA" >> "$PUBLISH/guard.log" 2>&1 \
+            || ! git -C "$GUARD" show "FETCH_HEAD:scripts/check_public.py" > "$GUARD/check_public.py" 2>> "$PUBLISH/guard.log" \
+            || ! git -C "$GUARD" show "FETCH_HEAD:scripts/ios_verify_results.py" > "$GUARD/ios_verify_results.py" 2>> "$PUBLISH/guard.log"; then
+            tail -5 "$PUBLISH/guard.log" 2> /dev/null || true
+            echo "::error::ios-verify: the check of the results could not be fetched from the workflow's own commit, so nothing was pushed"
+            exit 1
+          fi
+
+          CHECKED=0
+          python3 -I "$GUARD/ios_verify_results.py" publish "$INCOMING" "$RESULTS" || CHECKED=$?
+          if [ "$CHECKED" -eq 1 ]; then
+            echo "::error::ios-verify: the summary still holds private-looking values after the redaction (the lines above say where, not what), so nothing was pushed"
+            exit 1
+          elif [ "$CHECKED" -ne 0 ]; then
+            echo "::error::ios-verify: the check of the results could not run (exit $CHECKED), so nothing was pushed"
+            exit 1
+          fi
+
+          # The result is the summary's first line, a word read and nothing run, and only a
+          # PASS of a Mac job that succeeded.
+          OUTCOME=FAIL
+          if [ "$(head -n 1 "$RESULTS/summary.txt")" = "RESULT: PASS" ] && [ "$VERIFY" = success ]; then OUTCOME=PASS; fi
+
+          # A repository of its own, so the commit has no parent and none of the source.
+          cd "$RESULTS"
+          git init -q
+          git symbolic-ref HEAD refs/heads/results
+          git add -A
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            -c commit.gpgsign=false \
+            commit -q -m "ci-results: $SHORT $ASKED, run $GITHUB_RUN_NUMBER: $OUTCOME"
+
+          if ! git push -q "$REMOTE" "HEAD:refs/heads/$BRANCH" > "$PUBLISH/push.log" 2>&1; then
+            sleep 5
+            if ! git push -q "$REMOTE" "HEAD:refs/heads/$BRANCH" >> "$PUBLISH/push.log" 2>&1; then
+              tail -10 "$PUBLISH/push.log"
+              echo "::error::ios-verify: the results could not be pushed to $BRANCH"
+              exit 1
+            fi
+          fi
+          echo "::notice::ios-verify: $OUTCOME. The results are on the branch $BRANCH"
+          [ "$OUTCOME" = PASS ]

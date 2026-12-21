@@ -1,0 +1,784 @@
+{
+"schemaVersion":1,
+"variant":"full",
+"title":"Full",
+"weeks":[
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Squat Jumps","raw":"Squat Jumps 4 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Cleans","raw":"Cleans 5 x 50, 4 x 60, 4 x 2 x 70, 3 x 2 x 75","max":"clean","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"2","percent":70},{"reps":"2","percent":70},{"reps":"2","percent":70},{"reps":"2","percent":70},{"reps":"2","percent":75},{"reps":"2","percent":75},{"reps":"2","percent":75}]},
+{"kind":"pct","name":"Squat","raw":"Squat 8 x 50, 5 x 60, 5 x 6 x 70","max":"squat","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"5","percent":60},{"reps":"6","percent":70},{"reps":"6","percent":70},{"reps":"6","percent":70},{"reps":"6","percent":70},{"reps":"6","percent":70}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 5 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"DB Walking Lunges","raw":"DB Walking Lunges 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"DB Bent Over Lateral Raises","raw":"DB Bent Over Lateral Raises, 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"total","name":"Abs","raw":"ABS- 175 reps","target":175}
+],"swaps":[
+{"text":"DB Shrugs 5 x 15 for clean","name":"DB Shrugs","sets":5,"reps":"15","for":"for clean"},
+{"text":"Single Leg Squat (healthly leg) 2 x 15 for squat","name":"Single Leg Squat (healthly leg)","sets":2,"reps":"15","for":"for squat"},
+{"text":"Ham Curls 5 x 12 for goodmornings","name":"Ham Curls","sets":5,"reps":"12","for":"for goodmornings"},
+{"text":"Leg Ext 5 x 15 for lunge","name":"Leg Ext","sets":5,"reps":"15","for":"for lunge"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"3 way shoulder series","raw":"3 way shoulder series (warm-up 5lbs-2 x 15)","cues":["warm-up, 5 lbs"],"sets":[{"reps":"15","fixedWeight":"5"},{"reps":"15","fixedWeight":"5"}]},
+{"kind":"pct","name":"Bench Press","raw":"Bench Press 8 x 50, 6 x 60, 2 x 5 x 70, 5 x 5 x 75","max":"bench","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":60},{"reps":"5","percent":70},{"reps":"5","percent":70},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75}]},
+{"kind":"sr","name":"Standing Press","raw":"Standing Press 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"DB Incline","raw":"DB Incline 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"Lat Pulldown","raw":"Lat Pulldown, 6 x 12","sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"sr","name":"Dips","raw":"Dips 5 x 12","sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"sr","name":"DB Hammer Curl","raw":"DB Hammer Curl 6 x 12","sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"total","name":"Abs","raw":"ABS-150 reps","target":150}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 5 x 55, 4 x 65, 5 x 4 x 75","max":"deadlift","maxFactor":1,"sets":[{"reps":"5","percent":55},{"reps":"4","percent":65},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75}]},
+{"kind":"pct","name":"Cleanpulls","raw":"Cleanpulls (from floor), 5 x 50, 4 x 60, 3 x 70, 5 x 3 x 80","cues":["from floor"],"max":"cleanpull","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80}]},
+{"kind":"sr","name":"BB Bent Rows","raw":"BB Bent Rows 4 x 8 (underhand grip)","cues":["underhand grip"],"sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"BB Front Raise","raw":"BB Front Raise 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"pct","name":"Front Squat","raw":"Front Squat(use 70% squat max) 5 x 55, 4 x 5 x 70","cues":["use 70% squat max"],"max":"squat","maxFactor":0.7,"sets":[{"reps":"5","percent":55},{"reps":"5","percent":70},{"reps":"5","percent":70},{"reps":"5","percent":70},{"reps":"5","percent":70}]},
+{"kind":"sr","name":"Glute Ham Raises","raw":"Glute Ham Raises 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"Reverse BB Curls","raw":"Reverse BB Curls 3 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"run","name":"Arm Action Drill 2 x 10 seconds","raw":"Arm Action Drill 2 x 10 seconds","count":2},
+{"kind":"run","name":"15-10s","raw":"15-10s","count":15}
+],"swaps":[
+{"text":"Reverse Hypers 3 x 25 for dead","name":"Reverse Hypers","sets":3,"reps":"25","for":"for dead"},
+{"text":"BB Cubans 5 x 15 for cleanpull","name":"BB Cubans","sets":5,"reps":"15","for":"for cleanpull"},
+{"text":"Yates Row 5 x 12 for bent rows","name":"Yates Row","sets":5,"reps":"12","for":"for bent rows"},
+{"text":"Leg Press 5 x 15 for front squat","name":"Leg Press","sets":5,"reps":"15","for":"for front squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Squat Jumps","raw":"Squat Jumps 4 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Cleans","raw":"Cleans 5 x 50, 4 x 60, 3 x 70, 7 x 3 x 75","max":"clean","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75}]},
+{"kind":"pct","name":"Squat","raw":"Squat 8 x 50, 5 x 65, 5 x 5 x 75","max":"squat","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"5","percent":65},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"DB Backwards Lunges","raw":"DB Backwards Lunges 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"DB Bent Over Lateral Raises","raw":"DB Bent Over Lateral Raises, 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"total","name":"Abs","raw":"ABS- 175 reps","target":175}
+],"swaps":[
+{"text":"DB Shrugs 5 x 15 for cleans","name":"DB Shrugs","sets":5,"reps":"15","for":"for cleans"},
+{"text":"Single Leg Squat (healthly leg) 2 x 15 for squat","name":"Single Leg Squat (healthly leg)","sets":2,"reps":"15","for":"for squat"},
+{"text":"Ham Curls 5 x 12 for goodmornings","name":"Ham Curls","sets":5,"reps":"12","for":"for goodmornings"},
+{"text":"Leg Ext 5 x 15 for lunge","name":"Leg Ext","sets":5,"reps":"15","for":"for lunge"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"3 way shoulder series","raw":"3 way shoulder series (warm-up 5lbs-2 x 15)","cues":["warm-up, 5 lbs"],"sets":[{"reps":"15","fixedWeight":"5"},{"reps":"15","fixedWeight":"5"}]},
+{"kind":"pct","name":"Bench Press","raw":"Bench Press 8 x 50, 6 x 60, 3 x 65, 5 x 5 x 75","max":"bench","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":60},{"reps":"3","percent":65},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75}]},
+{"kind":"sr","name":"Standing Press","raw":"Standing Press 5 x 4","sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"sr","name":"DB Incline","raw":"DB Incline 5 x 7 (heavier)","cues":["heavier"],"sets":[{"reps":"7"},{"reps":"7"},{"reps":"7"},{"reps":"7"},{"reps":"7"}]},
+{"kind":"sr","name":"Lat Pulldown","raw":"Lat Pulldown, 5 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"sr","name":"Dips","raw":"Dips 5 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"sr","name":"DB Hammer Curl","raw":"DB Hammer Curl 5 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"total","name":"Abs","raw":"ABS-150 reps","target":150}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 5 x 55, 4 x 65, 3 x 75, 75 x amap","max":"deadlift","maxFactor":1,"sets":[{"reps":"5","percent":55},{"reps":"4","percent":65},{"reps":"3","percent":75},{"reps":"AMAP","percent":75}]},
+{"kind":"pct","name":"Cleanpulls","raw":"Cleanpulls 4 x 50, 4 x 60, 3 x 70, 5 x 2 x 80","max":"cleanpull","maxFactor":1,"sets":[{"reps":"4","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80}]},
+{"kind":"sr","name":"BB Bent Rows","raw":"BB Bent Rows 5 x 6 (underhand grip)","cues":["underhand grip"],"sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"BB Front Raise","raw":"BB Front Raise 5 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"pct","name":"Front Squat","raw":"Front Squat(use 70% squat max) 5 x 65, 4 x 3x 75","cues":["use 70% squat max"],"max":"squat","maxFactor":0.7,"sets":[{"reps":"5","percent":65},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75}]},
+{"kind":"sr","name":"Glute Ham Raises","raw":"Glute Ham Raises 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Reverse BB Curls","raw":"Reverse BB Curls 3 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"run","name":"8 x 10yd sprints","raw":"8 x 10yd sprints","count":8},
+{"kind":"run","name":"10 x 20 yd sprints","raw":"10 x 20 yd sprints","count":10},
+{"kind":"run","name":"2 x Half-Gassers","raw":"2 x Half-Gassers","cues":["sprint the width of the field 2x (down and back)"],"count":2}
+],"swaps":[
+{"text":"Reverse Hypers 3 x 25 for dead","name":"Reverse Hypers","sets":3,"reps":"25","for":"for dead"},
+{"text":"BB Cubans 5 x 15 for cleanpull","name":"BB Cubans","sets":5,"reps":"15","for":"for cleanpull"},
+{"text":"Yates Row 5 x 12 for bent rows","name":"Yates Row","sets":5,"reps":"12","for":"for bent rows"},
+{"text":"Leg Press 5 x 15 for front squat","name":"Leg Press","sets":5,"reps":"15","for":"for front squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"pct","name":"Cleanpulls","raw":"Cleanpulls (from floor) 5 x 50, 4 x 60, 3 x 70, 5 x 3 x 80","cues":["from floor"],"max":"cleanpull","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans 5 x 50, 4 x 60, 6 x 3 x 75","max":"clean","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75}]},
+{"kind":"pct","name":"Squats","raw":"Squats 8 x 50, 6 x 65, 5 x 4 x 75, 55 x amap","max":"squat","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":65},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"AMAP","percent":55}]},
+{"kind":"sr","name":"DB Walking Lunge","raw":"DB Walking Lunge 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Weighted Hypers","raw":"Weighted Hypers 3 x 10 (plate behind neck)","cues":["plate behind neck"],"sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"sr","name":"DB RDL","raw":"DB RDL 5 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"total","name":"Abs","raw":"150 reps Abs","target":150}
+],"swaps":[
+{"text":"DB Shrugs 5 x 12 for cleans","name":"DB Shrugs","sets":5,"reps":"12","for":"for cleans"},
+{"text":"Single Leg Squat (healthly leg) 2 x 15 for squat","name":"Single Leg Squat (healthly leg)","sets":2,"reps":"15","for":"for squat"},
+{"text":"Ham Curls 5 x 12 for RDL","name":"Ham Curls","sets":5,"reps":"12","for":"for RDL"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 6 x 30 when done","name":"Calf Raises on Leg Press","sets":6,"reps":"30","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"3 way shoulder series","raw":"3 way shoulder series (warm-up 5lbs-2 x 15)","cues":["warm-up, 5 lbs"],"sets":[{"reps":"15","fixedWeight":"5"},{"reps":"15","fixedWeight":"5"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 8 x 50, 6 x 60, 4 x 70, 6 x 5 x 75, 55 x amap","max":"bench","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":70},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"AMAP","percent":55}]},
+{"kind":"total","name":"Pull Ups","raw":"Pull Ups 40 total","target":40},
+{"kind":"sr","name":"DB Incline Bench","raw":"DB Incline Bench, 5 x 6 (heavier)","cues":["heavier"],"sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"DB Row","raw":"DB Row 5 x 6","supersetWithPrevious":true,"sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"DB Front/Lateral Raise Combo","raw":"DB Front/Lateral Raise Combo, 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"Tricep Pushdowns","raw":"Tricep Pushdowns 4 x 8, 1 x 20","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"20"}]},
+{"kind":"run","name":"2 x 10 seconds Arm Action Drill","raw":"2 x 10 seconds Arm Action Drill","count":2},
+{"kind":"run","name":"14- 40s","raw":"14- 40s","cues":["45 sec recovery"],"count":14}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 8 x 50, 5 x 60, 5 x 4 x 70","max":"deadlift","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"5","percent":60},{"reps":"4","percent":70},{"reps":"4","percent":70},{"reps":"4","percent":70},{"reps":"4","percent":70},{"reps":"4","percent":70}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 5 x 12","sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"sr","name":"BB Bent Rows","raw":"BB Bent Rows 5 x 5 (heavier)","cues":["heavier"],"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Front Squat","raw":"Front Squat (use 70% squat max), 5 x 50, 5 x 3 x 75","cues":["use 70% squat max"],"max":"squat","maxFactor":0.7,"sets":[{"reps":"5","percent":50},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75}]},
+{"kind":"sr","name":"Squat Jumps","raw":"ss/Squat Jumps 4 x 4","supersetWithPrevious":true,"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"sr","name":"Hamstring Curl Machine","raw":"Hamstring Curl Machine 4 x10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"total","name":"Dips","raw":"Dips 60 total","target":60},
+{"kind":"sr","name":"Curls","raw":"Curls 4 x 12","supersetWithPrevious":true,"sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"run","name":"20 shuttle x 4 (10 and back)","raw":"20 shuttle x 4 (10 and back)","count":4},
+{"kind":"run","name":"60 shuttle x 8 (5- back, 10-back, 15- back)","raw":"60 shuttle x 8 (5- back, 10-back, 15- back)","cues":["Rest 45 sec between reps"],"count":8}
+],"swaps":[
+{"text":"Reverse Hypers 3 x 25 for dead","name":"Reverse Hypers","sets":3,"reps":"25","for":"for dead"},
+{"text":"Yates Row 5 x 12 for bent rows","name":"Yates Row","sets":5,"reps":"12","for":"for bent rows"},
+{"text":"Leg Press 5 x 15 for front squat","name":"Leg Press","sets":5,"reps":"15","for":"for front squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"pct","name":"Cleanpulls","raw":"Cleanpulls (from floor) 5 x 50, 4 x 60, 3 x 70, 5 x 3 x 80","cues":["from floor"],"max":"cleanpull","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans 5 x 50, 4 x 65, 8 x 2 x 75","max":"clean","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":65},{"reps":"2","percent":75},{"reps":"2","percent":75},{"reps":"2","percent":75},{"reps":"2","percent":75},{"reps":"2","percent":75},{"reps":"2","percent":75},{"reps":"2","percent":75},{"reps":"2","percent":75}]},
+{"kind":"pct","name":"Squats","raw":"Squats 6 x 65, 6 x 65, 6 x 4 x 75, 55 x amap","max":"squat","maxFactor":1,"sets":[{"reps":"6","percent":65},{"reps":"6","percent":65},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"AMAP","percent":55}]},
+{"kind":"sr","name":"DB Lateral Lunge","raw":"DB Lateral Lunge 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Bodyweight Hypers","raw":"Bodyweight Hypers 3 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"sr","name":"DB RDL","raw":"DB RDL 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"total","name":"Abs","raw":"150 reps Abs","target":150}
+],"swaps":[
+{"text":"DB Shrugs 5 x 12 for cleans","name":"DB Shrugs","sets":5,"reps":"12","for":"for cleans"},
+{"text":"Leg Press 5 x 10 for squat","name":"Leg Press","sets":5,"reps":"10","for":"for squat"},
+{"text":"Ham Curls 5 x 12 for RDL","name":"Ham Curls","sets":5,"reps":"12","for":"for RDL"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 25 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"25","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"pct","name":"Bench","raw":"Bench 8 x 55, 6 x 65, 4 x 70, 6 x 4 x 75, 2 x 15 x 55","max":"bench","maxFactor":1,"sets":[{"reps":"8","percent":55},{"reps":"6","percent":65},{"reps":"4","percent":70},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"15","percent":55},{"reps":"15","percent":55}]},
+{"kind":"total","name":"Pull Ups","raw":"Pull Ups 45 total","supersetWithPrevious":true,"target":45},
+{"kind":"pct","name":"BB Incline Bench","raw":"BB Incline Bench (use 85% bench max), 5 x 70, 4 x 4 x 75","cues":["use 85% bench max"],"max":"bench","maxFactor":0.85,"sets":[{"reps":"5","percent":70},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75}]},
+{"kind":"sr","name":"DB Floor Row","raw":"DB Floor Row 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"DB Standing Press","raw":"DB Standing Press 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"Tricep Pushdowns","raw":"Tricep Pushdowns 4 x 8, 1 x 20","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"20"}]},
+{"kind":"total","name":"Abs","raw":"Abs- 175 reps","target":175},
+{"kind":"run","name":"Arm Action Drill 3 x 10 seconds","raw":"Arm Action Drill 3 x 10 seconds","count":3},
+{"kind":"run","name":"10-10s","raw":"10-10s","count":10},
+{"kind":"run","name":"10-20s","raw":"10-20s","count":10},
+{"kind":"run","name":"5-40s","raw":"5-40s","count":5}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Squat Jumps","raw":"Squat Jumps 5 x5 (reset)","cues":["reset"],"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 8 x 50, 5 x 60, 5 x 4 x 75","max":"deadlift","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"5","percent":60},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 5 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"BB Bent Rows","raw":"BB Bent Rows 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Front Squat","raw":"Front Squat (use 70% squat max), 5 x 50, 5 x 3 x 75","cues":["use 70% squat max"],"max":"squat","maxFactor":0.7,"sets":[{"reps":"5","percent":50},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75}]},
+{"kind":"sr","name":"Lunge Jumps","raw":"ss/Lunge Jumps 4 x 6 (reset on landing)","cues":["reset on landing"],"supersetWithPrevious":true,"sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"total","name":"Dips","raw":"Dips 60 total","target":60},
+{"kind":"sr","name":"Curls","raw":"Curls 4 x 12","supersetWithPrevious":true,"sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"run","name":"20 shuttle x 4 (10 and back)","raw":"20 shuttle x 4 (10 and back)","count":4},
+{"kind":"run","name":"60 shuttle x 8 (5- back, 10-back, 15-bk)","raw":"60 shuttle x 8 (5- back, 10-back, 15-bk)","count":8}
+],"swaps":[
+{"text":"Regular Hypers 3 x 20 for dead","name":"Regular Hypers","sets":3,"reps":"20","for":"for dead"},
+{"text":"Yates Row 5 x 12 for bent rows","name":"Yates Row","sets":5,"reps":"12","for":"for bent rows"},
+{"text":"Single Leg Leg Press 5 x 8 for front squat","name":"Single Leg Leg Press","sets":5,"reps":"8","for":"for front squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"pct","name":"Cleanpulls","raw":"Cleanpulls (from floor) 5 x 50, 4 x 60, 3 x 70, 5 x 3 x 85","cues":["from floor"],"max":"cleanpull","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans 5 x 50, 4 x 60, 3 x 70, 6 x 2 x 80","max":"clean","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80}]},
+{"kind":"pct","name":"Squats","raw":"Squats 8 x 50, 6 x 60, 4 x 70, 6 x 3 x 80, 15 x 60","max":"squat","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"15","percent":60}]},
+{"kind":"sr","name":"DB Lateral Lunge","raw":"DB Lateral Lunge 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Bodyweight Hypers","raw":"Bodyweight Hypers 4 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"sr","name":"DB RDL","raw":"DB RDL 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Abs","raw":"150 reps Abs","target":150}
+],"swaps":[
+{"text":"DB Shrugs 5 x 10 for cleans","name":"DB Shrugs","sets":5,"reps":"10","for":"for cleans"},
+{"text":"Leg Press 5 x 8 for squat","name":"Leg Press","sets":5,"reps":"8","for":"for squat"},
+{"text":"Ham Curls 5 x 12 for RDL","name":"Ham Curls","sets":5,"reps":"12","for":"for RDL"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 25 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"25","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"3 way shoulder series","raw":"3 way shoulder series (warm-up 5lbs-2 x 15)","cues":["warm-up, 5 lbs"],"sets":[{"reps":"15","fixedWeight":"5"},{"reps":"15","fixedWeight":"5"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 8 x 50, 6 x 60, 4 x 70, 6 x 3 x 80, 2 x 16 x 55","max":"bench","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"16","percent":55},{"reps":"16","percent":55}]},
+{"kind":"total","name":"Pull Ups","raw":"Pull Ups (change grip) 45 total","cues":["change grip"],"target":45},
+{"kind":"pct","name":"BB Incline Bench","raw":"BB Incline Bench (use 85% bench max), 5 x 70, 4 x 4 x 80","cues":["use 85% bench max"],"max":"bench","maxFactor":0.85,"sets":[{"reps":"5","percent":70},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80}]},
+{"kind":"sr","name":"DB Floor Row","raw":"DB Floor Row 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"DB Standing Press","raw":"DB Standing Press 5 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"Tricep Pushdowns","raw":"Tricep Pushdowns 4 x 8, 2 x 20","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"20"},{"reps":"20"}]},
+{"kind":"total","name":"Abs","raw":"Abs- 175 reps","target":175},
+{"kind":"run","name":"Arm Action Drill 3 x 10 seconds","raw":"Arm Action Drill 3 x 10 seconds","count":3},
+{"kind":"run","name":"10-10s","raw":"10-10s","count":10},
+{"kind":"run","name":"10-20s","raw":"10-20s","count":10},
+{"kind":"run","name":"5-40s","raw":"5-40s","count":5}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Squat Jumps","raw":"Squat Jumps 5 x5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 8 x 50, 5 x 60, 4 x 70, 5 x 3 x 80, 15 x 60","max":"deadlift","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"5","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"15","percent":60}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 5 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"BB Bent Rows to chest","raw":"BB Bent Rows to chest (with 2 sec pause), 5 x 5","cues":["with 2 sec pause"],"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Front Squat","raw":"Front Squat (use 70% squat max), 5 x 50, 5 x 65, 3 x 3 x 80","cues":["use 70% squat max"],"max":"squat","maxFactor":0.7,"sets":[{"reps":"5","percent":50},{"reps":"5","percent":65},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80}]},
+{"kind":"sr","name":"Lunge Jumps","raw":"ss/Lunge Jumps 4 x 5 (resest on landing)","cues":["resest on landing"],"supersetWithPrevious":true,"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"total","name":"Dips","raw":"Dips 60 total","target":60},
+{"kind":"sr","name":"Curls","raw":"Curls (your choice) 4 x 10","cues":["your choice"],"supersetWithPrevious":true,"sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"run","name":"20 shuttle x 4 (10 and back)","raw":"20 shuttle x 4 (10 and back)","count":4},
+{"kind":"run","name":"60 shuttle x 8 (5- back, 10-back, 15-bk)","raw":"60 shuttle x 8 (5- back, 10-back, 15-bk)","cues":["Rest 45 sec btw reps"],"count":8}
+],"swaps":[
+{"text":"Regular Hypers 4 x 18 for dead","name":"Regular Hypers","sets":4,"reps":"18","for":"for dead"},
+{"text":"Lat Pulldown 5 x 12 for bent rows","name":"Lat Pulldown","sets":5,"reps":"12","for":"for bent rows"},
+{"text":"Single Leg Leg Press 5 x 8 for front squat","name":"Single Leg Leg Press","sets":5,"reps":"8","for":"for front squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"pct","name":"Cleanpulls","raw":"Cleanpulls (from floor) 5 x 50, 4 x 60, 5 x 3 x 70","cues":["from floor"],"max":"cleanpull","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans 5 x 50, 4 x 60, 7 x 3 x 70","max":"clean","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70}]},
+{"kind":"pct","name":"Squats","raw":"Squats 8 x 50, 6 x 60, 5 x 5 x 70","max":"squat","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":60},{"reps":"5","percent":70},{"reps":"5","percent":70},{"reps":"5","percent":70},{"reps":"5","percent":70},{"reps":"5","percent":70}]},
+{"kind":"sr","name":"DB Lateral Lunge","raw":"DB Lateral Lunge 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Bodyweight Hypers","raw":"Bodyweight Hypers 4 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"sr","name":"DB RDL","raw":"DB RDL 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Abs","raw":"150 reps Abs","target":150}
+],"swaps":[
+{"text":"DB Upright Rows 5 x 10 for cleans","name":"DB Upright Rows","sets":5,"reps":"10","for":"for cleans"},
+{"text":"Leg Press 5 x 6 for squat","name":"Leg Press","sets":5,"reps":"6","for":"for squat"},
+{"text":"Ham Curls 5 x 12 for RDL","name":"Ham Curls","sets":5,"reps":"12","for":"for RDL"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 25 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"25","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Banded Pull Aparts","raw":"Banded Pull Aparts 2 x 20","sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 8 x 50, 6 x 60, 4 x 5 x 70, 70 x amap","max":"bench","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":60},{"reps":"5","percent":70},{"reps":"5","percent":70},{"reps":"5","percent":70},{"reps":"5","percent":70},{"reps":"AMAP","percent":70}]},
+{"kind":"total","name":"Negative Pull Ups","raw":"Negative Pull Ups (5 sec count)30 total","cues":["5 sec count"],"target":30},
+{"kind":"pct","name":"BB Incline Bench","raw":"BB Incline Bench (use 80% bench max), 5 x 70, 4 x 3 x 75","cues":["use 80% bench max"],"max":"bench","maxFactor":0.8,"sets":[{"reps":"5","percent":70},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75}]},
+{"kind":"sr","name":"DB Floor Row","raw":"DB Floor Row 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"DB Standing Press","raw":"DB Standing Press 4 x 6","supersetWithPrevious":true,"sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Tricep Pushdowns","raw":"Tricep Pushdowns 4 x 8, 2 x 20","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"20"},{"reps":"20"}]},
+{"kind":"total","name":"Abs","raw":"Abs- 175 reps","target":175},
+{"kind":"run","name":"Wall Drill 2 x 5 for 2 count each leg","raw":"Wall Drill 2 x 5 for 2 count each leg","count":2},
+{"kind":"run","name":"20-20s","raw":"20-20s","count":20},
+{"kind":"run","name":"10-10s","raw":"10-10s","count":10}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Squat Jumps","raw":"Squat Jumps 5 x5 (rapid fire)","cues":["rapid fire"],"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 8 x 50, 5 x 60, 70 x amap","max":"deadlift","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"5","percent":60},{"reps":"AMAP","percent":70}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 5 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"BB Bent Rows to chest","raw":"BB Bent Rows to chest (with 2 sec pause), 5 x 5","cues":["with 2 sec pause"],"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Front Squat","raw":"Front Squat (use 70% squat max), 5 x 50, 5 x 5 x 65","cues":["use 70% squat max"],"max":"squat","maxFactor":0.7,"sets":[{"reps":"5","percent":50},{"reps":"5","percent":65},{"reps":"5","percent":65},{"reps":"5","percent":65},{"reps":"5","percent":65},{"reps":"5","percent":65}]},
+{"kind":"sr","name":"Lunge Jumps","raw":"ss/Lunge Jumps 4 x 5 (reset on landing)","cues":["reset on landing"],"supersetWithPrevious":true,"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"Glute Ham Raises","raw":"Glute Ham Raises 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"total","name":"Dips","raw":"Dips 40 total","target":40},
+{"kind":"sr","name":"Curls- your choice","raw":"Curls- your choice 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"run","name":"5 x 1/2 gassers","raw":"5 x 1/2 gassers","cues":["sprint width of field 2x","Rest: 45 seconds between reps","Target Time: Under 18 seconds"],"count":5}
+],"swaps":[
+{"text":"Regular Hypers 4 x 18 for dead","name":"Regular Hypers","sets":4,"reps":"18","for":"for dead"},
+{"text":"Lat Pulldown 5 x 10, 1 x 20 for bent rows","name":"Lat Pulldown","sets":5,"reps":"10","for":", 1 x 20 for bent rows"},
+{"text":"Single Leg Leg Press 5 x 8 for front squat","name":"Single Leg Leg Press","sets":5,"reps":"8","for":"for front squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"pct","name":"Cleanpulls","raw":"Cleanpulls (from floor) 5 x 50, 4 x 60, 3 x 70, 3 x 80, 4 x 2 x 90","cues":["from floor"],"max":"cleanpull","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"2","percent":90},{"reps":"2","percent":90},{"reps":"2","percent":90},{"reps":"2","percent":90}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans, 4 x 65, 3 x 75, 2 x 80, 6 x 2 x 85","max":"clean","maxFactor":1,"sets":[{"reps":"4","percent":65},{"reps":"3","percent":75},{"reps":"2","percent":80},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85}]},
+{"kind":"pct","name":"Squats","raw":"Squats 8 x 50, 6 x 65, 4 x 75, 5 x 3 x 85, 14 x 60","max":"squat","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":65},{"reps":"4","percent":75},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"14","percent":60}]},
+{"kind":"sr","name":"DB Lateral Lunge","raw":"DB Lateral Lunge 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Bodyweight Hypers","raw":"Bodyweight Hypers 3 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"sr","name":"DB RDL","raw":"DB RDL 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"total","name":"Abs","raw":"150 reps Abs","target":150}
+],"swaps":[
+{"text":"DB Upright Rows 5 x 10 for cleans","name":"DB Upright Rows","sets":5,"reps":"10","for":"for cleans"},
+{"text":"Leg Press 5 x 6, 1 x 20 for squat","name":"Leg Press","sets":5,"reps":"6","for":", 1 x 20 for squat"},
+{"text":"Ham Curls 5 x 10 forRDL","name":"Ham Curls","sets":5,"reps":"10","for":"forRDL"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 25 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"25","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Banded Pull Aparts","raw":"Banded Pull Aparts 2 x 20","sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 8 x 50, 6 x 60, 4 x 70, 3 x 3 x 80, 85 x amap","max":"bench","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"AMAP","percent":85}]},
+{"kind":"total","name":"Pull Ups","raw":"Pull Ups 40 total","target":40},
+{"kind":"pct","name":"BB Incline Bench","raw":"BB Incline Bench (use 80% bench max), 5 x 70, 4 x 4 x 80","cues":["use 80% bench max"],"max":"bench","maxFactor":0.8,"sets":[{"reps":"5","percent":70},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80}]},
+{"kind":"sr","name":"DB Floor Row","raw":"DB Floor Row 5 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"DB Standing Press","raw":"DB Standing Press 5 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Tricep Pushdowns","raw":"Tricep Pushdowns 4 x 8, 1 x 35","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"35"}]},
+{"kind":"total","name":"Abs","raw":"Abs-200 reps","target":200},
+{"kind":"run","name":"Wall Drill 2 x 5 for 2 count each leg","raw":"Wall Drill 2 x 5 for 2 count each leg","count":2},
+{"kind":"run","name":"14- 40s","raw":"14- 40s","cues":["45 sec recovery"],"count":14}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Squat Jumps","raw":"Squat Jumps 5 x5 (rapid fire)","cues":["rapid fire"],"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 8 x 50, 5 x 60, 4 x 75, 3 x 2 x 85, 5 x 85","max":"deadlift","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"5","percent":60},{"reps":"4","percent":75},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"5","percent":85}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 5 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"BB Bent Rows to chest","raw":"BB Bent Rows to chest (with 2 sec pause), 5 x 5","cues":["with 2 sec pause"],"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Back Squat","raw":"Back Squat, 5 x 50, 4 x 65, 3 x 3 x 75","max":"squat","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":65},{"reps":"3","percent":75},{"reps":"3","percent":75},{"reps":"3","percent":75}]},
+{"kind":"sr","name":"Tuck Jumps","raw":"ss/Tuck Jumps 5 x 5","supersetWithPrevious":true,"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"Glute Hams","raw":"Glute Hams 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"total","name":"Dips","raw":"Dips 60 total","target":60},
+{"kind":"total","name":"Curls- your choice","raw":"Curls- your choice 50 reps","target":50},
+{"kind":"run","name":"5 x 1/2 gassers","raw":"5 x 1/2 gassers","cues":["sprint width of field 2x","Rest: 45 seconds between reps","Target Time: Under 18 seconds"],"count":5}
+],"swaps":[
+{"text":"Box Jumps 6 x 6 for dead","name":"Box Jumps","sets":6,"reps":"6","for":"for dead"},
+{"text":"Lat Pulldown 5 x 8 for bent rows","name":"Lat Pulldown","sets":5,"reps":"8","for":"for bent rows"},
+{"text":"Single Leg Leg Press 5 x 8 for front squat","name":"Single Leg Leg Press","sets":5,"reps":"8","for":"for front squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Box Jumps","raw":"Box Jumps 3 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Cleanpulls","raw":"Cleanpulls (from floor) 5 x 50, 4 x 60, 3 x 75, 5 x 2 x 85","cues":["from floor"],"max":"cleanpull","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":75},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans, 4 x 60, 3 x 70, 8 x 2 x 80","max":"clean","maxFactor":1,"sets":[{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80}]},
+{"kind":"pct","name":"Squats","raw":"Squats 8 x 50, 6 x 60, 4 x 70, 3 x 3 x 80, 80 x amap","max":"squat","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"AMAP","percent":80}]},
+{"kind":"sr","name":"DB Backwards Lunge","raw":"DB Backwards Lunge 3 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Reverse Hypers","raw":"Reverse Hypers 3 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 4 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Abs","raw":"175 reps Abs","target":175}
+],"swaps":[
+{"text":"DB Seated Shrugs 5 x 10 for cleans","name":"DB Seated Shrugs","sets":5,"reps":"10","for":"for cleans"},
+{"text":"Leg Press 5 x 5 for squat","name":"Leg Press","sets":5,"reps":"5","for":"for squat"},
+{"text":"Ham Curls 5 x 10 for goodmornings","name":"Ham Curls","sets":5,"reps":"10","for":"for goodmornings"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 40 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"40","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Banded Pull Aparts","raw":"Banded Pull Aparts 2 x 25","sets":[{"reps":"25"},{"reps":"25"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 5 x 50, 4 x 60, 3 x 70, 3 x 3 x 80, 80 x amap","max":"bench","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"AMAP","percent":80}]},
+{"kind":"sr","name":"Weighted Pull Ups","raw":"Weighted Pull Ups 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"BB Incline Bench","raw":"BB Incline Bench (use 80% bench max), 5 x 70, 4 x 4 x 80","cues":["use 80% bench max"],"max":"bench","maxFactor":0.8,"sets":[{"reps":"5","percent":70},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80}]},
+{"kind":"sr","name":"Seated Row Machine","raw":"Seated Row Machine 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"DB Standing Press","raw":"DB Standing Press 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"Tricep Pushdowns","raw":"Tricep Pushdowns 4 x 15 (different grip each set)","cues":["different grip each set"],"sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"total","name":"Abs","raw":"Abs-200 reps","target":200},
+{"kind":"run","name":"Wall Drill 2 x 5 for 3 count each leg","raw":"Wall Drill 2 x 5 for 3 count each leg","count":2},
+{"kind":"run","name":"14- 40s","raw":"14- 40s","cues":["45 sec recovery"],"count":14}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Squat Jumps","raw":"Squat Jumps 5 x 5 ss/","supersetWithNext":true,"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 8 x 50, 5 x 60, 4 x 70, 3 x 3 x 80, 80 x amap","max":"deadlift","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"5","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"AMAP","percent":80}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 5 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"pct","name":"Back Squat","raw":"Back Squat, 5 x 50, 4 x 65, 4 x 3 x 80","max":"squat","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":65},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80}]},
+{"kind":"sr","name":"Tuck Jumps","raw":"ss/Tuck Jumps 5 x 5 (rapid)","cues":["rapid"],"supersetWithPrevious":true,"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"Bent Over Rows","raw":"Bent Over Rows (underhand grip), 5 x 5","cues":["underhand grip"],"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Dips","raw":"Dips 60 total (go to failure on last set)","cues":["go to failure on last set"],"target":60},
+{"kind":"sr","name":"BB Curls","raw":"BB Curls 4 x 12","sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"sr","name":"DB Bench","raw":"ss/ DB Bench 4 x 12","supersetWithPrevious":true,"sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"run","name":"12 stadiums","raw":"12 stadiums","cues":["If no stadium steps nearby do 12 x 100s- 1 min rest btw"],"count":12}
+],"swaps":[
+{"text":"Box Jumps 6 x 6 for dead","name":"Box Jumps","sets":6,"reps":"6","for":"for dead"},
+{"text":"Lat Pulldown 5 x 8 for bent rows","name":"Lat Pulldown","sets":5,"reps":"8","for":"for bent rows"},
+{"text":"Single Leg Leg Press 5 x 8 for front squat","name":"Single Leg Leg Press","sets":5,"reps":"8","for":"for front squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Box Jumps","raw":"Box Jumps 3 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Cleanpulls","raw":"Cleanpulls (from floor) 5 x 50, 4 x 60, 3 x 70, 2 x 80, 3 x 1 x 90","cues":["from floor"],"max":"cleanpull","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans, 4 x 60, 3 x 70, 5 x 2 x 85","max":"clean","maxFactor":1,"sets":[{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85}]},
+{"kind":"pct","name":"Squats","raw":"Squats 6 x 50, 6 x 60, 4 x 70, 3 x 80, 85 x amap","max":"squat","maxFactor":1,"sets":[{"reps":"6","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"AMAP","percent":85}]},
+{"kind":"sr","name":"DB Backwards Lunge","raw":"DB Backwards Lunge 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Reverse Hypers","raw":"Reverse Hypers 3 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 6 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Abs","raw":"175 reps Abs","target":175}
+],"swaps":[
+{"text":"DB Seated Shrugs 6 x 10 for cleans","name":"DB Seated Shrugs","sets":6,"reps":"10","for":"for cleans"},
+{"text":"Leg Press 5 x 12 for squat","name":"Leg Press","sets":5,"reps":"12","for":"for squat"},
+{"text":"Ham Curls 5 x 10 for goodmornings","name":"Ham Curls","sets":5,"reps":"10","for":"for goodmornings"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 40 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"40","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Banded Pull Aparts","raw":"Banded Pull Aparts 2 x 25","sets":[{"reps":"25"},{"reps":"25"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 5 x 50, 4 x 60, 3 x 70, 3x 3 x 80, 85 x amap, 15 x 60","max":"bench","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"AMAP","percent":85},{"reps":"15","percent":60}]},
+{"kind":"sr","name":"Weighted Pull Ups","raw":"Weighted Pull Ups, 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Floor Press","raw":"Floor Press (use 90% bench max), 5 x 70, 4 x 5 x 75","cues":["use 90% bench max"],"max":"bench","maxFactor":0.9,"sets":[{"reps":"5","percent":70},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75}]},
+{"kind":"sr","name":"Seated Row Machine","raw":"Seated Row Machine 5 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"DB Standing Press","raw":"DB Standing Press 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Tricep Pushdowns","raw":"Tricep Pushdowns 5 x 15, 1 x 25 (different grip each set)","cues":["different grip each set"],"sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"},{"reps":"15"},{"reps":"15"},{"reps":"25"}]},
+{"kind":"run","name":"Wall Drill 2 x 5 for 3 count each leg","raw":"Wall Drill 2 x 5 for 3 count each leg","count":2},
+{"kind":"run","name":"14- 40s","raw":"14- 40s","cues":["45 sec recovery"],"count":14}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Squat Jumps","raw":"Squat Jumps 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 6 x 50, 5 x 60, 4 x 70, 3 x 80, 85 x amap, 12 x 60","max":"deadlift","maxFactor":1,"sets":[{"reps":"6","percent":50},{"reps":"5","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"AMAP","percent":85},{"reps":"12","percent":60}]},
+{"kind":"sr","name":"DB Shrugs","raw":"DB Shrugs 5 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"pct","name":"Speed Squat","raw":"Speed Squat, 5 x 50, 4 x 60, 4 x 2 x 70","max":"squat","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"2","percent":70},{"reps":"2","percent":70},{"reps":"2","percent":70},{"reps":"2","percent":70}]},
+{"kind":"sr","name":"Lunge Jumps","raw":"ss/Lunge Jumps 4 x 4 (rapid fire)","cues":["rapid fire"],"supersetWithPrevious":true,"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"sr","name":"Bent Over Rows","raw":"Bent Over Rows (underhand grip), 5 x 5","cues":["underhand grip"],"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Dips","raw":"Dips 80 total (go to failure on last set)","cues":["go to failure on last set"],"target":80},
+{"kind":"sr","name":"BB Curls","raw":"BB Curls 4 x 12, 1 x 20","sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"20"}]},
+{"kind":"run","name":"6 x 1/2 gassers","raw":"6 x 1/2 gassers","cues":["sprint width of field 2x","Rest: 45 seconds between reps","Target Time: Under 18 seconds"],"count":6}
+],"swaps":[
+{"text":"BW Squat 4 x 20 for squat jumps","name":"BW Squat","sets":4,"reps":"20","for":"for squat jumps"},
+{"text":"Hypers 4 x 20 for dead","name":"Hypers","sets":4,"reps":"20","for":"for dead"},
+{"text":"Lat Pulldown 5 x 8 for bent rows","name":"Lat Pulldown","sets":5,"reps":"8","for":"for bent rows"},
+{"text":"Single Leg Leg Press 5 x 8 for squat","name":"Single Leg Leg Press","sets":5,"reps":"8","for":"for squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Box Jumps","raw":"Box Jumps 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans, 4 x 60, 3 x 70, 7 x 2 x 80","max":"clean","maxFactor":1,"sets":[{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80}]},
+{"kind":"pct","name":"Squats","raw":"Squats 6 x 50, 6 x 60, 4 x 70, 5 x 5 x 75","max":"squat","maxFactor":1,"sets":[{"reps":"6","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":70},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75}]},
+{"kind":"sr","name":"DB Backwards Lunge","raw":"DB Backwards Lunge 3 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Reverse Hypers","raw":"Reverse Hypers 3 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 4 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Abs","raw":"125 reps Abs","target":125}
+],"swaps":[
+{"text":"DB Seated Shrugs 6 x 10 for cleans","name":"DB Seated Shrugs","sets":6,"reps":"10","for":"for cleans"},
+{"text":"Leg Press 5 x 12 for squat","name":"Leg Press","sets":5,"reps":"12","for":"for squat"},
+{"text":"Ham Curls 5 x 10 for goodmornings","name":"Ham Curls","sets":5,"reps":"10","for":"for goodmornings"},
+{"text":"Leg Ext 4 x 20 for lunge","name":"Leg Ext","sets":4,"reps":"20","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 40 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"40","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Banded Pull Aparts","raw":"Banded Pull Aparts 2 x 25","sets":[{"reps":"25"},{"reps":"25"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 5 x 55, 4 x 65, 5 x 5 x 75, 6 x 70, 60 x amap","max":"bench","maxFactor":1,"sets":[{"reps":"5","percent":55},{"reps":"4","percent":65},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"5","percent":75},{"reps":"6","percent":70},{"reps":"AMAP","percent":60}]},
+{"kind":"sr","name":"Unweighted Pull Ups","raw":"Unweighted Pull Ups, 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"pct","name":"Floor Press","raw":"Floor Press (use 90% bench max), 4 x 70, 4 x 4 x 80","cues":["use 90% bench max"],"max":"bench","maxFactor":0.9,"sets":[{"reps":"4","percent":70},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80}]},
+{"kind":"sr","name":"Seated Row Machine","raw":"Seated Row Machine 6 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"BB Standing Press","raw":"BB Standing Press 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"Tricep Pushdowns","raw":"Tricep Pushdowns 3 x 15 (different grip each set)","cues":["different grip each set"],"sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"total","name":"Abs","raw":"ABS- 200 reps","target":200},
+{"kind":"run","name":"10-10s","raw":"10-10s","count":10},
+{"kind":"run","name":"10-20s","raw":"10-20s","count":10},
+{"kind":"run","name":"5-40s","raw":"5-40s","count":5}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Squat Jumps","raw":"Squat Jumps 5 x5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 8 x 50, 5 x 60, 4 x 70, 4 x 4 x 80, 15 x 55","max":"deadlift","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"5","percent":60},{"reps":"4","percent":70},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"15","percent":55}]},
+{"kind":"sr","name":"DB Shrugs","raw":"DB Shrugs 4 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"3 pos clean","raw":"3 pos clean 3 x 3 w/50% BW","cues":["w/ 50% bodyweight"],"bodyweightPercent":50,"sets":[{"reps":"3"},{"reps":"3"},{"reps":"3"}]},
+{"kind":"pct","name":"Front Squat","raw":"Front Squat (use 70% squat max), 5 x 50, 4 x 60, 3 x 3 x 70","cues":["use 70% squat max"],"max":"squat","maxFactor":0.7,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70}]},
+{"kind":"sr","name":"Lunge Jumps","raw":"ss/Lunge Jumps 3 x 5 each leg (rapid)","cues":["rapid"],"supersetWithPrevious":true,"sets":[{"reps":"5 each leg"},{"reps":"5 each leg"},{"reps":"5 each leg"}]},
+{"kind":"sr","name":"Bent Over Rows","raw":"Bent Over Rows (underhand grip), 4 x 5","cues":["underhand grip"],"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Dips","raw":"Dips 100 total","target":100},
+{"kind":"sr","name":"BB Curls","raw":"BB Curls 4 x 10, 1 x 20","supersetWithPrevious":true,"sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"20"}]},
+{"kind":"run","name":"12 stadiums","raw":"12 stadiums","cues":["If no stadium steps nearby do 12 x 100s- 1 min rest btw"],"count":12}
+],"swaps":[
+{"text":"BW Squat 4 x 20 for squat jumps","name":"BW Squat","sets":4,"reps":"20","for":"for squat jumps"},
+{"text":"Hypers 4 x 20 for dead","name":"Hypers","sets":4,"reps":"20","for":"for dead"},
+{"text":"BB Cubans 5 x 12 for 3 pos clean","name":"BB Cubans","sets":5,"reps":"12","for":"for 3 pos clean"},
+{"text":"Seated Row 5 x 8 for bent rows","name":"Seated Row","sets":5,"reps":"8","for":"for bent rows"},
+{"text":"Single Leg Leg Press 5 x 5 for front squat","name":"Single Leg Leg Press","sets":5,"reps":"5","for":"for front squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Box Jumps","raw":"Box Jumps 4 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans, 4 x 60, 3 x 70, 3 x 80, 4 x 1 x 90","max":"clean","maxFactor":1,"sets":[{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90}]},
+{"kind":"pct","name":"Squats","raw":"Squats 6 x 50, 6 x 60, 4 x 70, 2 x 80, 4 x 2 x 90","max":"squat","maxFactor":1,"sets":[{"reps":"6","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":70},{"reps":"2","percent":80},{"reps":"2","percent":90},{"reps":"2","percent":90},{"reps":"2","percent":90},{"reps":"2","percent":90}]},
+{"kind":"sr","name":"BB Lunge","raw":"BB Lunge (use 60% BW), 4 x 6","cues":["use 60% BW"],"bodyweightPercent":60,"sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"Reverse Hypers","raw":"Reverse Hypers 3 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 4 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Abs","raw":"125 reps Abs","target":125}
+],"swaps":[
+{"text":"BB Shrugs 7 x 8 for cleans","name":"BB Shrugs","sets":7,"reps":"8","for":"for cleans"},
+{"text":"Leg Press 5 x 8 for squat","name":"Leg Press","sets":5,"reps":"8","for":"for squat"},
+{"text":"Ham Curls 5 x 20 for goodmornings","name":"Ham Curls","sets":5,"reps":"20","for":"for goodmornings"},
+{"text":"Leg Ext 4 x 20 for lunge","name":"Leg Ext","sets":4,"reps":"20","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 30 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"30","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Banded Pull Aparts","raw":"Banded Pull Aparts 2 x 20","sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 5 x 50, 4 x 60, 3 x 70, 2 x 80, 3 x 2 x 90, 70 x amap, 60 x amap, 50 x amap (no typo!)","cues":["no typo!"],"max":"bench","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"2","percent":90},{"reps":"2","percent":90},{"reps":"2","percent":90},{"reps":"AMAP","percent":70},{"reps":"AMAP","percent":60},{"reps":"AMAP","percent":50}]},
+{"kind":"sr","name":"Weighted Pull Ups","raw":"Weighted Pull Ups 4 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"DB Incline Bench","raw":"DB Incline Bench 5 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"sr","name":"4 way Neck","raw":"4 way Neck (use machine or partner), 2 x 20","cues":["use machine or partner"],"sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"sr","name":"BB Standing Press","raw":"BB Standing Press 5 x 4","sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"sr","name":"Tricep Pushdowns","raw":"Tricep Pushdowns 3 x 15 (different grip each set)","cues":["different grip each set"],"sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"total","name":"MB Abs","raw":"MB Abs- 200 reps","target":200},
+{"kind":"run","name":"Wall Drill 2 x 5 for 3 count each leg","raw":"Wall Drill 2 x 5 for 3 count each leg","count":2},
+{"kind":"run","name":"10-10s","raw":"10-10s","count":10},
+{"kind":"run","name":"10-20s","raw":"10-20s","count":10},
+{"kind":"run","name":"5-40s","raw":"5-40s","count":5}
+],"swaps":[
+]},
+{"notes":["No front squats- focus on Deadlift"],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Squat Jumps","raw":"Squat Jumps 5 x5 (rapid fire) ss/","cues":["rapid fire"],"supersetWithNext":true,"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 8 x 50, 5 x 60, 4 x 70, 3 x 80, 5 x 1 x 90","max":"deadlift","maxFactor":1,"sets":[{"reps":"8","percent":50},{"reps":"5","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 4 x 6 (heavy!)","cues":["heavy!"],"sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"3 pos clean","raw":"3 pos clean 3 x 3 w/50% BW","cues":["w/ 50% bodyweight"],"bodyweightPercent":50,"sets":[{"reps":"3"},{"reps":"3"},{"reps":"3"}]},
+{"kind":"sr","name":"Lunge Jumps","raw":"Lunge Jumps 4 x 5 (No front squats- focus on Deadlift)","supersetWithPrevious":true,"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"Lat Pulldown","raw":"Lat Pulldown 5 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"total","name":"Dips","raw":"Dips 80 total (go to failure on last set)","cues":["go to failure on last set"],"target":80},
+{"kind":"sr","name":"DB Curls","raw":"DB Curls 4 x 10, 1 x 20","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"20"}]},
+{"kind":"sr","name":"DB Bench","raw":"ss/ DB Bench 4 x 10","supersetWithPrevious":true,"sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"run","name":"12 stadiums","raw":"12 stadiums","cues":["If no stadium steps nearby do 12 x 100s- 1 min rest btw"],"count":12}
+],"swaps":[
+{"text":"BW Squat 4 x 20 for squat jumps","name":"BW Squat","sets":4,"reps":"20","for":"for squat jumps"},
+{"text":"Reverse Hypers 4 x 20 for dead","name":"Reverse Hypers","sets":4,"reps":"20","for":"for dead"},
+{"text":"Leg Press 5 x 5 for 3 pos clean","name":"Leg Press","sets":5,"reps":"5","for":"for 3 pos clean"},
+{"text":"Bird Dogs 3 x 15 when done","name":"Bird Dogs","sets":3,"reps":"15","for":"when done"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Single Leg Vertical Jumps","raw":"Single Leg Vertical Jumps (jump off one foot - land on two), 3 x 4","cues":["jump off one foot - land on two"],"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans, 4 x 60, 3 x 70, 3 x 80, 6 x 2 x 85","max":"clean","maxFactor":1,"sets":[{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85}]},
+{"kind":"pct","name":"Squats","raw":"Squats 6 x 50, 6 x 60, 4 x 75, 5 x 3 x 85, 15 x 55","max":"squat","maxFactor":1,"sets":[{"reps":"6","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":75},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"15","percent":55}]},
+{"kind":"sr","name":"BB Split Lunge","raw":"BB Split Lunge 3 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"DB Bent Over Lateral Raise","raw":"DB Bent Over Lateral Raise 4 x 12","sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Abs","raw":"125 reps Abs","target":125}
+],"swaps":[
+{"text":"BB Shrugs 6 x 10 for cleans","name":"BB Shrugs","sets":6,"reps":"10","for":"for cleans"},
+{"text":"Leg Press 5 x 8 for squat","name":"Leg Press","sets":5,"reps":"8","for":"for squat"},
+{"text":"Ham Curls 5 x 20 for goodmornings","name":"Ham Curls","sets":5,"reps":"20","for":"for goodmornings"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 30 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"30","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"pct","name":"Bench","raw":"Bench 5 x 50, 4 x 60, 3 x 75, 4 x 4 x 85, 85 x amap, 15 x 60","max":"bench","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":75},{"reps":"4","percent":85},{"reps":"4","percent":85},{"reps":"4","percent":85},{"reps":"4","percent":85},{"reps":"AMAP","percent":85},{"reps":"15","percent":60}]},
+{"kind":"total","name":"Chin Ups","raw":"Chin Ups (underhand grip), 40 total","cues":["underhand grip"],"target":40},
+{"kind":"pct","name":"Close Grip Bench","raw":"Close Grip Bench (use 80% bench max), 5 x 65, 5 x 4 x 75","cues":["use 80% bench max"],"max":"bench","maxFactor":0.8,"sets":[{"reps":"5","percent":65},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75}]},
+{"kind":"sr","name":"BB Standing Press","raw":"BB Standing Press 5 x 3","sets":[{"reps":"3"},{"reps":"3"},{"reps":"3"},{"reps":"3"},{"reps":"3"}]},
+{"kind":"total","name":"Dips","raw":"Dips 100 total","target":100},
+{"kind":"sr","name":"DB Row","raw":"DB Row 4 x 8","supersetWithPrevious":true,"sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"4 way Neck","raw":"4 way Neck (use machine or partner), 2 x 20","cues":["use machine or partner"],"sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"total","name":"MB Abs","raw":"MB Abs 200 reps","target":200},
+{"kind":"run","name":"10-10s","raw":"10-10s","count":10},
+{"kind":"run","name":"6-40s","raw":"6-40s","count":6},
+{"kind":"run","name":"6-60s","raw":"6-60s","count":6}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Lunge Jumps","raw":"Lunge Jumps 4 x 4 (rapid fire)","cues":["rapid fire"],"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 5 x 50, 4 x 60, 3 x 75, 5 x 3 x 85, 15 x 60","max":"deadlift","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":75},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"3","percent":85},{"reps":"15","percent":60}]},
+{"kind":"sr","name":"3 pos clean","raw":"3 pos clean 3 x 3 w/55% BW","cues":["w/ 55% bodyweight"],"bodyweightPercent":55,"sets":[{"reps":"3"},{"reps":"3"},{"reps":"3"}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 4 x 6 (heavy!)","cues":["heavy!"],"sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"pct","name":"Back Squat","raw":"Back Squat 4 x 4 x 65","max":"squat","maxFactor":1,"sets":[{"reps":"4","percent":65},{"reps":"4","percent":65},{"reps":"4","percent":65},{"reps":"4","percent":65}]},
+{"kind":"sr","name":"Lat Pulldown","raw":"Lat Pulldown 5 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"DB Curls","raw":"DB Curls 2 x 15, 2 x 12, 1 x 10","sets":[{"reps":"15"},{"reps":"15"},{"reps":"12"},{"reps":"12"},{"reps":"10"}]},
+{"kind":"sr","name":"DB Bench","raw":"ss/DB Bench 4 x 8","supersetWithPrevious":true,"sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"run","name":"6 x 1/2 gassers","raw":"6 x 1/2 gassers","cues":["sprint width of field 2x","Rest: 45 seconds between reps","Target Time: Under 18 seconds"],"count":6}
+],"swaps":[
+{"text":"BW Squat 4 x 20 for lunge jumps","name":"BW Squat","sets":4,"reps":"20","for":"for lunge jumps"},
+{"text":"Reverse Hypers 4 x 20 for dead","name":"Reverse Hypers","sets":4,"reps":"20","for":"for dead"},
+{"text":"BB Cubans 5 x 12 for 3 pos clean","name":"BB Cubans","sets":5,"reps":"12","for":"for 3 pos clean"},
+{"text":"Single Leg Leg Press 5 x 5 for squat","name":"Single Leg Leg Press","sets":5,"reps":"5","for":"for squat"}
+]}
+]},
+{"notes":[],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Single Leg Vertical Jumps","raw":"Single Leg Vertical Jumps (jump off one foot - land on two), 3 x 4","cues":["jump off one foot - land on two"],"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans, 4 x 60, 3 x 70, 3 x 80, 5 x 1 x 90","max":"clean","maxFactor":1,"sets":[{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90}]},
+{"kind":"pct","name":"Squats","raw":"Squats 6 x 50, 6 x 60, 4 x 70, 3 x 80, 5 x 1 x 90","max":"squat","maxFactor":1,"sets":[{"reps":"6","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90}]},
+{"kind":"sr","name":"BB Split Lunge","raw":"BB Split Lunge 3 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"DB Bent Over Lateral Raise","raw":"DB Bent Over Lateral Raise 4 x 12","supersetWithPrevious":true,"sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Abs","raw":"150 reps Abs","target":150}
+],"swaps":[
+{"text":"BB Shrugs 6 x 10, 1 x 25 for cleans","name":"BB Shrugs","sets":6,"reps":"10","for":", 1 x 25 for cleans"},
+{"text":"Leg Press 5 x 6 for squat","name":"Leg Press","sets":5,"reps":"6","for":"for squat"},
+{"text":"Ham Curls 5 x 20 for goodmornings","name":"Ham Curls","sets":5,"reps":"20","for":"for goodmornings"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 30 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"30","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Banded Pull Aparts","raw":"Banded Pull Aparts 2 x 20","sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 5 x 50, 4 x 60, 3 x 75, 3 x 85, 5 x 1 x 90, 60 x amap","max":"bench","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":75},{"reps":"3","percent":85},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"AMAP","percent":60}]},
+{"kind":"total","name":"Chin Ups","raw":"Chin Ups (change grip), 40 total","cues":["change grip"],"target":40},
+{"kind":"pct","name":"Close Grip Bench","raw":"Close Grip Bench (use 80% bench max), 5 x 65, 5 x 3 x 80","cues":["use 80% bench max"],"max":"bench","maxFactor":0.8,"sets":[{"reps":"5","percent":65},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80}]},
+{"kind":"sr","name":"BB Standing Press","raw":"BB Standing Press 5 x 3 (heavy)","cues":["heavy"],"sets":[{"reps":"3"},{"reps":"3"},{"reps":"3"},{"reps":"3"},{"reps":"3"}]},
+{"kind":"total","name":"Dips","raw":"Dips 60 total","target":60},
+{"kind":"sr","name":"DB Row","raw":"DB Row 4 x 8","supersetWithPrevious":true,"sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"4 way Neck","raw":"4 way Neck (use machine or partner), 2 x 20","cues":["use machine or partner"],"sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"total","name":"MB Abs","raw":"MB Abs-175 reps","target":175},
+{"kind":"run","name":"10-10s","raw":"10-10s","count":10},
+{"kind":"run","name":"4-40s","raw":"4-40s","count":4},
+{"kind":"run","name":"4-60s","raw":"4-60s","count":4},
+{"kind":"run","name":"4-80s","raw":"4-80s","count":4}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Lunge Jumps","raw":"Lunge Jumps 4 x 4 (rapid fire)","cues":["rapid fire"],"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 5 x 50, 4 x 60, 3 x 70, 2 x 80, 2 x 1 x 90, 90 x amap","max":"deadlift","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"1","percent":90},{"reps":"1","percent":90},{"reps":"AMAP","percent":90}]},
+{"kind":"sr","name":"Long Jumps","raw":"ss/ Long Jumps 4 x 4","supersetWithPrevious":true,"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"sr","name":"3 pos clean","raw":"3 pos cleans 3 x 4 w/ 55% BW","cues":["w/ 55% bodyweight"],"bodyweightPercent":55,"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 4 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"pct","name":"Back Squat","raw":"Back Squat 4 x 55, 5 x 3 x 70","max":"squat","maxFactor":1,"sets":[{"reps":"4","percent":55},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70}]},
+{"kind":"sr","name":"Lat Pulldown","raw":"Lat Pulldown, 4 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"sr","name":"BB Curls","raw":"BB Curls 4 x 10, 1 x 20","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"20"}]},
+{"kind":"total","name":"Abs","raw":"ABS- 150 reps","target":150},
+{"kind":"run","name":"12 stadiums","raw":"12 stadiums","cues":["If no stadium steps nearby do 12 x 100s- 40 sec rest btw"],"count":12}
+],"swaps":[
+{"text":"BW Squat 4 x 20 for lunge jumps","name":"BW Squat","sets":4,"reps":"20","for":"for lunge jumps"},
+{"text":"Reverse Hypers 4 x 20 for dead","name":"Reverse Hypers","sets":4,"reps":"20","for":"for dead"},
+{"text":"Single Leg Leg Press 5 x 5 for squat","name":"Single Leg Leg Press","sets":5,"reps":"5","for":"for squat"}
+]}
+]},
+{"notes":["Take less rests betweens sets if you need to cut weight"],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Single Leg Vertical Jumps","raw":"Single Leg Vertical Jumps (jump off one foot - land on two), 3 x 4","cues":["jump off one foot - land on two"],"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans, 4 x 60, 3 x 70, 7 x 2 x 80, 1 x 85","max":"clean","maxFactor":1,"sets":[{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"2","percent":80},{"reps":"1","percent":85}]},
+{"kind":"pct","name":"Squats","raw":"Squats 6 x 50, 6 x 60, 4 x 70, 5 x 3 x 80, 2 x 85, 15 x 50","max":"squat","maxFactor":1,"sets":[{"reps":"6","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"2","percent":85},{"reps":"15","percent":50}]},
+{"kind":"sr","name":"BB Split Lunge","raw":"BB Split Lunge 3 x 6","sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"DB Bent Over Lateral Raise","raw":"DB Bent Over Lateral Raise 4 x 12","supersetWithPrevious":true,"sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Abs","raw":"150 reps Abs","target":150}
+],"swaps":[
+{"text":"BB Shrugs 6 x 10, 1 x 25 for cleans","name":"BB Shrugs","sets":6,"reps":"10","for":", 1 x 25 for cleans"},
+{"text":"Leg Press 5 x 6 for squat","name":"Leg Press","sets":5,"reps":"6","for":"for squat"},
+{"text":"Ham Curls 5 x 20 for goodmornings","name":"Ham Curls","sets":5,"reps":"20","for":"for goodmornings"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 30 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"30","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Banded Pull Aparts","raw":"Banded Pull Aparts 2 x 20","sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 5 x 50, 4 x 60, 4 x 70, 5 x 3 x 80","max":"bench","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"4","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80}]},
+{"kind":"total","name":"Chin Ups","raw":"Chin Ups (change grip), 50 total","cues":["change grip"],"target":50},
+{"kind":"pct","name":"Close Grip Bench","raw":"Close Grip Bench (use 85% bench max), 5 x 65, 5 x 4 x 80, 15 x 50","cues":["use 85% bench max"],"max":"bench","maxFactor":0.85,"sets":[{"reps":"5","percent":65},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"4","percent":80},{"reps":"15","percent":50}]},
+{"kind":"sr","name":"BB Standing Press","raw":"BB Standing Press 5 x 3, 1 x 15","sets":[{"reps":"3"},{"reps":"3"},{"reps":"3"},{"reps":"3"},{"reps":"3"},{"reps":"15"}]},
+{"kind":"total","name":"Dips","raw":"Dips 80 total","target":80},
+{"kind":"sr","name":"DB Row","raw":"DB Row 4 x 6","supersetWithPrevious":true,"sets":[{"reps":"6"},{"reps":"6"},{"reps":"6"},{"reps":"6"}]},
+{"kind":"sr","name":"4 way Neck","raw":"4 way Neck (use machine or partner), 2 x 20","cues":["use machine or partner"],"sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"run","name":"10-10s","raw":"10-10s","count":10},
+{"kind":"run","name":"4-40s","raw":"4-40s","count":4},
+{"kind":"run","name":"4-60s","raw":"4-60s","count":4},
+{"kind":"run","name":"4-80s","raw":"4-80s","count":4}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Lunge Jumps","raw":"Lunge Jumps 4 x 4 (rapid fire)","cues":["rapid fire"],"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 5 x 50, 4 x 60, 3 x 70, 5 x 3 x 80, 65 x amap (touch and go)","cues":["touch and go"],"max":"deadlift","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"3","percent":80},{"reps":"AMAP","percent":65}]},
+{"kind":"sr","name":"Long Jumps","raw":"ss/Long Jumps 4 x 4","supersetWithPrevious":true,"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"sr","name":"3 pos clean","raw":"3 pos cleans 3 x 3 w/ 60% BW","cues":["w/ 60% bodyweight"],"bodyweightPercent":60,"sets":[{"reps":"3"},{"reps":"3"},{"reps":"3"}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 4 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"pct","name":"Back Squat","raw":"Back Squat 4 x 55, 5 x 3 x 70","supersetWithPrevious":true,"max":"squat","maxFactor":1,"sets":[{"reps":"4","percent":55},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70},{"reps":"3","percent":70}]},
+{"kind":"sr","name":"Bent Over Rows","raw":"Bent Over Rows (underhand grip), 4 x 10","cues":["underhand grip"],"sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"sr","name":"DB Hammer Curls","raw":"DB Hammer Curls 5 x 8","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"DB Bench","raw":"ss/ DB Bench 5 x 5, 1 x 15","supersetWithPrevious":true,"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"15"}]},
+{"kind":"total","name":"Abs","raw":"ABS- 150 reps","target":150},
+{"kind":"run","name":"12 stadiums","raw":"12 stadiums","cues":["If no stadium steps nearby do 16 x 100s- 45 sec rest btw"],"count":12}
+],"swaps":[
+{"text":"BW Squat 4 x 20 for lunge jumps","name":"BW Squat","sets":4,"reps":"20","for":"for lunge jumps"},
+{"text":"Reverse Hypers 4 x 20 for dead","name":"Reverse Hypers","sets":4,"reps":"20","for":"for dead"},
+{"text":"BB Cubans 5 x 10 for 3 pos clean","name":"BB Cubans","sets":5,"reps":"10","for":"for 3 pos clean"},
+{"text":"Single Leg Leg Press 5 x 5 for squat","name":"Single Leg Leg Press","sets":5,"reps":"5","for":"for squat"}
+]}
+]},
+{"notes":["Take less rests betweens sets if you need to cut weight"],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Single Leg Vertical Jumps","raw":"Single Leg Vertical Jumps (jump off one foot - land on two), 3 x 4","cues":["jump off one foot - land on two"],"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans, 4 x 60, 3 x 70, 2 x 80, 1 x 90, 4 x 1 x 95","max":"clean","maxFactor":1,"sets":[{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"1","percent":90},{"reps":"1","percent":95},{"reps":"1","percent":95},{"reps":"1","percent":95},{"reps":"1","percent":95}]},
+{"kind":"pct","name":"Squats","raw":"Squats 6 x 50, 4 x 60, 3 x 70, 2 x 80, 1 x 90, 4 x 1 x 95, 15 x 55","max":"squat","maxFactor":1,"sets":[{"reps":"6","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"1","percent":90},{"reps":"1","percent":95},{"reps":"1","percent":95},{"reps":"1","percent":95},{"reps":"1","percent":95},{"reps":"15","percent":55}]},
+{"kind":"sr","name":"BB Split Lunge","raw":"BB Split Lunge 3 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"sr","name":"DB Bent Over Lateral Raise","raw":"DB Bent Over Lateral Raise 4 x 12","sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 3 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"total","name":"Abs","raw":"150 reps Abs","target":150}
+],"swaps":[
+{"text":"DB Shrugs 5 x 8 for cleans","name":"DB Shrugs","sets":5,"reps":"8","for":"for cleans"},
+{"text":"Leg Press 5 x 6 for squat","name":"Leg Press","sets":5,"reps":"6","for":"for squat"},
+{"text":"Ham Curls 5 x 12 for goodmornings","name":"Ham Curls","sets":5,"reps":"12","for":"for goodmornings"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 5 x 30 when done","name":"Calf Raises on Leg Press","sets":5,"reps":"30","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"sr","name":"Banded Pull Aparts","raw":"Banded Pull Aparts 2 x 20","sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"pct","name":"Bench","raw":"Bench 5 x 50, 4 x 65, 3 x 75, 2 x 85, 4 x 1 x 95, 15 x 60","max":"bench","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":65},{"reps":"3","percent":75},{"reps":"2","percent":85},{"reps":"1","percent":95},{"reps":"1","percent":95},{"reps":"1","percent":95},{"reps":"1","percent":95},{"reps":"15","percent":60}]},
+{"kind":"total","name":"Chin Ups","raw":"Chin Ups (change grip), 40 total","cues":["change grip"],"target":40},
+{"kind":"pct","name":"Close Grip Bench","raw":"Close Grip Bench (use 85% bench max), 5 x 65, 3 x 4 x 75","cues":["use 85% bench max"],"max":"bench","maxFactor":0.85,"sets":[{"reps":"5","percent":65},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75}]},
+{"kind":"sr","name":"BB Standing Press","raw":"BB Standing Press 5 x 5","sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"total","name":"Dips","raw":"Dips 60 total","target":60},
+{"kind":"sr","name":"DB Row","raw":"DB Row 4 x 8","supersetWithPrevious":true,"sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"4 way Neck","raw":"4 way Neck (use machine or partner), 2 x 20","cues":["use machine or partner"],"sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"run","name":"10-10s","raw":"10-10s","count":10},
+{"kind":"run","name":"8-40s","raw":"8-40s","count":8},
+{"kind":"run","name":"8-60s","raw":"8-60s","count":8}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Lunge Jumps","raw":"Lunge Jumps 4 x 4 (rapid fire)","cues":["rapid fire"],"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 5 x 50, 4 x 60, 3 x 70, 2 x 80, 5 x 1 x 90-95 range","max":"deadlift","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"2","percent":80},{"reps":"1","percent":90,"percentHigh":95},{"reps":"1","percent":90,"percentHigh":95},{"reps":"1","percent":90,"percentHigh":95},{"reps":"1","percent":90,"percentHigh":95},{"reps":"1","percent":90,"percentHigh":95}]},
+{"kind":"sr","name":"Long Jumps","raw":"ss/ Long Jumps 5 x 4","supersetWithPrevious":true,"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"sr","name":"3 pos clean","raw":"3 pos clean 2 x 4 w/ 60% BW","cues":["w/ 60% bodyweight"],"bodyweightPercent":60,"sets":[{"reps":"4"},{"reps":"4"}]},
+{"kind":"sr","name":"DB Shrugs","raw":"DB Shrugs 4 x 10, 1 x 20","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"20"}]},
+{"kind":"sr","name":"DB Bench","raw":"ss/ DB Bench 4 x 5","supersetWithPrevious":true,"sets":[{"reps":"5"},{"reps":"5"},{"reps":"5"},{"reps":"5"}]},
+{"kind":"sr","name":"Lat Pulldown","raw":"Lat Pulldown 4 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"sr","name":"Curls of choice","raw":"Curls of choice 4 x 8, 1 x 15","sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"15"}]},
+{"kind":"total","name":"Abs","raw":"ABS-150 reps","target":150},
+{"kind":"run","name":"12 stadiums","raw":"12 stadiums","cues":["If no stadium steps nearby do 16 x 100s- 45 sec rest btw"],"count":12}
+],"swaps":[
+{"text":"BW Squat 4 x 20 for lunge jumps","name":"BW Squat","sets":4,"reps":"20","for":"for lunge jumps"},
+{"text":"Reverse Hypers 4 x 20 for dead","name":"Reverse Hypers","sets":4,"reps":"20","for":"for dead"},
+{"text":"BB Cubans 5 x 10 for 3 pos clean","name":"BB Cubans","sets":5,"reps":"10","for":"for 3 pos clean"},
+{"text":"Single Leg Leg Press 5 x 5 for squat","name":"Single Leg Leg Press","sets":5,"reps":"5","for":"for squat"}
+]}
+]},
+{"notes":["Take less rests betweens sets if you need to cut weight","MAXING NEXT WEEK!"],"days":[
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Single Leg Vertical Jumps","raw":"Single Leg Vertical Jumps (jump off one foot - land on two), 3 x 4","cues":["jump off one foot - land on two"],"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"pct","name":"Hang Cleans","raw":"Hang Cleans, 4 x 60, 3 x 70, 3 x 80, 6 x 2 x 85","max":"clean","maxFactor":1,"sets":[{"reps":"4","percent":60},{"reps":"3","percent":70},{"reps":"3","percent":80},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85}]},
+{"kind":"pct","name":"Squats","raw":"Squats 6 x 50, 6 x 60, 4 x 75, 5 x 2 x 85, 15 x 55","max":"squat","maxFactor":1,"sets":[{"reps":"6","percent":50},{"reps":"6","percent":60},{"reps":"4","percent":75},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"15","percent":55}]},
+{"kind":"sr","name":"DB Bent Over Lateral Raise","raw":"DB Bent Over Lateral Raise 4 x 12","sets":[{"reps":"12"},{"reps":"12"},{"reps":"12"},{"reps":"12"}]},
+{"kind":"sr","name":"Goodmornings","raw":"Goodmornings 5 x 10","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"total","name":"Abs","raw":"ABS-200 reps","target":200}
+],"swaps":[
+{"text":"DB Shrugs 5 x 8 for cleans","name":"DB Shrugs","sets":5,"reps":"8","for":"for cleans"},
+{"text":"Leg Press 5 x 6 for squat","name":"Leg Press","sets":5,"reps":"6","for":"for squat"},
+{"text":"Ham Curls 5 x 12 for goodmornings","name":"Ham Curls","sets":5,"reps":"12","for":"for goodmornings"},
+{"text":"Leg Ext 5 x 12 for lunge","name":"Leg Ext","sets":5,"reps":"12","for":"for lunge"},
+{"text":"Calf Raises on Leg Press 4 x 40 when done","name":"Calf Raises on Leg Press","sets":4,"reps":"40","for":"when done"}
+]},
+{"notes":[],"exercises":[
+{"kind":"pct","name":"Bench","raw":"Bench 5 x 50, 4 x 60, 3 x 75, 4 x 4 x 85, 85 x amap, 15 x 60","max":"bench","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":75},{"reps":"4","percent":85},{"reps":"4","percent":85},{"reps":"4","percent":85},{"reps":"4","percent":85},{"reps":"AMAP","percent":85},{"reps":"15","percent":60}]},
+{"kind":"sr","name":"Chin Ups","raw":"Chin Ups (change grip), 3 x 10, 1 x failure","cues":["change grip"],"sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"max"}]},
+{"kind":"pct","name":"Close Grip Bench","raw":"Close Grip Bench (use 80% bench max), 5 x 65, 5 x 4 x 75","cues":["use 80% bench max"],"max":"bench","maxFactor":0.8,"sets":[{"reps":"5","percent":65},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75}]},
+{"kind":"sr","name":"BB Standing Press","raw":"BB Standing Press 4 x 10, 1 x failure","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"max"}]},
+{"kind":"total","name":"Dips","raw":"Dips 60 total","target":60},
+{"kind":"sr","name":"DB Row","raw":"DB Row 4 x 8","supersetWithPrevious":true,"sets":[{"reps":"8"},{"reps":"8"},{"reps":"8"},{"reps":"8"}]},
+{"kind":"sr","name":"4 way Neck","raw":"4 way Neck (use machine or partner), 2 x 20","cues":["use machine or partner"],"sets":[{"reps":"20"},{"reps":"20"}]},
+{"kind":"run","name":"10-10s","raw":"10-10s","count":10},
+{"kind":"run","name":"6-40s","raw":"6-40s","count":6},
+{"kind":"run","name":"6-60s","raw":"6-60s","count":6}
+],"swaps":[
+]},
+{"notes":[],"exercises":[
+{"kind":"text","name":"Dynamic Warm-Up","raw":"Dynamic Warm-Up"},
+{"kind":"sr","name":"Lunge Jumps","raw":"Lunge Jumps 4 x 4 (rapid fire)","cues":["rapid fire"],"sets":[{"reps":"4"},{"reps":"4"},{"reps":"4"},{"reps":"4"}]},
+{"kind":"pct","name":"Deadlift","raw":"Deadlift 5 x 50, 4 x 60, 3 x 75, 5 x 2 x 85, 15 x 60","max":"deadlift","maxFactor":1,"sets":[{"reps":"5","percent":50},{"reps":"4","percent":60},{"reps":"3","percent":75},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"2","percent":85},{"reps":"15","percent":60}]},
+{"kind":"sr","name":"BB Shrugs","raw":"BB Shrugs 4 x 15","sets":[{"reps":"15"},{"reps":"15"},{"reps":"15"},{"reps":"15"}]},
+{"kind":"pct","name":"Front Squat","raw":"Front Squat (use 70% squat max), 4 x 65, 4 x 4 x 75","cues":["use 70% squat max"],"max":"squat","maxFactor":0.7,"sets":[{"reps":"4","percent":65},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75},{"reps":"4","percent":75}]},
+{"kind":"sr","name":"Bent Over Rows","raw":"Bent Over Rows (underhand grip), 4 x 10","cues":["underhand grip"],"sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"}]},
+{"kind":"sr","name":"BB Curls","raw":"BB Curls 4 x 10, 1 x 20","sets":[{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"10"},{"reps":"20"}]},
+{"kind":"total","name":"Abs","raw":"Abs- 200 reps","target":200},
+{"kind":"run","name":"6 x 1/2 gassers","raw":"6 x 1/2 gassers","cues":["sprint width of field 2x","Rest: 45 seconds between reps","Target Time: Under 18 seconds"],"count":6}
+],"swaps":[
+{"text":"BW Squat 4 x 20 for lunge jumps","name":"BW Squat","sets":4,"reps":"20","for":"for lunge jumps"},
+{"text":"Reverse Hypers 4 x 20 for dead","name":"Reverse Hypers","sets":4,"reps":"20","for":"for dead"},
+{"text":"Bird Dogs 3 x 15","name":"Bird Dogs","sets":3,"reps":"15","for":""},
+{"text":"Single Leg Leg Press 5 x 10 for squat","name":"Single Leg Leg Press","sets":5,"reps":"10","for":"for squat"}
+]}
+]}
+]
+}

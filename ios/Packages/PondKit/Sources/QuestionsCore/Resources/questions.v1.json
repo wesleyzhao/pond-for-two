@@ -1,0 +1,2666 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "warmup",
+      "title": "Warm-ups",
+      "blurb": "Quick, light questions for busy days.",
+      "questions": [
+        {
+          "id": "warmup-001",
+          "kind": "open",
+          "text": "What was the best single bite you ate this week?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-002",
+          "kind": "open",
+          "text": "Which song would you play first if your partner handed you the speaker right now?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-003",
+          "kind": "open",
+          "text": "What tiny thing made you smile today?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-004",
+          "kind": "pick",
+          "text": "Which would you take right now, no questions asked?",
+          "options": [
+            "A long nap",
+            "A great snack"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "warmup-005",
+          "kind": "open",
+          "text": "Name one small thing your partner does that you would miss if it stopped.",
+          "depth": 2
+        },
+        {
+          "id": "warmup-006",
+          "kind": "open",
+          "text": "What did you spend too long looking at on your phone today?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-007",
+          "kind": "open",
+          "text": "Which piece of clothing would you wear every day if nobody noticed?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-008",
+          "kind": "pick",
+          "text": "How do you like the room when you sleep?",
+          "options": [
+            "Cold, lots of blankets",
+            "Warm and cozy"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "warmup-009",
+          "kind": "open",
+          "text": "What word or phrase do you catch yourself saying too much lately?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-010",
+          "kind": "open",
+          "text": "Describe the dullest ten minutes of your day today.",
+          "depth": 1
+        },
+        {
+          "id": "warmup-011",
+          "kind": "open",
+          "text": "What smell would make you stop walking and turn around?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-012",
+          "kind": "open",
+          "text": "What small thing did you buy recently that you are weirdly pleased with?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-013",
+          "kind": "pick",
+          "text": "Which message from your partner lands better in the middle of your day?",
+          "options": [
+            "A funny photo",
+            "A sweet line"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "warmup-014",
+          "kind": "open",
+          "text": "Which plan this week would you be secretly relieved to see canceled?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-015",
+          "kind": "open",
+          "text": "What do you order so reliably that your partner could order it for you?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-016",
+          "kind": "open",
+          "text": "Which tiny habit of yours do you think your partner finds funny?",
+          "depth": 2
+        },
+        {
+          "id": "warmup-017",
+          "kind": "open",
+          "text": "What was on your mind while you brushed your teeth this morning?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-018",
+          "kind": "pick",
+          "text": "If dinner tonight were only up to you, which would it be?",
+          "options": [
+            "Something homemade",
+            "Something delivered"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "warmup-019",
+          "kind": "open",
+          "text": "What are you watching, reading or listening to that you'd like your partner to try?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-020",
+          "kind": "open",
+          "text": "Which everyday sound do you find oddly comforting?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-021",
+          "kind": "open",
+          "text": "What did you nod along to recently without really understanding it?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-022",
+          "kind": "open",
+          "text": "Which item on your to-do list do you keep quietly skipping?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-023",
+          "kind": "open",
+          "text": "When did your partner last pop into your head today, and what set it off?",
+          "depth": 2
+        },
+        {
+          "id": "warmup-024",
+          "kind": "open",
+          "text": "What small luxury would you refuse to give up?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-025",
+          "kind": "pick",
+          "text": "How is your battery at this exact moment?",
+          "options": [
+            "Fully charged",
+            "Running on fumes"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "warmup-026",
+          "kind": "open",
+          "text": "What snack would you hide from your partner if you thought you could get away with it?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-027",
+          "kind": "open",
+          "text": "What sound tells you your partner is nearby before you even see them?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-028",
+          "kind": "open",
+          "text": "Give today a score out of ten and name the thing that decided it.",
+          "depth": 1
+        },
+        {
+          "id": "warmup-029",
+          "kind": "open",
+          "text": "What did you do today that deserves a very small medal?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-030",
+          "kind": "open",
+          "text": "Name a food your partner loves that you just don't get.",
+          "depth": 1
+        },
+        {
+          "id": "warmup-031",
+          "kind": "pick",
+          "text": "Your partner is running late. What do you do?",
+          "options": [
+            "Wait it out happily",
+            "Text for updates"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "warmup-032",
+          "kind": "open",
+          "text": "What is one thing under an hour you'd like the two of you to do this weekend?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-033",
+          "kind": "open",
+          "text": "After a long day, what meal fixes almost everything for you?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-034",
+          "kind": "pick",
+          "text": "An unknown number calls you. What happens?",
+          "options": [
+            "I pick up",
+            "I let it ring"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "warmup-035",
+          "kind": "open",
+          "text": "What small rule do you live by that nobody asked you to follow?",
+          "depth": 2
+        },
+        {
+          "id": "warmup-036",
+          "kind": "open",
+          "text": "Which photo on your phone do you look at more than you would admit?",
+          "depth": 2
+        },
+        {
+          "id": "warmup-037",
+          "kind": "open",
+          "text": "If today were a movie, what would the title be?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-038",
+          "kind": "open",
+          "text": "What did your partner say recently that made you laugh?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-039",
+          "kind": "pick",
+          "text": "When do you eat the best bite on your plate?",
+          "options": [
+            "Right away",
+            "Saved for last"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "warmup-040",
+          "kind": "open",
+          "text": "What tiny thing are you a little too competitive about?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-041",
+          "kind": "open",
+          "text": "What was the last thing you looked up out of pure curiosity?",
+          "depth": 1
+        },
+        {
+          "id": "warmup-042",
+          "kind": "open",
+          "text": "What nickname for your partner exists only inside your head?",
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Memory lane",
+      "blurb": "Where you each came from and how the two of you began.",
+      "questions": [
+        {
+          "id": "memory-001",
+          "kind": "open",
+          "text": "What is the first thing you remember noticing about your partner?",
+          "depth": 1
+        },
+        {
+          "id": "memory-002",
+          "kind": "open",
+          "text": "Which part of an early date with your partner do you replay most?",
+          "depth": 2
+        },
+        {
+          "id": "memory-003",
+          "kind": "open",
+          "text": "What smell takes you straight back to the home you grew up in?",
+          "depth": 1
+        },
+        {
+          "id": "memory-004",
+          "kind": "pick",
+          "text": "Who made the first move?",
+          "options": [
+            "I did",
+            "My partner did"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "memory-005",
+          "kind": "open",
+          "text": "Right after you met your partner, how did you describe them to someone else?",
+          "depth": 2
+        },
+        {
+          "id": "memory-006",
+          "kind": "open",
+          "text": "Where were you when you first thought this might be something serious?",
+          "depth": 3
+        },
+        {
+          "id": "memory-007",
+          "kind": "open",
+          "text": "Name a rule from your childhood home that you still half follow.",
+          "depth": 1
+        },
+        {
+          "id": "memory-008",
+          "kind": "open",
+          "text": "What were you nervous about before your first real date with your partner?",
+          "depth": 2
+        },
+        {
+          "id": "memory-009",
+          "kind": "open",
+          "text": "Describe a small moment from a trip together that never made it into a photo.",
+          "depth": 2
+        },
+        {
+          "id": "memory-010",
+          "kind": "open",
+          "text": "Who from your childhood do you wish your partner could have met?",
+          "depth": 3
+        },
+        {
+          "id": "memory-011",
+          "kind": "open",
+          "text": "What is the earliest time you remember your partner making you laugh hard?",
+          "depth": 1
+        },
+        {
+          "id": "memory-012",
+          "kind": "pick",
+          "text": "Looking back, how did the start of you two feel?",
+          "options": [
+            "Slow burn",
+            "All at once"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "memory-013",
+          "kind": "open",
+          "text": "In the first month, what did you get wrong about your partner?",
+          "depth": 2
+        },
+        {
+          "id": "memory-014",
+          "kind": "open",
+          "text": "What did you want to be at age ten, and what became of that plan?",
+          "depth": 1
+        },
+        {
+          "id": "memory-015",
+          "kind": "open",
+          "text": "Which place from your past would you most like to walk your partner through?",
+          "depth": 2
+        },
+        {
+          "id": "memory-016",
+          "kind": "open",
+          "text": "What did your partner say early on that you have never forgotten?",
+          "depth": 3
+        },
+        {
+          "id": "memory-017",
+          "kind": "open",
+          "text": "Tell the story of your worst travel mishap together in two sentences.",
+          "depth": 1
+        },
+        {
+          "id": "memory-018",
+          "kind": "pick",
+          "text": "As a child, where were you more likely to be found?",
+          "options": [
+            "Outside somewhere",
+            "Indoors with a project"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "memory-019",
+          "kind": "open",
+          "text": "What childhood afternoon can you still picture in detail?",
+          "depth": 2
+        },
+        {
+          "id": "memory-020",
+          "kind": "open",
+          "text": "What was the first thing you ever cooked or made for your partner?",
+          "depth": 1
+        },
+        {
+          "id": "memory-021",
+          "kind": "open",
+          "text": "The first time you two stayed up far too late talking, what was it about?",
+          "depth": 2
+        },
+        {
+          "id": "memory-022",
+          "kind": "open",
+          "text": "Which year of your life do you wish your partner had seen up close?",
+          "depth": 3
+        },
+        {
+          "id": "memory-023",
+          "kind": "open",
+          "text": "What story do people who knew you as a small child love to tell about you?",
+          "depth": 1
+        },
+        {
+          "id": "memory-024",
+          "kind": "pick",
+          "text": "Which would you revisit for one evening?",
+          "options": [
+            "Our first date",
+            "Our best trip"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "memory-025",
+          "kind": "open",
+          "text": "Think of your first real disagreement as a couple. What was it about?",
+          "depth": 2
+        },
+        {
+          "id": "memory-026",
+          "kind": "open",
+          "text": "Whose opinion of your partner mattered most to you at the start?",
+          "depth": 2
+        },
+        {
+          "id": "memory-027",
+          "kind": "open",
+          "text": "What ordinary day with your partner would you happily live one more time?",
+          "depth": 3
+        },
+        {
+          "id": "memory-028",
+          "kind": "open",
+          "text": "Where was the first photo of the two of you taken?",
+          "depth": 1
+        },
+        {
+          "id": "memory-029",
+          "kind": "open",
+          "text": "What do you remember about first meeting the people closest to your partner?",
+          "depth": 2
+        },
+        {
+          "id": "memory-030",
+          "kind": "pick",
+          "text": "Which were you as a teenager?",
+          "options": [
+            "Rule follower",
+            "Rule bender"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "memory-031",
+          "kind": "open",
+          "text": "What did you almost not do that led to you and your partner being together?",
+          "depth": 3
+        },
+        {
+          "id": "memory-032",
+          "kind": "open",
+          "text": "Describe yourself at fifteen in one honest sentence.",
+          "depth": 2
+        },
+        {
+          "id": "memory-033",
+          "kind": "open",
+          "text": "Which of your partner's old stories do you never get tired of hearing?",
+          "depth": 1
+        },
+        {
+          "id": "memory-034",
+          "kind": "open",
+          "text": "When did you first feel completely at ease around your partner?",
+          "depth": 2
+        },
+        {
+          "id": "memory-035",
+          "kind": "open",
+          "text": "What was your life like the year before you met your partner?",
+          "depth": 2
+        },
+        {
+          "id": "memory-036",
+          "kind": "pick",
+          "text": "Who has the better memory for your shared history?",
+          "options": [
+            "I do",
+            "My partner does"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "memory-037",
+          "kind": "open",
+          "text": "As a teenager, what did you believe about love that makes you smile now?",
+          "depth": 2
+        },
+        {
+          "id": "memory-038",
+          "kind": "open",
+          "text": "What did an adult say to you as a child that has stuck for good?",
+          "depth": 3
+        },
+        {
+          "id": "memory-039",
+          "kind": "open",
+          "text": "If you could reread one old message between you and your partner, which one?",
+          "depth": 2
+        },
+        {
+          "id": "memory-040",
+          "kind": "open",
+          "text": "What part of your life before your partner do you miss a little?",
+          "depth": 3
+        },
+        {
+          "id": "memory-041",
+          "kind": "open",
+          "text": "What was the first place that felt like it belonged to the two of you?",
+          "depth": 2
+        },
+        {
+          "id": "memory-042",
+          "kind": "pick",
+          "text": "Which would you rather look through together tonight?",
+          "options": [
+            "My childhood photos",
+            "Our earliest messages"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "memory-043",
+          "kind": "open",
+          "text": "What tiny detail from the day you met your partner has stayed oddly sharp?",
+          "depth": 2
+        },
+        {
+          "id": "memory-044",
+          "kind": "open",
+          "text": "What is the bravest thing you have watched your partner do?",
+          "depth": 3
+        }
+      ]
+    },
+    {
+      "id": "dreams",
+      "title": "Dreams and plans",
+      "blurb": "The future you are building, from next year to old age.",
+      "questions": [
+        {
+          "id": "dreams-001",
+          "kind": "open",
+          "text": "Picture an ordinary Tuesday ten years from now. What are you doing at 7pm?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-002",
+          "kind": "open",
+          "text": "If work became optional tomorrow, how would you fill a regular weekday?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-003",
+          "kind": "pick",
+          "text": "Where would you rather wake up ten years from now?",
+          "options": [
+            "Near the sea",
+            "Near the mountains"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "dreams-004",
+          "kind": "open",
+          "text": "Which of your partner's money habits do you quietly wish you had?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-005",
+          "kind": "open",
+          "text": "What is a goal you have never said out loud because it sounds too big?",
+          "depth": 3
+        },
+        {
+          "id": "dreams-006",
+          "kind": "open",
+          "text": "Describe the view from the window of the home you daydream about.",
+          "depth": 1
+        },
+        {
+          "id": "dreams-007",
+          "kind": "open",
+          "text": "Which journey would you rather do slowly, over a month, than rush in a week?",
+          "depth": 1
+        },
+        {
+          "id": "dreams-008",
+          "kind": "open",
+          "text": "In ten years, what do you hope is exactly the same about the two of you?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-009",
+          "kind": "pick",
+          "text": "A surprise windfall lands in your lap. What is your first instinct?",
+          "options": [
+            "Save most of it",
+            "Spend it on a memory"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "dreams-010",
+          "kind": "open",
+          "text": "Which part of your work would you keep doing even if nobody paid you for it?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-011",
+          "kind": "open",
+          "text": "How would you know, in everyday terms, that you had enough money?",
+          "depth": 3
+        },
+        {
+          "id": "dreams-012",
+          "kind": "open",
+          "text": "If your partner started over tomorrow, what job would they be brilliant at?",
+          "depth": 1
+        },
+        {
+          "id": "dreams-013",
+          "kind": "open",
+          "text": "When you picture a full table twenty years from now, who is sitting at it?",
+          "depth": 3
+        },
+        {
+          "id": "dreams-014",
+          "kind": "open",
+          "text": "Ideally, what is within a ten-minute walk of your future front door?",
+          "depth": 1
+        },
+        {
+          "id": "dreams-015",
+          "kind": "pick",
+          "text": "Which sounds more like the later life you want?",
+          "options": [
+            "Busy, full of people",
+            "Quiet and unhurried"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "dreams-016",
+          "kind": "open",
+          "text": "What would you start putting money aside for tomorrow if your partner said yes?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-017",
+          "kind": "open",
+          "text": "Where do you picture the two of you celebrating an anniversary many years from now?",
+          "depth": 1
+        },
+        {
+          "id": "dreams-018",
+          "kind": "open",
+          "text": "By this time next year, what do you want to be able to say you did?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-019",
+          "kind": "pick",
+          "text": "How do you like a big trip to be planned?",
+          "options": [
+            "Every day mapped out",
+            "Just the tickets"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "dreams-020",
+          "kind": "open",
+          "text": "What did you learn about money growing up that you would like to unlearn?",
+          "depth": 3
+        },
+        {
+          "id": "dreams-021",
+          "kind": "open",
+          "text": "Which dream of your partner's do you most want to help make happen?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-022",
+          "kind": "open",
+          "text": "If the two of you moved somewhere new for just one year, where would you vote for?",
+          "depth": 1
+        },
+        {
+          "id": "dreams-023",
+          "kind": "open",
+          "text": "What risk would you take if you knew your partner was fully behind it?",
+          "depth": 3
+        },
+        {
+          "id": "dreams-024",
+          "kind": "pick",
+          "text": "Which would you choose for the next chapter?",
+          "options": [
+            "Same place, deeper roots",
+            "Somewhere brand new"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "dreams-025",
+          "kind": "open",
+          "text": "What would you love to be able to pay for, for someone else, one day?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-026",
+          "kind": "open",
+          "text": "In your ideal week ten years on, how many evenings are just the two of you?",
+          "depth": 1
+        },
+        {
+          "id": "dreams-027",
+          "kind": "open",
+          "text": "When you imagine growing old together, what small scene comes to mind first?",
+          "depth": 3
+        },
+        {
+          "id": "dreams-028",
+          "kind": "open",
+          "text": "What skill do you hope to be surprisingly good at by the time you are old?",
+          "depth": 1
+        },
+        {
+          "id": "dreams-029",
+          "kind": "open",
+          "text": "How do you hope a guest would describe the home the two of you make?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-030",
+          "kind": "pick",
+          "text": "If you had to pick one for the next ten years, which would you take?",
+          "options": [
+            "More time",
+            "More money"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "dreams-031",
+          "kind": "open",
+          "text": "What would you try for work if failing at it cost you nothing?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-032",
+          "kind": "open",
+          "text": "What is one decision about the future you wish the two of you would make soon?",
+          "depth": 3
+        },
+        {
+          "id": "dreams-033",
+          "kind": "open",
+          "text": "What part of your current routine do you hope your future self has dropped?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-034",
+          "kind": "open",
+          "text": "Whose life at seventy looks like one you would happily copy?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-035",
+          "kind": "pick",
+          "text": "How do you like to go after a big goal?",
+          "options": [
+            "Slow and steady",
+            "All in, right now"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "dreams-036",
+          "kind": "open",
+          "text": "Which money topic do you find hardest to bring up, even with your partner?",
+          "depth": 3
+        },
+        {
+          "id": "dreams-037",
+          "kind": "open",
+          "text": "What small thing do you want on the calendar every week, ten years from now?",
+          "depth": 1
+        },
+        {
+          "id": "dreams-038",
+          "kind": "open",
+          "text": "If a child in your life remembers one thing about time with you, what should it be?",
+          "depth": 3
+        },
+        {
+          "id": "dreams-039",
+          "kind": "open",
+          "text": "What do you think your partner secretly wants to do with their life someday?",
+          "depth": 2
+        },
+        {
+          "id": "dreams-040",
+          "kind": "pick",
+          "text": "Which home would you pick if the price were the same?",
+          "options": [
+            "Small, great location",
+            "Roomy, further out"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "dreams-041",
+          "kind": "open",
+          "text": "What is one way you hope to be a better partner five years from now?",
+          "depth": 3
+        },
+        {
+          "id": "dreams-042",
+          "kind": "open",
+          "text": "Finish this sentence: in ten years, I hope we finally have time to...",
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "title": "Day to day",
+      "blurb": "How the two of you run ordinary life together.",
+      "questions": [
+        {
+          "id": "daily-001",
+          "kind": "open",
+          "text": "Which chore do you secretly not mind doing?",
+          "depth": 1
+        },
+        {
+          "id": "daily-002",
+          "kind": "open",
+          "text": "What errand is actually nicer when the two of you do it together?",
+          "depth": 1
+        },
+        {
+          "id": "daily-003",
+          "kind": "pick",
+          "text": "When you are stressed, what helps more at first?",
+          "options": [
+            "Talk it through",
+            "Quiet company"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "daily-004",
+          "kind": "open",
+          "text": "What small habit of your partner's quietly makes your days easier?",
+          "depth": 2
+        },
+        {
+          "id": "daily-005",
+          "kind": "open",
+          "text": "After a rough day, what is the first thing you want from your partner?",
+          "depth": 2
+        },
+        {
+          "id": "daily-006",
+          "kind": "open",
+          "text": "What task do you wish the two of you could hand to someone else forever?",
+          "depth": 1
+        },
+        {
+          "id": "daily-007",
+          "kind": "open",
+          "text": "How can your partner tell you are running on empty before you say it?",
+          "depth": 2
+        },
+        {
+          "id": "daily-008",
+          "kind": "pick",
+          "text": "Which sounds better after a draining week?",
+          "options": [
+            "A slow morning",
+            "An early night"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "daily-009",
+          "kind": "open",
+          "text": "Which of your routines would you be most upset to lose?",
+          "depth": 2
+        },
+        {
+          "id": "daily-010",
+          "kind": "open",
+          "text": "What time of day are you easiest to talk to about plans and logistics?",
+          "depth": 1
+        },
+        {
+          "id": "daily-011",
+          "kind": "open",
+          "text": "When you go quiet under stress, what do you hope your partner does?",
+          "depth": 3
+        },
+        {
+          "id": "daily-012",
+          "kind": "open",
+          "text": "What everyday job do you think you do better than your partner?",
+          "depth": 1
+        },
+        {
+          "id": "daily-013",
+          "kind": "pick",
+          "text": "How do you prefer to tackle a big tidy-up?",
+          "options": [
+            "All at once",
+            "A bit each day"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "daily-014",
+          "kind": "open",
+          "text": "What do you do for the two of you that you suspect goes unnoticed?",
+          "depth": 3
+        },
+        {
+          "id": "daily-015",
+          "kind": "open",
+          "text": "Which small daily moment with your partner would you never want to rush?",
+          "depth": 2
+        },
+        {
+          "id": "daily-016",
+          "kind": "open",
+          "text": "What is the kindest thing your partner can say when you are overwhelmed?",
+          "depth": 3
+        },
+        {
+          "id": "daily-017",
+          "kind": "open",
+          "text": "What habit of yours has your partner patiently learned to live with?",
+          "depth": 2
+        },
+        {
+          "id": "daily-018",
+          "kind": "open",
+          "text": "How do you like to be greeted after a long day apart?",
+          "depth": 1
+        },
+        {
+          "id": "daily-019",
+          "kind": "pick",
+          "text": "When your partner vents about their day, what is your first instinct?",
+          "options": [
+            "Fix it",
+            "Just listen"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "daily-020",
+          "kind": "open",
+          "text": "What would make your mornings ten percent better?",
+          "depth": 1
+        },
+        {
+          "id": "daily-021",
+          "kind": "open",
+          "text": "What tiny ritual do the two of you have that nobody else would understand?",
+          "depth": 2
+        },
+        {
+          "id": "daily-022",
+          "kind": "open",
+          "text": "Which recurring decision are you most tired of making?",
+          "depth": 1
+        },
+        {
+          "id": "daily-023",
+          "kind": "open",
+          "text": "What is on your mind this week that your partner might not know about?",
+          "depth": 3
+        },
+        {
+          "id": "daily-024",
+          "kind": "open",
+          "text": "When your partner is stressed, what do you do that you think actually helps?",
+          "depth": 2
+        },
+        {
+          "id": "daily-025",
+          "kind": "open",
+          "text": "What chore swap would you offer your partner right now?",
+          "depth": 1
+        },
+        {
+          "id": "daily-026",
+          "kind": "open",
+          "text": "What do you tend to put off until your partner reminds you?",
+          "depth": 1
+        },
+        {
+          "id": "daily-027",
+          "kind": "pick",
+          "text": "Heading out the door, which are you more likely to be?",
+          "options": [
+            "Ten minutes early",
+            "Five minutes late"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "daily-028",
+          "kind": "open",
+          "text": "How much time alone do you need in a normal week to feel like yourself?",
+          "depth": 2
+        },
+        {
+          "id": "daily-029",
+          "kind": "open",
+          "text": "What meal would you gladly eat every week without complaint?",
+          "depth": 1
+        },
+        {
+          "id": "daily-030",
+          "kind": "open",
+          "text": "Which task will you and your partner never agree on the right way to do?",
+          "depth": 1
+        },
+        {
+          "id": "daily-031",
+          "kind": "open",
+          "text": "In the first ten minutes after you wake up, what do you need most?",
+          "depth": 1
+        },
+        {
+          "id": "daily-032",
+          "kind": "open",
+          "text": "What routine would you like the two of you to start this month?",
+          "depth": 2
+        },
+        {
+          "id": "daily-033",
+          "kind": "pick",
+          "text": "A free hour appears out of nowhere. What do you do with it?",
+          "options": [
+            "Get things done",
+            "Do nothing at all"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "daily-034",
+          "kind": "open",
+          "text": "Think of a chaotic day you two handled well. What made it work?",
+          "depth": 3
+        },
+        {
+          "id": "daily-035",
+          "kind": "open",
+          "text": "If your partner had a free afternoon to themselves, what do you hope they would do with it?",
+          "depth": 2
+        },
+        {
+          "id": "daily-036",
+          "kind": "open",
+          "text": "How should your partner bring it up when something about your daily habits bothers them?",
+          "depth": 3
+        },
+        {
+          "id": "daily-037",
+          "kind": "open",
+          "text": "What is your favorite way to spend twenty unplanned minutes together?",
+          "depth": 1
+        },
+        {
+          "id": "daily-038",
+          "kind": "open",
+          "text": "What makes you feel looked after on a completely unremarkable day?",
+          "depth": 2
+        },
+        {
+          "id": "daily-039",
+          "kind": "pick",
+          "text": "Which would you rather take on for a meal together?",
+          "options": [
+            "Cooking",
+            "Cleaning up after"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "daily-040",
+          "kind": "open",
+          "text": "What unwritten rule do the two of you follow without ever having discussed it?",
+          "depth": 2
+        },
+        {
+          "id": "daily-041",
+          "kind": "open",
+          "text": "What do you do differently now because of how your partner likes it?",
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "id": "deep",
+      "title": "The deep end",
+      "blurb": "Bigger questions about fears, family and what you each need.",
+      "questions": [
+        {
+          "id": "deep-001",
+          "kind": "open",
+          "text": "What did your family never say out loud that you wish someone had?",
+          "depth": 3
+        },
+        {
+          "id": "deep-002",
+          "kind": "open",
+          "text": "After a disagreement, what small thing from your partner tells you the two of you are okay again?",
+          "depth": 2
+        },
+        {
+          "id": "deep-003",
+          "kind": "open",
+          "text": "What can you handle now that would have flattened you five years ago?",
+          "depth": 2
+        },
+        {
+          "id": "deep-004",
+          "kind": "pick",
+          "text": "After an argument, what do you need first?",
+          "options": [
+            "Space to cool off",
+            "To talk it through"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "deep-005",
+          "kind": "open",
+          "text": "Without knowing it, your partner does something that makes you feel safe. What is it?",
+          "depth": 2
+        },
+        {
+          "id": "deep-006",
+          "kind": "open",
+          "text": "What fear do you rarely mention because it sounds too small or too silly?",
+          "depth": 3
+        },
+        {
+          "id": "deep-007",
+          "kind": "open",
+          "text": "Which of your moves in an argument did you pick up from watching someone else?",
+          "depth": 3
+        },
+        {
+          "id": "deep-008",
+          "kind": "open",
+          "text": "What are you proud of that you almost never get to talk about?",
+          "depth": 2
+        },
+        {
+          "id": "deep-009",
+          "kind": "pick",
+          "text": "Which feels more like love to you?",
+          "options": [
+            "Being known",
+            "Being chosen"
+          ],
+          "depth": 3
+        },
+        {
+          "id": "deep-010",
+          "kind": "open",
+          "text": "What is something you find hard to ask for, even from your partner?",
+          "depth": 3
+        },
+        {
+          "id": "deep-011",
+          "kind": "open",
+          "text": "What did your family get right that you want to carry into your life with your partner?",
+          "depth": 2
+        },
+        {
+          "id": "deep-012",
+          "kind": "open",
+          "text": "Think of an apology from your partner that really landed. What made it work?",
+          "depth": 2
+        },
+        {
+          "id": "deep-013",
+          "kind": "open",
+          "text": "Where in your life do you still feel like you are pretending to be braver than you are?",
+          "depth": 3
+        },
+        {
+          "id": "deep-014",
+          "kind": "open",
+          "text": "How can your partner tell the difference between you needing space and you needing company?",
+          "depth": 2
+        },
+        {
+          "id": "deep-015",
+          "kind": "pick",
+          "text": "Which is harder for you to say?",
+          "options": [
+            "I was wrong",
+            "I need help"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "deep-016",
+          "kind": "open",
+          "text": "What part of how you were raised are you working hard not to repeat?",
+          "depth": 3
+        },
+        {
+          "id": "deep-017",
+          "kind": "open",
+          "text": "Since the two of you got together, what have you stopped being afraid of?",
+          "depth": 2
+        },
+        {
+          "id": "deep-018",
+          "kind": "open",
+          "text": "Which worry about the future visits you more often than you admit?",
+          "depth": 3
+        },
+        {
+          "id": "deep-019",
+          "kind": "open",
+          "text": "When you feel criticized, what do you most need to hear first?",
+          "depth": 2
+        },
+        {
+          "id": "deep-020",
+          "kind": "open",
+          "text": "What question are you still waiting for your partner to ask you?",
+          "depth": 3
+        },
+        {
+          "id": "deep-021",
+          "kind": "pick",
+          "text": "When you are hurting, what helps more from your partner?",
+          "options": [
+            "Being held",
+            "Being heard"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "deep-022",
+          "kind": "open",
+          "text": "As a teenager, what did you need more of that you are still a little hungry for?",
+          "depth": 3
+        },
+        {
+          "id": "deep-023",
+          "kind": "open",
+          "text": "Describe a mistake you made with your partner that taught you something you still use.",
+          "depth": 2
+        },
+        {
+          "id": "deep-024",
+          "kind": "open",
+          "text": "Name one thing you would stand firm on even if everyone you love disagreed.",
+          "depth": 3
+        },
+        {
+          "id": "deep-025",
+          "kind": "open",
+          "text": "What do you do for your partner that you hope they read as love, even if you never say so?",
+          "depth": 2
+        },
+        {
+          "id": "deep-026",
+          "kind": "open",
+          "text": "What did the relationships you watched growing up teach you to expect from love?",
+          "depth": 3
+        },
+        {
+          "id": "deep-027",
+          "kind": "pick",
+          "text": "Growing up, which was more true in your home?",
+          "options": [
+            "Feelings were shown",
+            "Feelings were kept in"
+          ],
+          "depth": 3
+        },
+        {
+          "id": "deep-028",
+          "kind": "open",
+          "text": "Who showed you the most about how to treat people?",
+          "depth": 2
+        },
+        {
+          "id": "deep-029",
+          "kind": "open",
+          "text": "The hardest season of your life left something behind in you. What is it?",
+          "depth": 3
+        },
+        {
+          "id": "deep-030",
+          "kind": "open",
+          "text": "What has your partner taught you about yourself without ever sitting you down to say it?",
+          "depth": 2
+        },
+        {
+          "id": "deep-031",
+          "kind": "open",
+          "text": "When you are scared, what do you do that looks like something else from the outside?",
+          "depth": 3
+        },
+        {
+          "id": "deep-032",
+          "kind": "pick",
+          "text": "When your partner is upset with you, which is harder to sit through?",
+          "options": [
+            "Their silence",
+            "Their words"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "deep-033",
+          "kind": "open",
+          "text": "What would make a hard topic easier for you to bring up with your partner?",
+          "depth": 3
+        },
+        {
+          "id": "deep-034",
+          "kind": "open",
+          "text": "On a day when you have failed at something, what do you need from your partner?",
+          "depth": 2
+        },
+        {
+          "id": "deep-035",
+          "kind": "open",
+          "text": "What did you once feel certain about that being with your partner has made you rethink?",
+          "depth": 2
+        },
+        {
+          "id": "deep-036",
+          "kind": "open",
+          "text": "What about getting older quietly scares you?",
+          "depth": 3
+        },
+        {
+          "id": "deep-037",
+          "kind": "open",
+          "text": "Describe a time your partner was gentle with you when you expected otherwise.",
+          "depth": 2
+        },
+        {
+          "id": "deep-038",
+          "kind": "pick",
+          "text": "Which matters more to you in the long run?",
+          "options": [
+            "Feeling free",
+            "Feeling secure"
+          ],
+          "depth": 3
+        },
+        {
+          "id": "deep-039",
+          "kind": "open",
+          "text": "What is one thing your partner believes about you that you are still learning to believe?",
+          "depth": 3
+        },
+        {
+          "id": "deep-040",
+          "kind": "open",
+          "text": "Which of your habits in conflict would you most like to retire?",
+          "depth": 2
+        },
+        {
+          "id": "deep-041",
+          "kind": "open",
+          "text": "What would the ten-year-old you find hardest to believe about the life you have now?",
+          "depth": 1
+        },
+        {
+          "id": "deep-042",
+          "kind": "open",
+          "text": "What did you once want badly that no longer matters to you?",
+          "depth": 2
+        },
+        {
+          "id": "deep-043",
+          "kind": "pick",
+          "text": "Which do you find harder?",
+          "options": [
+            "Forgiving",
+            "Asking to be forgiven"
+          ],
+          "depth": 3
+        }
+      ]
+    },
+    {
+      "id": "thanks",
+      "title": "Thank you notes",
+      "blurb": "Notice the good things and say them out loud.",
+      "questions": [
+        {
+          "id": "thanks-001",
+          "kind": "open",
+          "text": "Name one thing your partner took off your plate lately without being asked.",
+          "depth": 1
+        },
+        {
+          "id": "thanks-002",
+          "kind": "pick",
+          "text": "How do you most like to be thanked?",
+          "options": [
+            "With words",
+            "With a gesture"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "thanks-003",
+          "kind": "open",
+          "text": "Which thing does your partner do so often that you have stopped thanking them for it?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-004",
+          "kind": "open",
+          "text": "When did your partner last surprise you by remembering something you had said?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-005",
+          "kind": "open",
+          "text": "Describe a moment this year when you felt lucky to have your partner next to you.",
+          "depth": 2
+        },
+        {
+          "id": "thanks-006",
+          "kind": "open",
+          "text": "What did your partner teach you that you now use all the time?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-007",
+          "kind": "pick",
+          "text": "Between the two of you, who says thank you more often?",
+          "options": [
+            "I do",
+            "My partner does"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "thanks-008",
+          "kind": "open",
+          "text": "Which of your partner's skills do you secretly wish you had?",
+          "depth": 1
+        },
+        {
+          "id": "thanks-009",
+          "kind": "open",
+          "text": "What hard stretch did your partner help you through that you never properly thanked them for?",
+          "depth": 3
+        },
+        {
+          "id": "thanks-010",
+          "kind": "open",
+          "text": "Which meal that your partner made or picked do you still think about?",
+          "depth": 1
+        },
+        {
+          "id": "thanks-011",
+          "kind": "open",
+          "text": "How has your partner made you braver?",
+          "depth": 3
+        },
+        {
+          "id": "thanks-012",
+          "kind": "pick",
+          "text": "Which would you rather get from your partner tonight?",
+          "options": [
+            "A handwritten note",
+            "A long hug"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "thanks-013",
+          "kind": "open",
+          "text": "What is the kindest thing you have seen your partner do for someone else?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-014",
+          "kind": "open",
+          "text": "What did your partner put up with from you this month that deserves a thank you?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-015",
+          "kind": "open",
+          "text": "When your partner walks into a room, what do they bring that nobody else does?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-016",
+          "kind": "open",
+          "text": "How does your partner look after you when you are sick or worn out?",
+          "depth": 1
+        },
+        {
+          "id": "thanks-017",
+          "kind": "open",
+          "text": "What has your partner given up for the two of you that you have not forgotten?",
+          "depth": 3
+        },
+        {
+          "id": "thanks-018",
+          "kind": "pick",
+          "text": "Which thank you from your partner would mean more to you today?",
+          "options": [
+            "For what I do",
+            "For who I am"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "thanks-019",
+          "kind": "open",
+          "text": "Finish this for your partner: I never told you, but thank you for the time you...",
+          "depth": 3
+        },
+        {
+          "id": "thanks-020",
+          "kind": "open",
+          "text": "What does your partner handle so well that you never have to worry about it?",
+          "depth": 1
+        },
+        {
+          "id": "thanks-021",
+          "kind": "open",
+          "text": "Which of your partner's quirks puzzled you at first and has since won you over?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-022",
+          "kind": "open",
+          "text": "Who did your partner bring into your life that you are glad to know?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-023",
+          "kind": "open",
+          "text": "What does your partner make look easy that you know is not?",
+          "depth": 1
+        },
+        {
+          "id": "thanks-024",
+          "kind": "pick",
+          "text": "On a rough day, what does your partner do best for you?",
+          "options": [
+            "Makes me laugh",
+            "Calms me down"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "thanks-025",
+          "kind": "open",
+          "text": "What is the best gift your partner gave you that cost little or nothing?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-026",
+          "kind": "open",
+          "text": "Tell the story of a time your partner believed in you before you did.",
+          "depth": 3
+        },
+        {
+          "id": "thanks-027",
+          "kind": "open",
+          "text": "Early on, what did your partner do that made you think you should hold on to them?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-028",
+          "kind": "open",
+          "text": "What boring chore does your partner do that you hope you never have to take over?",
+          "depth": 1
+        },
+        {
+          "id": "thanks-029",
+          "kind": "open",
+          "text": "If you left your partner a thank you note for today only, what would it say?",
+          "depth": 1
+        },
+        {
+          "id": "thanks-030",
+          "kind": "pick",
+          "text": "Which is harder for you?",
+          "options": [
+            "Saying thank you",
+            "Being thanked"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "thanks-031",
+          "kind": "open",
+          "text": "When did your partner last listen to you in exactly the way you needed?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-032",
+          "kind": "open",
+          "text": "What does your partner do for your family or friends that you are grateful for?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-033",
+          "kind": "open",
+          "text": "What is the nicest thing someone else has said to you about your partner?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-034",
+          "kind": "open",
+          "text": "What do you enjoy now only because your partner introduced you to it?",
+          "depth": 1
+        },
+        {
+          "id": "thanks-035",
+          "kind": "pick",
+          "text": "What deserves the bigger thank you from you this week?",
+          "options": [
+            "Something they did",
+            "Something they said"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "thanks-036",
+          "kind": "open",
+          "text": "Which trait of your partner's do you hope rubs off on you?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-037",
+          "kind": "open",
+          "text": "What does your partner do for you that they probably think you have not noticed?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-038",
+          "kind": "open",
+          "text": "What choice did your partner push for that you are now glad the two of you made?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-039",
+          "kind": "open",
+          "text": "What does your partner say to you often that still lands every time?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-040",
+          "kind": "pick",
+          "text": "Which lands better with you?",
+          "options": [
+            "A private thank you",
+            "Praise in public"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "thanks-041",
+          "kind": "open",
+          "text": "Lately, which ordinary moment with your partner made you think: this is good?",
+          "depth": 2
+        },
+        {
+          "id": "thanks-042",
+          "kind": "open",
+          "text": "What effort of your partner's deserves far more credit than it gets from the world?",
+          "depth": 3
+        },
+        {
+          "id": "thanks-043",
+          "kind": "open",
+          "text": "What did your partner do a while ago that you are only now grateful for?",
+          "depth": 3
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "title": "Just for fun",
+      "blurb": "Silly hypotheticals made to get a laugh.",
+      "questions": [
+        {
+          "id": "play-001",
+          "kind": "open",
+          "text": "If your partner were a kitchen appliance, which one would they be?",
+          "depth": 1
+        },
+        {
+          "id": "play-002",
+          "kind": "open",
+          "text": "What small inconvenience would finally turn your partner into a supervillain?",
+          "depth": 1
+        },
+        {
+          "id": "play-003",
+          "kind": "open",
+          "text": "The two of you open a tiny shop. What does it sell?",
+          "depth": 1
+        },
+        {
+          "id": "play-004",
+          "kind": "pick",
+          "text": "Which would you rather have follow you around all day?",
+          "options": [
+            "A tiny cheering crowd",
+            "A dramatic narrator"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "play-005",
+          "kind": "open",
+          "text": "What is the most ridiculous thing your partner is weirdly good at?",
+          "depth": 1
+        },
+        {
+          "id": "play-006",
+          "kind": "open",
+          "text": "Which animal would beat your partner in a staring contest?",
+          "depth": 1
+        },
+        {
+          "id": "play-007",
+          "kind": "open",
+          "text": "A documentary is made about your partner's mornings. What is it called?",
+          "depth": 1
+        },
+        {
+          "id": "play-008",
+          "kind": "open",
+          "text": "Your partner gets to rename you for a day. What name do you think they pick?",
+          "depth": 1
+        },
+        {
+          "id": "play-009",
+          "kind": "open",
+          "text": "What food would your partner defend in a court of law?",
+          "depth": 1
+        },
+        {
+          "id": "play-010",
+          "kind": "pick",
+          "text": "Who would crack first during a week without phones?",
+          "options": [
+            "Me",
+            "My partner"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "play-011",
+          "kind": "open",
+          "text": "In a heist crew, what would your partner's job be?",
+          "depth": 1
+        },
+        {
+          "id": "play-012",
+          "kind": "open",
+          "text": "Your partner becomes a pro wrestler overnight. What is their ring name?",
+          "depth": 1
+        },
+        {
+          "id": "play-013",
+          "kind": "open",
+          "text": "Which of your partner's habits deserves its own museum exhibit?",
+          "depth": 1
+        },
+        {
+          "id": "play-014",
+          "kind": "open",
+          "text": "What would your partner be famous for in a town of 200 people?",
+          "depth": 1
+        },
+        {
+          "id": "play-015",
+          "kind": "open",
+          "text": "A ghost starts following the two of you around. What does it complain about first?",
+          "depth": 1
+        },
+        {
+          "id": "play-016",
+          "kind": "pick",
+          "text": "Which trade would you make for life?",
+          "options": [
+            "Never wait in line again",
+            "Never get lost again"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "play-017",
+          "kind": "open",
+          "text": "What is the worst gift your partner would still pretend to love?",
+          "depth": 1
+        },
+        {
+          "id": "play-018",
+          "kind": "open",
+          "text": "Your partner narrates your day like a nature documentary. What is the opening line?",
+          "depth": 1
+        },
+        {
+          "id": "play-019",
+          "kind": "open",
+          "text": "What snack would your partner smuggle into a place that bans snacks?",
+          "depth": 1
+        },
+        {
+          "id": "play-020",
+          "kind": "open",
+          "text": "Your partner runs for mayor of a very small island. What is their one promise?",
+          "depth": 1
+        },
+        {
+          "id": "play-021",
+          "kind": "open",
+          "text": "Where are the two of you most likely to be politely asked to leave?",
+          "depth": 1
+        },
+        {
+          "id": "play-022",
+          "kind": "pick",
+          "text": "Which would be the better pet for the two of you?",
+          "options": [
+            "A polite dragon",
+            "A rude unicorn"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "play-023",
+          "kind": "open",
+          "text": "If your partner were today's weather forecast, what would it say?",
+          "depth": 1
+        },
+        {
+          "id": "play-024",
+          "kind": "open",
+          "text": "What invention would your partner pitch with total confidence and zero research?",
+          "depth": 1
+        },
+        {
+          "id": "play-025",
+          "kind": "open",
+          "text": "You two are contestants on a cooking show. What goes wrong first?",
+          "depth": 1
+        },
+        {
+          "id": "play-026",
+          "kind": "open",
+          "text": "What is the silliest thing the two of you have debated with complete seriousness?",
+          "depth": 2
+        },
+        {
+          "id": "play-027",
+          "kind": "open",
+          "text": "Aliens study only your partner. What wrong conclusion do they reach about humans?",
+          "depth": 1
+        },
+        {
+          "id": "play-028",
+          "kind": "pick",
+          "text": "How would you rather travel everywhere from now on?",
+          "options": [
+            "Slow hot air balloon",
+            "Fast shopping cart"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "play-029",
+          "kind": "open",
+          "text": "In which movie would your partner last less than ten minutes?",
+          "depth": 1
+        },
+        {
+          "id": "play-030",
+          "kind": "open",
+          "text": "If you two had a secret handshake, what would the final move be?",
+          "depth": 1
+        },
+        {
+          "id": "play-031",
+          "kind": "open",
+          "text": "What is your partner's most confident wrong opinion?",
+          "depth": 2
+        },
+        {
+          "id": "play-032",
+          "kind": "open",
+          "text": "You can pass one law that only your partner must obey. What is it?",
+          "depth": 1
+        },
+        {
+          "id": "play-033",
+          "kind": "open",
+          "text": "What job would your partner be gloriously bad at?",
+          "depth": 1
+        },
+        {
+          "id": "play-034",
+          "kind": "pick",
+          "text": "Which button would you install on your partner?",
+          "options": [
+            "A pause button",
+            "A replay button"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "play-035",
+          "kind": "open",
+          "text": "A pigeon watches the two of you for an hour. What does it tell its friends?",
+          "depth": 1
+        },
+        {
+          "id": "play-036",
+          "kind": "open",
+          "text": "Give your partner one completely useless superpower. What is it?",
+          "depth": 1
+        },
+        {
+          "id": "play-037",
+          "kind": "open",
+          "text": "Your partner comes in a box. What does the fine print on the side say?",
+          "depth": 1
+        },
+        {
+          "id": "play-038",
+          "kind": "open",
+          "text": "What dance move sums up your partner's whole personality?",
+          "depth": 1
+        },
+        {
+          "id": "play-039",
+          "kind": "pick",
+          "text": "Who would last longer in total silence?",
+          "options": [
+            "Me",
+            "My partner"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "play-040",
+          "kind": "open",
+          "text": "In a town where tiny annoyances are crimes, what are you doing time for?",
+          "depth": 1
+        },
+        {
+          "id": "play-041",
+          "kind": "open",
+          "text": "What is the least impressive thing about you that your partner still finds impressive?",
+          "depth": 2
+        },
+        {
+          "id": "play-042",
+          "kind": "open",
+          "text": "What movie genre is your partner when they are running late?",
+          "depth": 1
+        },
+        {
+          "id": "play-043",
+          "kind": "open",
+          "text": "Your partner gets a parrot. What phrase does it learn first?",
+          "depth": 1
+        },
+        {
+          "id": "play-044",
+          "kind": "open",
+          "text": "Invent a holiday your partner would celebrate with full commitment. What is it called?",
+          "depth": 1
+        },
+        {
+          "id": "play-045",
+          "kind": "pick",
+          "text": "Which curse would you accept to spare your partner?",
+          "options": [
+            "Hiccups every hour",
+            "Squeaky shoes forever"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "play-046",
+          "kind": "open",
+          "text": "What do you do that makes your partner laugh even when they are trying not to?",
+          "depth": 2
+        },
+        {
+          "id": "play-047",
+          "kind": "open",
+          "text": "What would the two of you overpack for a one-night trip?",
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "id": "forever",
+      "title": "Rings and forever",
+      "blurb": "For the engaged and newly married: the wedding, the families, the first year.",
+      "questions": [
+        {
+          "id": "forever-001",
+          "kind": "open",
+          "text": "Which single moment of the wedding day matters most to you?",
+          "depth": 1
+        },
+        {
+          "id": "forever-002",
+          "kind": "open",
+          "text": "What promise would you make your partner that no standard vow covers?",
+          "depth": 2
+        },
+        {
+          "id": "forever-003",
+          "kind": "pick",
+          "text": "Which part of a wedding is more your thing?",
+          "options": [
+            "The ceremony",
+            "The party"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "forever-004",
+          "kind": "open",
+          "text": "Which tradition from your own family do you hope the two of you keep going?",
+          "depth": 2
+        },
+        {
+          "id": "forever-005",
+          "kind": "open",
+          "text": "Which wedding tradition would you happily drop without a second thought?",
+          "depth": 1
+        },
+        {
+          "id": "forever-006",
+          "kind": "open",
+          "text": "What does being married change for you that being together did not?",
+          "depth": 3
+        },
+        {
+          "id": "forever-007",
+          "kind": "open",
+          "text": "Who do you wish could be, or could have been, at your wedding?",
+          "depth": 3
+        },
+        {
+          "id": "forever-008",
+          "kind": "open",
+          "text": "What is one thing your partner's family does that you would like to borrow?",
+          "depth": 2
+        },
+        {
+          "id": "forever-009",
+          "kind": "open",
+          "text": "What part of joining your partner's family has taken the most getting used to?",
+          "depth": 3
+        },
+        {
+          "id": "forever-010",
+          "kind": "open",
+          "text": "Name one habit you want the two of you to build in your first year of marriage.",
+          "depth": 2
+        },
+        {
+          "id": "forever-011",
+          "kind": "pick",
+          "text": "Vows: which sounds more like you?",
+          "options": [
+            "Written by me",
+            "The classic words"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "forever-012",
+          "kind": "open",
+          "text": "What did you see in a marriage growing up that you want to do differently?",
+          "depth": 3
+        },
+        {
+          "id": "forever-013",
+          "kind": "open",
+          "text": "What is one thing a married couple you know does that you want to steal?",
+          "depth": 2
+        },
+        {
+          "id": "forever-014",
+          "kind": "open",
+          "text": "When did you first feel sure you wanted to marry your partner?",
+          "depth": 2
+        },
+        {
+          "id": "forever-015",
+          "kind": "open",
+          "text": "What do you most like calling your partner when you introduce them to someone?",
+          "depth": 1
+        },
+        {
+          "id": "forever-016",
+          "kind": "open",
+          "text": "Which one song has to be part of your wedding story?",
+          "depth": 1
+        },
+        {
+          "id": "forever-017",
+          "kind": "pick",
+          "text": "Which honeymoon would you pick?",
+          "options": [
+            "Do nothing by the sea",
+            "Explore a new city"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "forever-018",
+          "kind": "open",
+          "text": "What worry about marriage have you not said out loud yet?",
+          "depth": 3
+        },
+        {
+          "id": "forever-019",
+          "kind": "open",
+          "text": "How should the two of you split holidays between your families?",
+          "depth": 2
+        },
+        {
+          "id": "forever-020",
+          "kind": "open",
+          "text": "Which small detail of the wedding do you care about more than anyone would guess?",
+          "depth": 1
+        },
+        {
+          "id": "forever-021",
+          "kind": "open",
+          "text": "What does the word forever mean to you on an ordinary Tuesday?",
+          "depth": 3
+        },
+        {
+          "id": "forever-022",
+          "kind": "open",
+          "text": "What did the word marriage make you picture when you were a child?",
+          "depth": 2
+        },
+        {
+          "id": "forever-023",
+          "kind": "pick",
+          "text": "Guest list: which feels right to you?",
+          "options": [
+            "Small and close",
+            "Everyone we love"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "forever-024",
+          "kind": "open",
+          "text": "What do you wish your family understood better about your partner?",
+          "depth": 2
+        },
+        {
+          "id": "forever-025",
+          "kind": "open",
+          "text": "How do you picture the two of you spending your first anniversary?",
+          "depth": 1
+        },
+        {
+          "id": "forever-026",
+          "kind": "open",
+          "text": "What does wearing a ring, or choosing not to, mean to you?",
+          "depth": 2
+        },
+        {
+          "id": "forever-027",
+          "kind": "open",
+          "text": "What part of the wedding would you gladly let someone else decide?",
+          "depth": 1
+        },
+        {
+          "id": "forever-028",
+          "kind": "pick",
+          "text": "Names after marriage: where do you lean?",
+          "options": [
+            "Keep our own",
+            "Share one"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "forever-029",
+          "kind": "open",
+          "text": "Which of your partner's relatives did you click with first?",
+          "depth": 1
+        },
+        {
+          "id": "forever-030",
+          "kind": "open",
+          "text": "Where would you most want your partner to back you up with your own family?",
+          "depth": 3
+        },
+        {
+          "id": "forever-031",
+          "kind": "open",
+          "text": "What has planning a wedding taught you about your partner?",
+          "depth": 2
+        },
+        {
+          "id": "forever-032",
+          "kind": "open",
+          "text": "Which kind of decision should the two of you never make alone?",
+          "depth": 2
+        },
+        {
+          "id": "forever-033",
+          "kind": "pick",
+          "text": "Anniversaries: what suits you?",
+          "options": [
+            "A big gesture",
+            "A quiet ritual"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "forever-034",
+          "kind": "open",
+          "text": "What is the funniest thing that has happened on the way to getting married?",
+          "depth": 1
+        },
+        {
+          "id": "forever-035",
+          "kind": "open",
+          "text": "What new tradition should the two of you invent that belongs only to you?",
+          "depth": 2
+        },
+        {
+          "id": "forever-036",
+          "kind": "open",
+          "text": "What does your family expect of your marriage that does not fit you?",
+          "depth": 3
+        },
+        {
+          "id": "forever-037",
+          "kind": "open",
+          "text": "What piece of marriage advice have you decided to ignore?",
+          "depth": 1
+        },
+        {
+          "id": "forever-038",
+          "kind": "pick",
+          "text": "When a relative oversteps, who should speak up?",
+          "options": [
+            "Whoever's family it is",
+            "Both of us together"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "forever-039",
+          "kind": "open",
+          "text": "What would you put in a box today to open on your tenth anniversary?",
+          "depth": 1
+        },
+        {
+          "id": "forever-040",
+          "kind": "open",
+          "text": "Which line from your vows, real or imagined, will be hardest to live up to?",
+          "depth": 3
+        },
+        {
+          "id": "forever-041",
+          "kind": "open",
+          "text": "What do you hope your partner never stops doing once married life feels normal?",
+          "depth": 2
+        },
+        {
+          "id": "forever-042",
+          "kind": "open",
+          "text": "Which wedding photo, taken or still imagined, would you frame first?",
+          "depth": 1
+        },
+        {
+          "id": "forever-043",
+          "kind": "pick",
+          "text": "Dancing at a wedding: where are you?",
+          "options": [
+            "First on the floor",
+            "Watching from a chair"
+          ],
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "id": "spark",
+      "title": "Spark",
+      "blurb": "Flirting, dates and what makes each of you feel wanted.",
+      "questions": [
+        {
+          "id": "spark-001",
+          "kind": "open",
+          "text": "What was your partner doing the last time you caught yourself staring at them?",
+          "depth": 1
+        },
+        {
+          "id": "spark-002",
+          "kind": "open",
+          "text": "Which outfit of your partner's makes you look twice?",
+          "depth": 1
+        },
+        {
+          "id": "spark-003",
+          "kind": "open",
+          "text": "When did your partner last flirt with you in a way that really worked?",
+          "depth": 2
+        },
+        {
+          "id": "spark-004",
+          "kind": "pick",
+          "text": "How would you rather be told you look good?",
+          "options": [
+            "Out loud",
+            "With a look"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "spark-005",
+          "kind": "open",
+          "text": "Describe a date the two of you could have this week that costs nothing.",
+          "depth": 1
+        },
+        {
+          "id": "spark-006",
+          "kind": "open",
+          "text": "What do you remember about how your partner looked the first time you felt drawn to them?",
+          "depth": 2
+        },
+        {
+          "id": "spark-007",
+          "kind": "open",
+          "text": "What small thing does your partner do without thinking that you find quietly attractive?",
+          "depth": 2
+        },
+        {
+          "id": "spark-008",
+          "kind": "open",
+          "text": "When did you last feel completely wanted by your partner?",
+          "depth": 3
+        },
+        {
+          "id": "spark-009",
+          "kind": "open",
+          "text": "What text from your partner would make you smile in the middle of a dull day?",
+          "depth": 1
+        },
+        {
+          "id": "spark-010",
+          "kind": "pick",
+          "text": "Which kind of kiss do you want more of?",
+          "options": [
+            "Quick and often",
+            "Slow and unhurried"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "spark-011",
+          "kind": "open",
+          "text": "Which compliment from your partner has stuck with you the longest?",
+          "depth": 2
+        },
+        {
+          "id": "spark-012",
+          "kind": "open",
+          "text": "What does your partner's face do when they are flirting with you?",
+          "depth": 1
+        },
+        {
+          "id": "spark-013",
+          "kind": "open",
+          "text": "Where do you most like a passing touch: your back, your shoulder, somewhere else?",
+          "depth": 2
+        },
+        {
+          "id": "spark-014",
+          "kind": "open",
+          "text": "Name a setting where you would love to kiss your partner, like a rooftop or in the rain.",
+          "depth": 1
+        },
+        {
+          "id": "spark-015",
+          "kind": "open",
+          "text": "What would you write on a note to slip into your partner's pocket today?",
+          "depth": 2
+        },
+        {
+          "id": "spark-016",
+          "kind": "pick",
+          "text": "Who is the bigger flirt?",
+          "options": [
+            "I am",
+            "My partner is"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "spark-017",
+          "kind": "open",
+          "text": "Finish this for your partner: I feel most attractive when you...",
+          "depth": 3
+        },
+        {
+          "id": "spark-018",
+          "kind": "open",
+          "text": "What romantic gesture do you secretly like, even though you might roll your eyes at it?",
+          "depth": 2
+        },
+        {
+          "id": "spark-019",
+          "kind": "open",
+          "text": "What scent instantly makes you think of your partner?",
+          "depth": 1
+        },
+        {
+          "id": "spark-020",
+          "kind": "open",
+          "text": "If you planned an evening just to spoil your partner, what would the first hour look like?",
+          "depth": 2
+        },
+        {
+          "id": "spark-021",
+          "kind": "pick",
+          "text": "Which date would you choose for the two of you next?",
+          "options": [
+            "Dressed up dinner",
+            "Picnic somewhere quiet"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "spark-022",
+          "kind": "open",
+          "text": "What does your partner say or do that makes you feel chosen, not just loved?",
+          "depth": 3
+        },
+        {
+          "id": "spark-023",
+          "kind": "open",
+          "text": "What did you do to impress your partner early on that you can admit to now?",
+          "depth": 1
+        },
+        {
+          "id": "spark-024",
+          "kind": "open",
+          "text": "Which date with your partner went wrong in a way you now love remembering?",
+          "depth": 2
+        },
+        {
+          "id": "spark-025",
+          "kind": "open",
+          "text": "What do you like your partner to call you when it is just the two of you?",
+          "depth": 1
+        },
+        {
+          "id": "spark-026",
+          "kind": "open",
+          "text": "What has your partner done that was deeply romantic, though they probably did not mean it to be?",
+          "depth": 2
+        },
+        {
+          "id": "spark-027",
+          "kind": "open",
+          "text": "What would you want your partner to whisper to you in a crowded room?",
+          "depth": 2
+        },
+        {
+          "id": "spark-028",
+          "kind": "pick",
+          "text": "When do you find your partner most attractive?",
+          "options": [
+            "Dressed up",
+            "Relaxed and messy"
+          ],
+          "depth": 2
+        },
+        {
+          "id": "spark-029",
+          "kind": "open",
+          "text": "What do you find attractive about your partner now that you did not notice at the start?",
+          "depth": 3
+        },
+        {
+          "id": "spark-030",
+          "kind": "open",
+          "text": "What part of an ordinary day with your partner feels more romantic than it has any right to?",
+          "depth": 2
+        },
+        {
+          "id": "spark-031",
+          "kind": "open",
+          "text": "What helps you switch from a busy day into a romantic mood?",
+          "depth": 2
+        },
+        {
+          "id": "spark-032",
+          "kind": "open",
+          "text": "When did you last want to reach for your partner but hold back?",
+          "depth": 3
+        },
+        {
+          "id": "spark-033",
+          "kind": "open",
+          "text": "What have the two of you never done on a date that you would like to try?",
+          "depth": 1
+        },
+        {
+          "id": "spark-034",
+          "kind": "pick",
+          "text": "A surprise date: which role do you want?",
+          "options": [
+            "Planning it",
+            "Being surprised"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "spark-035",
+          "kind": "open",
+          "text": "What do you wish your partner knew about how you like to be flirted with?",
+          "depth": 3
+        },
+        {
+          "id": "spark-036",
+          "kind": "open",
+          "text": "What is your partner really good at that you find attractive to watch?",
+          "depth": 2
+        },
+        {
+          "id": "spark-037",
+          "kind": "open",
+          "text": "How can you tell your partner wants to be close before they say anything?",
+          "depth": 2
+        },
+        {
+          "id": "spark-038",
+          "kind": "open",
+          "text": "What compliment would you love to hear from your partner that you rarely get?",
+          "depth": 3
+        },
+        {
+          "id": "spark-039",
+          "kind": "open",
+          "text": "If you two had one hour alone tonight with no phones, how would you want to spend it?",
+          "depth": 2
+        },
+        {
+          "id": "spark-040",
+          "kind": "pick",
+          "text": "Which sounds better for tonight?",
+          "options": [
+            "Slow dance at home",
+            "Walk under the stars"
+          ],
+          "depth": 1
+        },
+        {
+          "id": "spark-041",
+          "kind": "open",
+          "text": "What could you do this week to make your partner feel pursued?",
+          "depth": 2
+        },
+        {
+          "id": "spark-042",
+          "kind": "open",
+          "text": "What is one romantic thing you have been too shy to ask your partner for?",
+          "depth": 3
+        }
+      ]
+    }
+  ]
+}

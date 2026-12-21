@@ -1,0 +1,157 @@
+name: Pond
+options:
+  bundleIdPrefix: com.wesleyzhao
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+packages:
+  PondKit:
+    path: Packages/PondKit
+  # Nuke 12.9.0, named by its commit and not by a range of versions. "from: 12.8.0" took the
+  # newest 12.x there was on the day of each build, and that code is compiled on a machine that
+  # holds the key for Apple. To move to another release, put its commit here and its number
+  # above. scripts/test_ios_packages.py holds every package from outside to this.
+  Nuke:
+    url: https://github.com/kean/Nuke
+    revision: "83e19143355b02e9261edb2323b3e1e93287ebb9"
+targets:
+  Pond:
+    type: application
+    platform: iOS
+    sources:
+      - Pond
+    info:
+      path: Config/Pond-Info.plist
+      properties:
+        CFBundleDisplayName: Pond
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.lifestyle
+        # Keep the classic bars: the app draws its own tab bar and headers.
+        UIDesignRequiresCompatibility: true
+        # What later pull requests need from this file, declared once so that none of them has
+        # to touch it. Nothing below does anything until the code that uses it arrives.
+        #
+        # Ripple's one photo a day is taken with the camera. iOS shows this sentence the first
+        # time the camera is opened, and nothing asks before then.
+        NSCameraUsageDescription: Pond uses the camera when you take your photo of the day in Ripple.
+        # pond://<mini app>/... opens a mini app at one place; pond://join/<invite> is the link a
+        # partner taps to join.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.wesleyzhao.pond
+            CFBundleTypeRole: Editor
+            CFBundleURLSchemes: [pond]
+        # "Your partner posted" without push: iOS may wake the app a few times a day to fetch
+        # what changed. The task is registered by the code that handles it.
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.wesleyzhao.pond.refresh]
+        PondAPIBaseURL: $(POND_API_URL)
+        PondInvite: $(POND_INVITE)
+        PondSourceCommit: $(POND_SOURCE_COMMIT)
+    dependencies:
+      # One product per pure target of the package. A mini app's Core is added here when its
+      # views arrive.
+      - package: PondKit
+        product: PondCore
+      - package: PondKit
+        product: InstaDuckCore
+      - package: PondKit
+        product: DailyCore
+      # The worked example of the extension guide. Its screen is in debug builds only.
+      - package: PondKit
+        product: GroceryCore
+      - package: Nuke
+        product: Nuke
+      - package: Nuke
+        product: NukeUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wesleyzhao.pond
+        PRODUCT_NAME: Pond
+        TARGETED_DEVICE_FAMILY: "1"
+        # The backend and the space this build opens without asking for an invite. The invite is
+        # never committed: it stays empty here, and the Mac that makes a build supplies it.
+        # Override either from the command line: xcodebuild ... POND_INVITE=<space>.<secret>
+        POND_API_URL: "https://pond-api.vercel.app"
+        POND_INVITE: ""
+        # The commit the build was made from. The script that makes the build fills it in.
+        POND_SOURCE_COMMIT: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  PondUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - PondUITests
+    dependencies:
+      - target: Pond
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wesleyzhao.pond.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_TARGET_NAME: Pond
+  # Renders the app's screens to PNG files from demo data. The bundle runs inside the app, so
+  # it sees the app's own views (`@testable import Pond`). How to add a screen is at the top
+  # of PondSnapshotTests/Harness/SnapshotCase.swift.
+  PondSnapshotTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - PondSnapshotTests
+    dependencies:
+      - target: Pond
+      - package: PondKit
+        product: PondCore
+      - package: PondKit
+        product: InstaDuckCore
+      - package: PondKit
+        product: DailyCore
+      - package: PondKit
+        product: GroceryCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wesleyzhao.pond.snapshots
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Pond.app/Pond"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  Pond:
+    build:
+      targets:
+        Pond: all
+        PondUITests: [test]
+        # Built for testing here too, never run: the plain compile check of this scheme then
+        # also says whether the snapshot cases still compile against the views.
+        PondSnapshotTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PondUITests
+    archive:
+      config: Release
+  # Builds the app and runs only the snapshot bundle. The app that hosts the tests starts in
+  # demo mode, so it never touches the network.
+  PondSnapshots:
+    build:
+      targets:
+        Pond: all
+        PondSnapshotTests: [test]
+    test:
+      config: Debug
+      targets:
+        - PondSnapshotTests
+      commandLineArguments:
+        "-demo 1": true

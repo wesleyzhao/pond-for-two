@@ -1,0 +1,165 @@
+name: testflight
+# Sends a build of the app named in testflight.json to TestFlight from one of GitHub's Macs, with
+# the script a Mac of your own runs (scripts/testflight_local.sh), or asks Apple where the builds
+# stand. It starts only when a person or a session starts it: never on a push, a pull request, a
+# tag or a schedule.
+#
+#   what=upload   "preflight" on Linux: are the four secrets there and shaped right, does
+#                 testflight.json name an app, does Apple take the key and know the app. Only
+#                 then "upload" on a Mac, which costs about ten times a Linux minute: build,
+#                 sign, send. It does not wait for Apple to process the build.
+#   what=status   one job on Linux, the same one, under the name "status": one look at the
+#                 newest builds, no waiting.
+#
+# Needs four repository secrets, stored under Settings, Secrets and variables, Actions, "New
+# repository secret", or with "gh secret set <NAME>":
+#   ASC_KEY_ID        the id of the App Store Connect API key
+#   ASC_ISSUER_ID     the Issuer ID shown above the list of keys in App Store Connect
+#   ASC_PRIVATE_KEY   the whole text of that key's file, AuthKey_<key id>.p8, line breaks included
+#   APPLE_TEAM_ID     the ten-character team id
+#
+# The Mac is macos-26 by name, not macos-latest, which moves to the next macOS by itself; and
+# Xcode 26.6 by its path when the image has it, so that a new default cannot change what an
+# upload is built with. When the path is gone the image's default Xcode builds, and the
+# annotation says which Xcode it was either way.
+#
+# A run can be read without its logs: every result is an annotation of its job (title "status",
+# "uploaded", "preflight" or "failed in <phase>"), written by scripts/testflight_report.py, which
+# puts "<team id>", "<key id>" and "<issuer id>" where those values would stand, and "<token>"
+# where a sign-in token made from the key would.
+#
+# Nothing here names this repository or needs anything outside ios/, scripts/ and
+# testflight.json, so the file works unchanged wherever those are copied to.
+run-name: ${{ inputs.what }} from ${{ github.ref_name }}
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "upload: build on a GitHub Mac and send to TestFlight (paid Mac minutes). status: ask Apple where the builds stand (Linux, seconds)."
+        type: choice
+        default: upload
+        options:
+          - upload
+          - status
+permissions:
+  contents: read
+# A newer run takes the place of an older one of the same kind. A status run never stops an upload.
+concurrency:
+  group: testflight-${{ inputs.what }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  preflight:
+    name: ${{ inputs.what == 'status' && 'status' || 'preflight' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pinned to the commit that the tag v7.0.1 named on 2026-12-20: a tag can be moved, and the
+      # steps after this one hold the team's App Store Connect key. It runs on Node 24.
+      - name: Check out the ref this was started on
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the secrets and testflight.json
+        env:
+          WHAT: ${{ inputs.what }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: python3 scripts/testflight_report.py preflight "$WHAT"
+      # Free, and it answers before a Mac is paid for: a key Apple does not take, or an app
+      # Apple does not know, would otherwise fail at the very end of the build.
+      - name: Ask Apple where the builds stand
+        env:
+          WHAT: ${{ inputs.what }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          trap 'rm -rf "$RUNNER_TEMP/keys"' EXIT
+          (umask 077; mkdir -p "$RUNNER_TEMP/keys"; printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8")
+          unset ASC_PRIVATE_KEY
+          export ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
+          code=0
+          python3 scripts/testflight_status.py > "$RUNNER_TEMP/status.txt" 2>&1 || code=$?
+          python3 scripts/testflight_report.py status "$RUNNER_TEMP/status.txt" "$code" "$WHAT"
+      - name: Remove the key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+
+  upload:
+    needs: preflight
+    if: inputs.what == 'upload'
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      XCODE_APP: /Applications/Xcode_26.6.app
+      # scripts/setup/app.sh installs XcodeGen with Homebrew when the Mac has none. Nothing else
+      # is installed, so Homebrew need not update itself or tidy up first.
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+    steps:
+      - name: Check out the ref this was started on
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Which Xcode
+        run: |
+          mkdir -p "$RUNNER_TEMP/testflight"
+          if [ -d "$XCODE_APP/Contents/Developer" ]; then
+            export DEVELOPER_DIR="$XCODE_APP/Contents/Developer"
+            echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+            chosen="chosen by its path"
+          else
+            chosen="the default of the image, which has no $XCODE_APP"
+          fi
+          { xcodebuild -version; echo "$chosen"; echo "macOS $(sw_vers -productVersion)"; } 2>&1 | tee "$RUNNER_TEMP/testflight/xcode.txt"
+      # The step stops itself before the job's limit does, so that the steps after it still run
+      # and say how far it got.
+      - name: Build, sign and send to TestFlight
+        id: send
+        timeout-minutes: 24
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          trap 'rm -rf "$RUNNER_TEMP/keys"' EXIT
+          (umask 077; mkdir -p "$RUNNER_TEMP/keys"; printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8")
+          unset ASC_PRIVATE_KEY
+          export ASC_KEY_PATH="$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
+          # A tree that is a copy of another commit says which in a file at its top. The script
+          # itself asks git in a checkout and would name this repository's commit instead.
+          if [ -f SOURCE_COMMIT ]; then
+            SOURCE_COMMIT="$(head -n 1 SOURCE_COMMIT)"
+            export SOURCE_COMMIT
+          fi
+          /bin/bash scripts/testflight_local.sh 2>&1 | python3 scripts/testflight_report.py stamp "$RUNNER_TEMP/testflight/progress.txt"
+      - name: Remove the key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+      - name: Say what was sent
+        if: steps.send.outcome == 'success'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          python3 scripts/testflight_report.py uploaded "$RUNNER_TEMP/testflight" || {
+            echo "::error title=uploaded::The step before this one ended well, so a build was sent to Apple, but the report about it could not be made. Start the workflow with what=status to see the build."
+            exit 1
+          }
+      - name: Say what went wrong
+        if: always() && steps.send.outcome != 'success'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          python3 scripts/testflight_report.py failed "$RUNNER_TEMP/testflight" \
+            || echo "::error title=failed::Nothing was sent as far as this run knows, and the report about it could not be made either (scripts/testflight_report.py did not run to its end). The step list says which step failed."

@@ -1,0 +1,89 @@
+{
+ "source": "docs/design/workout/program.json, written by tools/lift/export-program.mjs",
+ "maxes": [
+  {
+   "key": "clean",
+   "fallbackMax": null
+  },
+  {
+   "key": "cleanpull",
+   "fallbackMax": "clean"
+  },
+  {
+   "key": "squat",
+   "fallbackMax": null
+  },
+  {
+   "key": "bench",
+   "fallbackMax": null
+  },
+  {
+   "key": "deadlift",
+   "fallbackMax": null
+  }
+ ],
+ "defaults": {
+  "round": "5",
+  "unit": "lb",
+  "restSeconds": 120
+ },
+ "roundOptions": [
+  "1",
+  "2.5",
+  "5",
+  "10"
+ ],
+ "unitOptions": [
+  "lb",
+  "kg"
+ ],
+ "restGoalSeconds": [
+  60,
+  90,
+  120,
+  180,
+  240
+ ],
+ "limits": {
+  "timerLogCapMinutes": 30,
+  "staleTimerHours": 3,
+  "addExerciseDefaultSets": 3,
+  "addExerciseMaxSets": 20,
+  "renameMaxLength": 60
+ },
+ "historyAliases": {
+  "backsquat": "squat",
+  "benchpress": "bench",
+  "curlsyourchoice": "curlsofchoice",
+  "glutehamraise": "gluteham",
+  "dbinclinebench": "dbincline"
+ },
+ "variants": {
+  "full": {
+   "legacyPerson": "w",
+   "exercises": 465,
+   "plannedSets": 1643,
+   "injurySwaps": 136,
+   "kinds": {
+    "text": 26,
+    "run": 65,
+    "sr": 220,
+    "pct": 99,
+    "total": 55
+   }
+  },
+  "scaled": {
+   "legacyPerson": "e",
+   "exercises": 465,
+   "plannedSets": 1548,
+   "injurySwaps": 136,
+   "kinds": {
+    "text": 26,
+    "run": 65,
+    "sr": 245,
+    "pct": 74,
+    "total": 55
+   }
+  }
+ }
+}

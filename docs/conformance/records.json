@@ -1,0 +1,4661 @@
+{
+ "format": 1, "contract": "docs/RECORDS.md",
+ "scenarios": [
+  {
+   "name": "pull/nothing-new",
+   "proves": "A pull with nothing new returns no records and the cursor it was given.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "expect": {
+      "reply": {
+       "cursor": "$save:c", "more": false, "reset": false, "minBuild": "$int", "now": "$int", "results": [],
+       "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "expect": {"reply": {"cursor": "$var:c", "more": false, "reset": false, "results": [], "records": []}}
+    }
+   ]
+  },
+  {
+   "name": "owner/write-and-read",
+   "proves": "An owned record is written by its owner and read in full by the other member.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c", "more": false, "reset": false,
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$save:t", "seq": "$save:s"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$var:t", "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$var:t", "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "owner/each-member-has-their-own",
+   "proves": "With own set, two members writing the same key write two records, and neither can touch the other's.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$b", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$int", "seq": "$int"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [{"id": "m2", "op": "delete", "collection": "{ns}.things", "key": "k1", "own": true}],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$b", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int",
+          "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "owner/shared-and-owned-are-different-records",
+   "proves": "The space's record and each member's record under one key are three records.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}},
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$int"
+         }
+        },
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true,
+       "value": {"v": 1, "text": "third"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "third"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "shared/any-member-writes",
+   "proves": "A shared record is written by either member, and a later edit replaces an earlier one.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "cursor": "$save:ca",
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$save:s1"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "second"}}
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$int", "seq": "$gt:s1"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$gt:s1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:ca",
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "newest/older-edit-is-refused",
+   "proves": "An edit made before the stored one, arriving late from another member, gets conflict and the stored record, and changes nothing.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c",
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$save:t", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 60000,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [
+        {
+         "id": "m1", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$var:t", "seq": "$var:s"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$var:t", "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "newest/newer-edit-replaces-older",
+   "proves": "An edit made after the stored one replaces it, and the older one then loses, on a real clock as well as a controlled one.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$save:t", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {"do": "wait", "ms": 50},
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "second"}}
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$gt:t", "seq": "$gt:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 60000,
+       "value": {"v": 1, "text": "third"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$gt:t", "seq": "$gt:s"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "newest/same-writer-always-lands",
+   "proves": "A writer's later request replaces their own stored edit even when its reported time is older, and the record's time does not go back.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$save:t", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 60000,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$a", "at": "$var:t", "seq": "$gt:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m3", "op": "delete", "collection": "{ns}.things", "key": "k1", "age": 120000}],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m3", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$a",
+          "at": "$var:t", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "newest/tie-goes-to-the-later-arrival",
+   "proves": "Two edits with the same time: the one that arrives second is applied.", "needs": ["clock"],
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$save:t", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "second"}}
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$var:t", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "newest/age-counts-to-the-millisecond",
+   "proves": "The time of an edit is the server clock minus age: one millisecond older loses, the same millisecond wins.",
+   "needs": ["clock"],
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 5000,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$save:t", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 5001,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$var:t", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 5000.4,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$var:t", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {"do": "wait", "ms": 1000},
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 999,
+       "value": {"v": 1, "text": "third"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m3", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "third"}, "notify": "$absent",
+          "by": "$a", "at": "$plus:t:5001", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "newest/age-is-clamped-to-the-clock",
+   "proves": "An age larger than the clock itself gives time 0 instead of a negative time, and any later edit replaces it.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 1e+18,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": 0, "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 3000,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$gt:0", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "retry/put-is-unchanged",
+   "proves": "Sending a stored value again is unchanged: no new seq, the cursor does not move, and the first notify stays.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c",
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"},
+          "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+          "by": "$a", "at": "$save:t", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "notify": {"title": "Theo", "body": "answered", "link": "pond://questions/2026-12-20"}, "age": 9000,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [
+        {
+         "id": "m2", "status": "unchanged", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"},
+          "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+          "by": "$a", "at": "$var:t", "seq": "$var:s"
+         }
+        }
+       ],
+       "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [
+        {
+         "id": "m1", "status": "unchanged", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"},
+          "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+          "by": "$a", "at": "$var:t", "seq": "$var:s"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"},
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$var:t", "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "retry/nested-value-is-compared-as-json",
+   "proves": "A value with nested objects, arrays and numbers sent again is recognised as the same value.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "value": {
+        "v": 1, "sets": [{"w": "135", "r": 5, "done": true}, {"w": "", "r": 0, "done": false}],
+        "ex": {"p3": {"note": "", "c": 2}}, "none": null, "half": 0.5
+       }
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c",
+       "results": [{"id": "m1", "status": "applied", "code": "$absent", "record": "$any"}]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "value": {
+        "half": 0.5, "none": null, "ex": {"p3": {"c": 2, "note": ""}},
+        "sets": [{"done": true, "r": 5, "w": "135"}, {"done": false, "r": 0, "w": ""}], "v": 1
+       }
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [{"id": "m2", "status": "unchanged", "code": "$absent", "record": "$any"}], "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "value": {
+        "v": 1, "sets": [{"w": "", "r": 0, "done": false}, {"w": "135", "r": 5, "done": true}],
+        "ex": {"p3": {"note": "", "c": 2}}, "none": null, "half": 0.5
+       }
+      }
+     ],
+     "expect": {"reply": {"results": [{"id": "m3", "status": "applied", "code": "$absent", "record": "$any"}]}}
+    }
+   ]
+  },
+  {
+   "name": "retry/delete-is-unchanged",
+   "proves": "Deleting a deleted record is unchanged and gets no new seq.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}]
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m2", "op": "delete", "collection": "{ns}.things", "key": "k1"}],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c",
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$a",
+          "at": "$save:t", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [{"id": "m3", "op": "delete", "collection": "{ns}.things", "key": "k1"}],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [
+        {
+         "id": "m3", "status": "unchanged", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$a",
+          "at": "$var:t", "seq": "$var:s"
+         }
+        }
+       ],
+       "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:c",
+     "mutations": [{"id": "m1", "op": "delete", "collection": "{ns}.things", "key": "k1", "age": 60000}],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [
+        {
+         "id": "m1", "status": "unchanged", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$a", "at": "$int",
+          "seq": "$var:s"
+         }
+        }
+       ],
+       "records": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "retry/stale-retry-does-not-undo-the-partner",
+   "proves": "A write sent again after the other member replaced it is refused with conflict instead of being applied a second time.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {"reply": {"results": [{"id": "m1", "status": "applied", "code": "$absent", "record": "$any"}]}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "second"}}
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$save:t", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 60000,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$var:t", "seq": "$var:s"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+         "by": "$b", "at": "$var:t", "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "once/first-write-wins",
+   "proves": "A once record is written one time: a different value gets conflict and the stored record, the same value is unchanged.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "day", "once": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c",
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "day", "gate": "$absent", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$save:t", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "day", "once": true,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [
+        {
+         "id": "m1", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "day", "gate": "$absent", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$var:t", "seq": "$var:s"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "day", "gate": "$absent", "once": true,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$var:t", "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:c",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "day", "once": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [
+        {
+         "id": "m2", "status": "unchanged", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "day", "gate": "$absent", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$var:s"
+         }
+        }
+       ],
+       "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:c",
+     "mutations": [
+      {"id": "m3", "op": "put", "collection": "{ns}.things", "key": "day", "value": {"v": 1, "text": "first"}}
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [
+        {
+         "id": "m3", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "day", "gate": "$absent", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$var:s"
+         }
+        }
+       ],
+       "records": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "once/owner-cannot-rewrite",
+   "proves": "The writer of a once record cannot change it either, however new the edit.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true, "once": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true, "once": true,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$var:s"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "once/deleted-stays-deleted",
+   "proves": "A once record can be deleted, and a later put gets conflict and the tombstone, whatever its value.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "once": true,
+       "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"},
+          "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+          "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "delete", "collection": "{ns}.things", "key": "k1"}],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": true,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int",
+          "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "once": true,
+       "value": {"v": 1, "text": "first"}
+      },
+      {"id": "m3", "op": "put", "collection": "{ns}.things", "key": "k1", "once": true, "value": {}}
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": true,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int",
+          "seq": "$var:s"
+         }
+        },
+        {
+         "id": "m3", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": true,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int",
+          "seq": "$var:s"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": true,
+         "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int",
+         "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "rules/fixed-when-the-record-is-created",
+   "proves": "A record created without once or a gate cannot gain one later: the put is rejected as invalid and nothing changes.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}},
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k2", "own": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {"reply": {"cursor": "$save:c"}}
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "k1", "once": true,
+       "value": {"v": 1, "text": "second"}
+      },
+      {
+       "id": "m4", "op": "put", "collection": "{ns}.things", "key": "k2", "own": true, "gate": "g1",
+       "value": {"v": 1, "text": "second"}
+      },
+      {
+       "id": "m5", "op": "put", "collection": "{ns}.things", "key": "k1", "once": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [
+        {"id": "m3", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "m4", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "m5", "status": "rejected", "code": "invalid", "record": "$absent"}
+       ],
+       "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [{"id": "m6", "op": "delete", "collection": "{ns}.things", "key": "k1"}],
+     "expect": {"reply": {"results": [{"id": "m6", "status": "applied", "code": "$absent", "record": "$any"}]}}
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [
+      {
+       "id": "m7", "op": "put", "collection": "{ns}.things", "key": "k1", "once": true,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {"reply": {"results": [{"id": "m7", "status": "rejected", "code": "invalid", "record": "$absent"}]}}
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [
+      {"id": "m8", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "second"}}
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m8", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "gate/sealed-until-both-posted",
+   "proves": "A gated record reaches the other member as a stub with notify and no value, and both are sent in full to each in the reply to the second post.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c1",
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "a's answer"},
+          "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+          "by": "$a", "at": "$save:ta", "seq": "$save:s1"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"},
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$int", "seq": "$var:s1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "expect": {
+      "reply": {
+       "cursor": "$var:c1",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": true, "value": "$absent",
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$var:ta", "seq": "$var:s1"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:c1",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "notify": {"title": "Theo", "body": "answered", "link": "pond://questions/2026-12-20"},
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c2", "more": false,
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "d1", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "b's answer"},
+          "notify": {"title": "Theo", "body": "answered", "link": "pond://questions/2026-12-20"}, "by": "$b",
+          "at": "$int", "seq": "$save:s2"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"},
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$var:ta", "seq": "$var:s2"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"},
+         "notify": {"title": "Theo", "body": "answered", "link": "pond://questions/2026-12-20"}, "by": "$b",
+         "at": "$int", "seq": "$var:s2"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c1",
+     "expect": {
+      "reply": {
+       "cursor": "$var:c2",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"},
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$var:ta", "seq": "$var:s2"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"},
+         "notify": {"title": "Theo", "body": "answered", "link": "pond://questions/2026-12-20"}, "by": "$b",
+         "at": "$int", "seq": "$var:s2"
+        }
+       ]
+      }
+     }
+    },
+    {"do": "sync", "as": "b", "since": "$var:c2", "expect": {"reply": {"cursor": "$var:c2", "records": []}}}
+   ]
+  },
+  {
+   "name": "gate/views-in-a-pull-from-zero",
+   "proves": "A pull from 0 shows a stub to a member who has not posted and both values to one who has.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ]
+    },
+    {
+     "do": "sync", "as": "b", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": true, "value": "$absent",
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"},
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ]
+    },
+    {
+     "do": "sync", "as": "b", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"},
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent", "by": "$b",
+         "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"},
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent", "by": "$b",
+         "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "gate/implies-once",
+   "proves": "A gate makes the record once even when the mutation does not say so.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$var:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "once": false, "value": {"v": 1, "text": "a's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m3", "status": "unchanged", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$var:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m4", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d2",
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m4", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$var:s"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "gate/only-an-owned-record-can-have-one",
+   "proves": "A gate on the space's record is rejected as invalid and nothing is stored.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "gate": "d1",
+       "value": {"v": 1, "text": "a's answer"}
+      },
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "d1", "gate": "d1", "once": true,
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c",
+       "results": [
+        {"id": "m1", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "m2", "status": "rejected", "code": "invalid", "record": "$absent"}
+       ],
+       "records": []
+      }
+     }
+    },
+    {"do": "sync", "as": "a", "since": 0, "drain": true, "expect": {"reply": {"records": []}}}
+   ]
+  },
+  {
+   "name": "gate/opens-only-for-the-same-collection-and-gate",
+   "proves": "A record under another gate, or under the same gate in another collection, does not open the seal.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ],
+     "expect": {"reply": {"cursor": "$save:c"}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d2", "own": true, "gate": "d2",
+       "value": {"v": 1, "text": "b's answer"}
+      },
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.others", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "text": "b's answer"}
+      },
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true,
+       "value": {"v": 1, "text": "b's answer"}
+      },
+      {
+       "id": "m4", "op": "put", "collection": "{ns}.things", "key": "d1",
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {"id": "m1", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "m2", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "m3", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "m4", "status": "applied", "code": "$absent", "record": "$any"}
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": true, "value": "$absent", "notify": "$absent", "by": "$a", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d2", "gate": "d2", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent", "by": "$b",
+         "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.others", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent", "by": "$b",
+         "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "d1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": true, "value": "$absent", "notify": "$absent", "by": "$a", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d2", "gate": "d2", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent", "by": "$b",
+         "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.others", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent", "by": "$b",
+         "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "d1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d2", "gate": "d2", "once": true, "deleted": false,
+         "sealed": true, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.others", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": true, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "d1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "gate/any-key-under-the-gate-opens-it",
+   "proves": "The gate is compared, not the key: a record under another key with the same gate opens the seal.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "ka", "own": true, "gate": "round-7",
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ],
+     "expect": {"reply": {"cursor": "$save:c"}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "kb", "own": true, "gate": "round-7",
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "ka", "gate": "round-7", "once": true,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$save:s"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "kb", "gate": "round-7", "once": true,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "gate/deleting-yours-keeps-it-open",
+   "proves": "A member who posted and then deleted still reads the other's record; the other receives the tombstone.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ]
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "notify": {"title": "Theo", "body": "answered", "link": "pond://questions/2026-12-20"},
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ],
+     "expect": {"reply": {"cursor": "$save:c"}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:c",
+     "mutations": [{"id": "m2", "op": "delete", "collection": "{ns}.things", "key": "d1", "own": true}],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": true,
+          "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int", "seq": "$int"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": true,
+         "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": true,
+         "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent", "by": "$a",
+         "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m3", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": true,
+          "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "gate/deleted-before-it-was-opened",
+   "proves": "A sealed record that is deleted reaches the other member as a plain tombstone, without notify, and is not sent again when they post.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ],
+     "expect": {"reply": {"cursor": "$save:c"}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": true, "value": "$absent",
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [{"id": "m2", "op": "delete", "collection": "{ns}.things", "key": "d1", "own": true}],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c2",
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": true,
+          "sealed": false, "value": "$absent", "notify": "$absent", "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:c",
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "d1", "gate": "d1", "once": true, "deleted": true,
+         "sealed": false, "value": "$absent", "notify": "$absent", "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:c2",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "d1", "gate": "d1", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent", "by": "$b",
+         "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "delete/tombstone-syncs-and-can-be-written-over",
+   "proves": "A delete reaches the other member as a tombstone, is left out of a pull from 0 (whose cursor still reaches the counter), and a later put brings the record back, even with an empty value.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {"reply": {"cursor": "$save:c"}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:c",
+     "mutations": [{"id": "m1", "op": "delete", "collection": "{ns}.things", "key": "k1"}],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c2",
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int",
+          "seq": "$save:s"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int",
+         "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "expect": {
+      "reply": {
+       "cursor": "$var:c2",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int",
+         "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": 0, "drain": true,
+     "expect": {"reply": {"more": false, "cursor": "$var:c2", "records": []}}
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c2",
+     "mutations": [{"id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {}}],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {}, "notify": "$absent", "by": "$a", "at": "$int",
+          "seq": "$gt:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {}, "notify": "$absent", "by": "$a", "at": "$int",
+         "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c2",
+     "mutations": [
+      {"id": "m3", "op": "delete", "collection": "{ns}.things", "key": "k1"},
+      {"id": "m4", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "second"}}
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {"id": "m3", "status": "applied", "code": "$absent", "record": "$any"},
+        {
+         "id": "m4", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "delete/older-delete-is-refused",
+   "proves": "A delete made before the stored edit, arriving late from another member, gets conflict and the record stays.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}]
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "second"}}
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c",
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$int", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [{"id": "m2", "op": "delete", "collection": "{ns}.things", "key": "k1", "age": 60000}],
+     "expect": {
+      "reply": {
+       "cursor": "$var:c",
+       "results": [
+        {
+         "id": "m2", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$b", "at": "$int", "seq": "$var:s"
+         }
+        }
+       ],
+       "records": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "delete/of-nothing-stores-nothing",
+   "proves": "Deleting a record that was never written is unchanged, carries no record and leaves no tombstone behind.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {"id": "m1", "op": "delete", "collection": "{ns}.things", "key": "never"},
+      {"id": "m2", "op": "delete", "collection": "{ns}.things", "key": "never", "own": true}
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c",
+       "results": [
+        {"id": "m1", "status": "unchanged", "code": "$absent", "record": "$absent"},
+        {"id": "m2", "status": "unchanged", "code": "$absent", "record": "$absent"}
+       ],
+       "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:c",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "never", "once": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "never", "gate": "$absent", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$b", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "delete/cannot-reach-the-other-members-record",
+   "proves": "A delete with own set addresses the caller's own record, so it cannot remove the other member's.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ]
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "delete", "collection": "{ns}.things", "key": "k1", "own": true}],
+     "expect": {"reply": {"results": [{"id": "m1", "status": "unchanged", "code": "$absent", "record": "$absent"}]}}
+    },
+    {
+     "do": "sync", "as": "b", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "order/mutations-apply-in-request-order",
+   "proves": "Mutations of one request are applied in order, each seeing the ones before it, and a refused one does not stop the rest.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "x", "value": {"v": 1, "text": "first"}},
+      {"id": "m2", "op": "put", "collection": "{ns}.things", "key": "x", "value": {"v": 1, "text": "second"}},
+      {"id": "m3", "op": "delete", "collection": "{ns}.things", "key": "x"},
+      {"id": "m4", "op": "put", "collection": "{ns}.things", "key": "x", "value": {"v": 1, "text": "third"}},
+      {
+       "id": "m5", "op": "put", "collection": "{ns}.things", "key": "o", "once": true,
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "m6", "op": "put", "collection": "{ns}.things", "key": "o", "once": true,
+       "value": {"v": 1, "text": "second"}
+      },
+      {"id": "m7", "op": "delete", "collection": "{ns}.things", "key": "y"},
+      {"id": "m8", "op": "put", "collection": "Not.Valid", "key": "z", "value": {"v": 1, "text": "first"}},
+      {"id": "m9", "op": "put", "collection": "{ns}.things", "key": "z", "value": {"v": 1, "text": "first"}}
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$plus:s:5", "more": false,
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "x", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$save:s"
+         }
+        },
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "x", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$plus:s:1"
+         }
+        },
+        {
+         "id": "m3", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "x", "gate": "$absent", "once": false,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$a", "at": "$int",
+          "seq": "$plus:s:2"
+         }
+        },
+        {
+         "id": "m4", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "x", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "third"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$plus:s:3"
+         }
+        },
+        {
+         "id": "m5", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "o", "gate": "$absent", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$plus:s:4"
+         }
+        },
+        {
+         "id": "m6", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "o", "gate": "$absent", "once": true,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$plus:s:4"
+         }
+        },
+        {"id": "m7", "status": "unchanged", "code": "$absent", "record": "$absent"},
+        {"id": "m8", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {
+         "id": "m9", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "z", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$plus:s:5"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "x", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "third"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$plus:s:3"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "o", "gate": "$absent", "once": true,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$plus:s:4"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "z", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$plus:s:5"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "order/one-seq-per-applied-mutation",
+   "proves": "Each applied mutation takes the next seq of the space, shared by the records it sends again; unchanged, conflict and rejected take none.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "cursor": "$var:s",
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:s",
+     "mutations": [
+      {"id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}},
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "k1", "once": true,
+       "value": {"v": 1, "text": "second"}
+      },
+      {"id": "m4", "op": "put", "collection": "bad", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "m5", "op": "delete", "collection": "{ns}.things", "key": "nothing"}
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$var:s",
+       "results": [
+        {"id": "m2", "status": "unchanged", "code": "$absent", "record": "$any"},
+        {"id": "m3", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "m4", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "m5", "status": "unchanged", "code": "$absent", "record": "$absent"}
+       ],
+       "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:s",
+     "mutations": [
+      {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k2", "value": {"v": 1, "text": "first"}},
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 60000,
+       "value": {"v": 1, "text": "second"}
+      },
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "g1", "own": true, "gate": "g",
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$plus:s:2",
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k2", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$b", "at": "$int", "seq": "$plus:s:1"
+         }
+        },
+        {
+         "id": "m2", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$var:s"
+         }
+        },
+        {
+         "id": "m3", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$b", "key": "g1", "gate": "g", "once": true, "deleted": false,
+          "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent", "by": "$b",
+          "at": "$int", "seq": "$plus:s:2"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:s",
+     "mutations": [
+      {
+       "id": "m6", "op": "put", "collection": "{ns}.things", "key": "g1", "own": true, "gate": "g",
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$plus:s:3",
+       "results": [
+        {
+         "id": "m6", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "g1", "gate": "g", "once": true, "deleted": false,
+          "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent", "by": "$a",
+          "at": "$int", "seq": "$plus:s:3"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k2", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$plus:s:1"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "g1", "gate": "g", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent", "by": "$a",
+         "at": "$int", "seq": "$plus:s:3"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "g1", "gate": "g", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent", "by": "$b",
+         "at": "$int", "seq": "$plus:s:3"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "interleave/two-members",
+   "proves": "Two members writing in turn each receive exactly the other's changes since their own cursor, once.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "cursor": "$save:ca",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k2", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "cursor": "$save:cb",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k2", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:ca",
+     "mutations": [
+      {"id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "second"}}
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:ca",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k2", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:cb",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k3", "own": true,
+       "value": {"v": 1, "text": "first"}
+      },
+      {"id": "m3", "op": "delete", "collection": "{ns}.things", "key": "k2"}
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:cb",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "k3", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k2", "gate": "$absent", "once": false,
+         "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int",
+         "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:ca",
+     "expect": {
+      "reply": {
+       "cursor": "$var:cb",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "k3", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$b", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k2", "gate": "$absent", "once": false,
+         "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$b", "at": "$int",
+         "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {"do": "sync", "as": "a", "since": "$var:cb", "expect": {"reply": {"cursor": "$var:cb", "records": []}}},
+    {"do": "sync", "as": "b", "since": "$var:cb", "expect": {"reply": {"cursor": "$var:cb", "records": []}}}
+   ]
+  },
+  {
+   "name": "notify/travels-with-the-record",
+   "proves": "notify is stored with the value, replaced by each applied put, and gone when a put has none.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {"reply": {"cursor": "$save:c"}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"},
+         "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"},
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [
+      {"id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "second"}}
+     ],
+     "expect": {
+      "reply": {
+       "cursor": "$save:c",
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "second"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "mutations": [
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "notify": {"title": "Theo", "body": "answered", "link": "pond://questions/2026-12-20"},
+       "value": {"v": 1, "text": "third"}
+      }
+     ]
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "third"},
+         "notify": {"title": "Theo", "body": "answered", "link": "pond://questions/2026-12-20"}, "by": "$a",
+         "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "value/comes-back-as-it-was-sent",
+   "proves": "A value is opaque: text, numbers, booleans, nulls, nesting and fields the server has never heard of come back equal.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "value": {
+        "v": 2, "text": "caf\u00e9 \u4e2d\u6587 \ud840\udc00 \"quoted\" back\\slash\nnew line",
+        "n": [0, -1, 9007199254740991, 0.5, -3.25], "flags": [true, false, null],
+        "deep": {"a": {"b": {"c": []}}}, "empty": {}, "added-by-a-newer-build": {"keep": "me"}
+       }
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false,
+          "value": {
+           "v": 2, "text": "caf\u00e9 \u4e2d\u6587 \ud840\udc00 \"quoted\" back\\slash\nnew line",
+           "n": [0, -1, 9007199254740991, 0.5, -3.25], "flags": [true, false, null],
+           "deep": {"a": {"b": {"c": []}}}, "empty": {}, "added-by-a-newer-build": {"keep": "me"}
+          },
+          "notify": "$absent", "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false,
+         "value": {
+          "v": 2, "text": "caf\u00e9 \u4e2d\u6587 \ud840\udc00 \"quoted\" back\\slash\nnew line",
+          "n": [0, -1, 9007199254740991, 0.5, -3.25], "flags": [true, false, null],
+          "deep": {"a": {"b": {"c": []}}}, "empty": {}, "added-by-a-newer-build": {"keep": "me"}
+         },
+         "notify": "$absent", "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "unknown-fields/are-ignored",
+   "proves": "Fields this contract does not name are ignored in the request and in a mutation, dropped from notify, and kept inside value.",
+   "steps": [
+    {
+     "do": "sync", "as": "a",
+     "body": {
+      "since": "$var:start", "hello": "world", "limit": 500,
+      "mutations": [
+       {
+        "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "future": {"x": 1},
+        "priority": "high", "value": {"v": 1, "extra": {"kept": true}},
+        "notify": {"title": "Iris", "body": "added oat milk", "link": "pond://grocery", "sound": "quack"}
+       },
+       {"id": "m2", "op": "put", "collection": "{ns}.things", "key": "k2", "value": {"v": 1, "text": "first"}}
+      ]
+     },
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "extra": {"kept": true}},
+          "notify": {"title": "Iris", "body": "added oat milk", "link": "pond://grocery"}, "by": "$a",
+          "at": "$int", "seq": "$int"
+         }
+        },
+        {"id": "m2", "status": "applied", "code": "$absent", "record": "$any"}
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a",
+     "body": {
+      "since": "$var:start",
+      "mutations": [
+       {
+        "id": "m3", "op": "delete", "collection": "{ns}.things", "key": "k2",
+        "value": {"v": 1, "text": "second"}, "gate": "g", "once": true,
+        "notify": {"title": "Iris", "body": "posted today's photo", "link": "pond://daily/2026-12-20"}
+       }
+      ]
+     },
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m3", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k2", "gate": "$absent", "once": false,
+          "deleted": true, "sealed": false, "value": "$absent", "notify": "$absent", "by": "$a", "at": "$int",
+          "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "paging/limit-and-more",
+   "proves": "A pull returns at most limit records in seq order, more says whether to ask again, and the cursors chain without a gap or a repeat.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "p1", "value": {"v": 1, "n": 1}},
+      {"id": "m2", "op": "put", "collection": "{ns}.things", "key": "p2", "value": {"v": 1, "n": 2}},
+      {"id": "m3", "op": "put", "collection": "{ns}.things", "key": "p3", "value": {"v": 1, "n": 3}},
+      {"id": "m4", "op": "put", "collection": "{ns}.things", "key": "p4", "value": {"v": 1, "n": 4}},
+      {"id": "m5", "op": "put", "collection": "{ns}.things", "key": "p5", "value": {"v": 1, "n": 5}}
+     ]
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start", "limit": 2,
+     "expect": {
+      "reply": {
+       "more": true, "cursor": "$var:s2",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "p1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "n": 1}, "notify": "$absent", "by": "$a",
+         "at": "$int", "seq": "$save:s1"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "p2", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "n": 2}, "notify": "$absent", "by": "$a",
+         "at": "$int", "seq": "$save:s2"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:s2", "limit": 2,
+     "expect": {
+      "reply": {
+       "more": true, "cursor": "$var:s4",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "p3", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "n": 3}, "notify": "$absent", "by": "$a",
+         "at": "$int", "seq": "$gt:s2"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "p4", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "n": 4}, "notify": "$absent", "by": "$a",
+         "at": "$int", "seq": "$save:s4"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:s4", "limit": 2,
+     "expect": {
+      "reply": {
+       "more": false, "cursor": "$var:s5",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "p5", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "n": 5}, "notify": "$absent", "by": "$a",
+         "at": "$int", "seq": "$save:s5"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:s5", "limit": 2,
+     "expect": {"reply": {"more": false, "cursor": "$var:s5", "records": []}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start", "limit": 5,
+     "expect": {"reply": {"more": false, "cursor": "$var:s5"}, "counts": {"records": 5}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start", "limit": 4,
+     "expect": {"reply": {"more": true, "cursor": "$var:s4"}, "counts": {"records": 4}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start", "limit": 1, "drain": true,
+     "expect": {"reply": {"more": false, "cursor": "$var:s5"}, "counts": {"records": 5}}
+    }
+   ]
+  },
+  {
+   "name": "paging/records-with-one-seq-stay-together",
+   "proves": "Records that share a seq are never split across pages, even when that makes a page longer than limit.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true, "gate": "g",
+       "value": {"v": 1, "text": "a's answer"}
+      },
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k2", "own": true, "gate": "g",
+       "value": {"v": 1, "text": "a's answer"}
+      },
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "k3", "own": true, "gate": "g",
+       "value": {"v": 1, "text": "a's answer"}
+      }
+     ],
+     "expect": {"reply": {"cursor": "$save:c"}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:c",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "kb", "own": true, "gate": "g",
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ],
+     "limit": 1,
+     "expect": {
+      "reply": {
+       "more": false, "cursor": "$var:s",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "g", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent", "by": "$a",
+         "at": "$int", "seq": "$save:s"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "k2", "gate": "g", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent", "by": "$a",
+         "at": "$int", "seq": "$var:s"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "k3", "gate": "g", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "a's answer"}, "notify": "$absent", "by": "$a",
+         "at": "$int", "seq": "$var:s"
+        },
+        {
+         "collection": "{ns}.things", "owner": "$b", "key": "kb", "gate": "g", "once": true, "deleted": false,
+         "sealed": false, "value": {"v": 1, "text": "b's answer"}, "notify": "$absent", "by": "$b",
+         "at": "$int", "seq": "$var:s"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start", "limit": 2,
+     "expect": {"reply": {"more": false, "cursor": "$var:s"}, "counts": {"records": 4}}
+    }
+   ]
+  },
+  {
+   "name": "reset/cursor-ahead-of-the-space",
+   "proves": "A cursor greater than the space's counter as it was before the request's own writes is answered with reset, no records and cursor 0, and the mutations are still applied.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": 9007199254740991,
+     "expect": {"reply": {"reset": true, "cursor": 0, "more": false, "results": [], "records": []}}
+    },
+    {
+     "do": "sync", "as": "a", "since": 9007199254740991,
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "reset": true, "cursor": 0, "more": false,
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ],
+       "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": 0, "drain": true,
+     "expect": {
+      "reply": {
+       "reset": false, "more": false, "cursor": "$save:c",
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:c",
+     "expect": {"reply": {"reset": false, "cursor": "$var:c", "records": []}}
+    },
+    {
+     "do": "sync", "as": "a", "since": "$plus:c:1",
+     "mutations": [{"id": "m2", "op": "put", "collection": "{ns}.things", "key": "k2", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "reset": true, "cursor": 0, "more": false,
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k2", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$plus:c:1"
+         }
+        }
+       ],
+       "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$plus:c:1",
+     "expect": {"reply": {"reset": false, "cursor": "$plus:c:1", "records": []}}
+    }
+   ]
+  },
+  {
+   "name": "limits/fifty-mutations-a-request",
+   "proves": "A request with 51 mutations is refused whole and applies nothing; 50 are accepted.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "generate": {
+      "count": 51,
+      "mutation": {
+       "id": "m{i}", "op": "put", "collection": "{ns}.things", "key": "k{i}",
+       "value": {"v": 1, "text": "first"}
+      }
+     },
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {"do": "sync", "as": "a", "since": "$var:start", "expect": {"reply": {"results": [], "records": []}}},
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "generate": {
+      "count": 50,
+      "mutation": {
+       "id": "m{i}", "op": "put", "collection": "{ns}.things", "key": "k{i}",
+       "value": {"v": 1, "text": "first"}
+      }
+     },
+     "expect": {"reply": {"more": false}, "counts": {"results": 50, "records": 50}}
+    }
+   ]
+  },
+  {
+   "name": "limits/value-size",
+   "proves": "A value over 65,536 bytes is rejected as too_large without stopping the mutations around it.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "small",
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "big",
+       "value": {"v": 1, "text": "{repeat:a:70000}"}
+      },
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "fits",
+       "value": {"v": 1, "text": "{repeat:a:59000}"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {"id": "m1", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "m2", "status": "rejected", "code": "too_large", "record": "$absent"},
+        {
+         "id": "m3", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "fits", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "{repeat:a:59000}"},
+          "notify": "$absent", "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "small", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        },
+        {
+         "collection": "{ns}.things", "owner": "", "key": "fits", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "{repeat:a:59000}"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "invalid/collection-and-key",
+   "proves": "A collection or key that does not match its pattern is rejected as invalid, for puts and deletes alike; the longest and oddest legal names are accepted.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {"id": "c1", "op": "put", "collection": "{ns}", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "c2", "op": "put", "collection": "{ns}.", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "c3", "op": "put", "collection": "{ns}.Things", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "c4", "op": "put", "collection": "{ns}.th ings", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "c5", "op": "put", "collection": "{ns}.a_b", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "c6", "op": "put", "collection": "x.things", "key": "k", "value": {"v": 1, "text": "first"}},
+      {
+       "id": "c7", "op": "put", "collection": "{ns}.things.more", "key": "k",
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "c8", "op": "put", "collection": "{ns}.{repeat:a:41}", "key": "k",
+       "value": {"v": 1, "text": "first"}
+      },
+      {"id": "c9", "op": "put", "collection": "9{ns}.things", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "c10", "op": "put", "collection": "{ns}.-a", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "c11", "op": "put", "collection": 7, "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "c12", "op": "put", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "k1", "op": "put", "collection": "{ns}.things", "key": "", "value": {"v": 1, "text": "first"}},
+      {
+       "id": "k2", "op": "put", "collection": "{ns}.things", "key": "has space",
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "k3", "op": "put", "collection": "{ns}.things", "key": "{repeat:a:121}",
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "k4", "op": "put", "collection": "{ns}.things", "key": "caf\u00e9",
+       "value": {"v": 1, "text": "first"}
+      },
+      {"id": "k5", "op": "put", "collection": "{ns}.things", "key": "a?b", "value": {"v": 1, "text": "first"}},
+      {
+       "id": "k6", "op": "put", "collection": "{ns}.things", "key": "a\nb", "value": {"v": 1, "text": "first"}
+      },
+      {"id": "k7", "op": "put", "collection": "{ns}.things", "key": 12, "value": {"v": 1, "text": "first"}},
+      {"id": "k8", "op": "put", "collection": "{ns}.things", "value": {"v": 1, "text": "first"}},
+      {"id": "k9", "op": "delete", "collection": "{ns}.things", "key": "no good"},
+      {"id": "k10", "op": "delete", "collection": "nope", "key": "k"}
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {"id": "c1", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c2", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c3", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c4", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c5", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c6", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c7", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c8", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c9", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c10", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c11", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "c12", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "k1", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "k2", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "k3", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "k4", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "k5", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "k6", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "k7", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "k8", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "k9", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "k10", "status": "rejected", "code": "invalid", "record": "$absent"}
+       ],
+       "records": []
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "ok1", "op": "put", "collection": "{ns}.things", "key": "{repeat:k:120}",
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "ok2", "op": "put", "collection": "{ns}.things", "key": "A.b_c:d/e-f",
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "ok3", "op": "put", "collection": "{ns}.{repeat:n:40}", "key": "0",
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "ok4", "op": "put", "collection": "{ns}.a-b-9", "key": "2026-12-20",
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "ok5", "op": "put", "collection": "{ns}.things", "key": "k", "own": true,
+       "gate": "{repeat:g:120}", "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {"id": "ok1", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "ok2", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "ok3", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "ok4", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "ok5", "status": "applied", "code": "$absent", "record": "$any"}
+       ]
+      },
+      "counts": {"records": 5}
+     }
+    }
+   ]
+  },
+  {
+   "name": "invalid/mutation-shapes",
+   "proves": "A mutation with a wrong op, value, flag, age, gate or notify is rejected as invalid on its own; its neighbours are applied.",
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {"id": "s1", "op": "patch", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "s2", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"}},
+      {"id": "s3", "op": "put", "collection": "{ns}.things", "key": "k"},
+      {"id": "s4", "op": "put", "collection": "{ns}.things", "key": "k", "value": [1, 2]},
+      {"id": "s5", "op": "put", "collection": "{ns}.things", "key": "k", "value": "text"},
+      {"id": "s6", "op": "put", "collection": "{ns}.things", "key": "k", "value": null},
+      {
+       "id": "s7", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "own": "yes"
+      },
+      {
+       "id": "s8", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "own": 1
+      },
+      {
+       "id": "s9", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "once": "yes"
+      },
+      {
+       "id": "s10", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "age": -1
+      },
+      {
+       "id": "s11", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "age": "5"
+      },
+      {
+       "id": "s12", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "own": true, "gate": ""
+      },
+      {
+       "id": "s13", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "own": true, "gate": 5
+      },
+      {
+       "id": "s14", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "own": true, "gate": "has space"
+      },
+      {
+       "id": "s15", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "own": true, "gate": "{repeat:g:121}"
+      },
+      {
+       "id": "s16", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "notify": {"title": "t", "body": "b"}
+      },
+      {
+       "id": "s17", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "notify": {"title": "", "body": "b", "link": "l"}
+      },
+      {
+       "id": "s18", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "notify": {"title": "{repeat:t:101}", "body": "b", "link": "l"}
+      },
+      {
+       "id": "s19", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "notify": {"title": "t", "body": "{repeat:b:301}", "link": "l"}
+      },
+      {
+       "id": "s20", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "notify": {"title": "t", "body": "b", "link": "{repeat:l:501}"}
+      },
+      {
+       "id": "s21", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "notify": "ping"
+      },
+      {
+       "id": "s22", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "notify": {"title": 1, "body": "b", "link": "l"}
+      },
+      {
+       "id": "s23", "op": "put", "collection": "{ns}.things", "key": "k",
+       "value": {"v": 1, "text": "nul \u0000 inside"}
+      },
+      {
+       "id": "s24", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "bad\u0000key": 1}
+      },
+      {
+       "id": "s25", "op": "put", "collection": "{ns}.things", "key": "k",
+       "value": {
+        "in": {
+         "in": {
+          "in": {
+           "in": {
+            "in": {
+             "in": {
+              "in": {
+               "in": {
+                "in": {
+                 "in": {
+                  "in": {
+                   "in": {
+                    "in": {
+                     "in": {
+                      "in": {
+                       "in": {
+                        "in": {
+                         "in": {
+                          "in": {
+                           "in": {
+                            "in": {
+                             "in": {
+                              "in": {"in": {"in": {"in": {"in": {"in": {"in": {"in": {"in": {"in": {"v": 1}}}}}}}}}}
+                             }
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": "s26", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"},
+       "notify": {"title": "t\u0000", "body": "b", "link": "l"}
+      },
+      {"id": "s27", "op": "delete", "collection": "{ns}.things", "key": "k", "age": -5},
+      {"id": "s28", "op": "delete", "collection": "{ns}.things", "key": "k", "own": "no"},
+      {"id": "ok", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"}}
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {"id": "s1", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s2", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s3", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s4", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s5", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s6", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s7", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s8", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s9", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s10", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s11", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s12", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s13", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s14", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s15", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s16", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s17", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s18", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s19", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s20", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s21", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s22", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s23", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s24", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s25", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s26", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s27", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "s28", "status": "rejected", "code": "invalid", "record": "$absent"},
+        {"id": "ok", "status": "applied", "code": "$absent", "record": "$any"}
+       ],
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "", "key": "k", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "d32", "op": "put", "collection": "{ns}.things", "key": "deep",
+       "value": {
+        "in": {
+         "in": {
+          "in": {
+           "in": {
+            "in": {
+             "in": {
+              "in": {
+               "in": {
+                "in": {
+                 "in": {
+                  "in": {
+                   "in": {
+                    "in": {
+                     "in": {
+                      "in": {
+                       "in": {
+                        "in": {
+                         "in": {
+                          "in": {
+                           "in": {
+                            "in": {
+                             "in": {"in": {"in": {"in": {"in": {"in": {"in": {"in": {"in": {"in": {"v": 1}}}}}}}}}}
+                            }
+                           }
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": "n1", "op": "put", "collection": "{ns}.things", "key": "n1",
+       "notify": {"title": "{repeat:t:100}", "body": "{repeat:b:300}", "link": "{repeat:l:500}"},
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "z1", "op": "put", "collection": "{ns}.things", "key": "z1", "age": 0,
+       "value": {"v": 1, "text": "first"}
+      },
+      {
+       "id": "z2", "op": "put", "collection": "{ns}.things", "key": "z2", "once": false,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {"id": "d32", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "n1", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "z1", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "z2", "status": "applied", "code": "$absent", "record": "$any"}
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "invalid/request-envelope",
+   "proves": "A request whose since, limit, mutations list or mutation ids are wrong is refused whole with 400 and applies nothing.",
+   "steps": [
+    {"do": "sync", "as": "a", "body": {}, "expect": {"status": 400, "error": "invalid_request"}},
+    {"do": "sync", "as": "a", "body": {"since": -1}, "expect": {"status": 400, "error": "invalid_request"}},
+    {"do": "sync", "as": "a", "body": {"since": 1.5}, "expect": {"status": 400, "error": "invalid_request"}},
+    {"do": "sync", "as": "a", "body": {"since": "0"}, "expect": {"status": 400, "error": "invalid_request"}},
+    {"do": "sync", "as": "a", "body": {"since": null}, "expect": {"status": 400, "error": "invalid_request"}},
+    {
+     "do": "sync", "as": "a", "body": {"since": 9007199254740992},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a", "body": {"since": "$var:start", "limit": 0},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a", "body": {"since": "$var:start", "limit": 501},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a", "body": {"since": "$var:start", "limit": "10"},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a", "body": {"since": "$var:start", "limit": 2.5},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a", "body": {"since": "$var:start", "mutations": {}},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a", "body": {"since": "$var:start", "mutations": "none"},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a", "body": {"since": "$var:start", "mutations": [5]},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a",
+     "body": {
+      "since": "$var:start",
+      "mutations": [
+       {
+        "id": "m1", "op": "put", "collection": "{ns}.things", "key": "never-stored",
+        "value": {"v": 1, "text": "first"}
+       },
+       {"op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"}}
+      ]
+     },
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a",
+     "body": {
+      "since": "$var:start",
+      "mutations": [
+       {
+        "id": "m1", "op": "put", "collection": "{ns}.things", "key": "never-stored",
+        "value": {"v": 1, "text": "first"}
+       },
+       {"id": "", "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"}}
+      ]
+     },
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a",
+     "body": {
+      "since": "$var:start",
+      "mutations": [
+       {
+        "id": "m1", "op": "put", "collection": "{ns}.things", "key": "never-stored",
+        "value": {"v": 1, "text": "first"}
+       },
+       {
+        "id": "{repeat:i:65}", "op": "put", "collection": "{ns}.things", "key": "k",
+        "value": {"v": 1, "text": "first"}
+       }
+      ]
+     },
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a",
+     "body": {
+      "since": "$var:start",
+      "mutations": [
+       {
+        "id": "m1", "op": "put", "collection": "{ns}.things", "key": "never-stored",
+        "value": {"v": 1, "text": "first"}
+       },
+       {
+        "id": "has space", "op": "put", "collection": "{ns}.things", "key": "k",
+        "value": {"v": 1, "text": "first"}
+       }
+      ]
+     },
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a",
+     "body": {
+      "since": "$var:start",
+      "mutations": [
+       {
+        "id": "m1", "op": "put", "collection": "{ns}.things", "key": "never-stored",
+        "value": {"v": 1, "text": "first"}
+       },
+       {"id": 7, "op": "put", "collection": "{ns}.things", "key": "k", "value": {"v": 1, "text": "first"}}
+      ]
+     },
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "sync", "as": "a",
+     "body": {
+      "since": "$var:start",
+      "mutations": [
+       {
+        "id": "m1", "op": "put", "collection": "{ns}.things", "key": "never-stored",
+        "value": {"v": 1, "text": "first"}
+       },
+       {"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k2", "value": {"v": 1, "text": "first"}}
+      ]
+     },
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {"do": "sync", "as": "a", "body": [], "expect": {"status": 400, "error": "invalid_request"}},
+    {"do": "sync", "as": "a", "body": "sync", "expect": {"status": 400, "error": "invalid_request"}},
+    {"do": "sync", "as": "a", "body": 5, "expect": {"status": 400, "error": "invalid_request"}},
+    {"do": "sync", "as": "a", "since": "$var:start", "expect": {"reply": {"results": [], "records": []}}},
+    {
+     "do": "sync", "as": "a", "body": {"since": "$var:start", "limit": 1, "mutations": []},
+     "expect": {"reply": {"results": [], "records": [], "reset": false}}
+    },
+    {
+     "do": "sync", "as": "a",
+     "body": {
+      "since": "$var:start",
+      "mutations": [
+       {
+        "id": "{repeat:i:64}", "op": "put", "collection": "{ns}.things", "key": "k",
+        "value": {"v": 1, "text": "first"}
+       },
+       {
+        "id": "A.b_c:d-9", "op": "put", "collection": "{ns}.things", "key": "k2",
+        "value": {"v": 1, "text": "first"}
+       }
+      ]
+     },
+     "expect": {
+      "reply": {
+       "results": [
+        {"id": "{repeat:i:64}", "status": "applied", "code": "$absent", "record": "$any"},
+        {"id": "A.b_c:d-9", "status": "applied", "code": "$absent", "record": "$any"}
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "media/upload-then-record",
+   "proves": "Bytes uploaded under a client-chosen id are read back unchanged by both members once a record names them.",
+   "steps": [
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 7, "size": 1000},
+     "expect": {"status": 201, "reply": {"id": "{uuid1}", "size": 1000}}
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "value": {"v": 1, "photo": "{uuid1}"}
+      }
+     ],
+     "expect": {"reply": {"results": [{"id": "m1", "status": "applied", "code": "$absent", "record": "$any"}]}}
+    },
+    {
+     "do": "media.get", "as": "b", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 7, "size": 1000}}
+    },
+    {
+     "do": "media.get", "as": "a", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 7, "size": 1000}}
+    },
+    {
+     "do": "media.put", "as": "b", "id": "{uuid2}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/heic", "body": {"fill": 200, "size": 3},
+     "expect": {"status": 201, "reply": {"id": "{uuid2}", "size": 3}}
+    },
+    {
+     "do": "media.get", "as": "a", "id": "{uuid2}",
+     "expect": {"status": 200, "type": "image/heic", "body": {"fill": 200, "size": 3}}
+    }
+   ]
+  },
+  {
+   "name": "media/same-id-again",
+   "proves": "The same bytes under a used id answer 200 and change nothing; other bytes under it answer 409 conflict.",
+   "steps": [
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 7, "size": 1000},
+     "expect": {"status": 201, "reply": {"id": "{uuid1}", "size": 1000}}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 7, "size": 1000},
+     "expect": {"status": 200, "reply": {"id": "{uuid1}", "size": 1000}}
+    },
+    {
+     "do": "media.put", "as": "b", "id": "{uuid1}", "collection": "{ns}.others", "key": "other",
+     "type": "image/heic", "body": {"fill": 7, "size": 1000},
+     "expect": {"status": 200, "reply": {"id": "{uuid1}", "size": 1000}}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 8, "size": 1000}, "expect": {"status": 409, "error": "conflict"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 7, "size": 999}, "expect": {"status": 409, "error": "conflict"}
+    },
+    {
+     "do": "media.get", "as": "b", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 7, "size": 1000}}
+    }
+   ]
+  },
+  {
+   "name": "media/sealed-until-posted",
+   "proves": "Media uploaded with a gate is refused to the other member with 403 sealed until they have a record under that gate; its owner always reads it.",
+   "steps": [
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "d1", "gate": "d1",
+     "type": "image/heic", "body": {"fill": 1, "size": 500},
+     "expect": {"status": 201, "reply": {"id": "{uuid1}", "size": 500}}
+    },
+    {"do": "media.get", "as": "b", "id": "{uuid1}", "expect": {"status": 403, "error": "sealed"}},
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "back": "{uuid1}"}
+      }
+     ]
+    },
+    {"do": "media.get", "as": "b", "id": "{uuid1}", "expect": {"status": 403, "error": "sealed"}},
+    {
+     "do": "media.get", "as": "a", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/heic", "body": {"fill": 1, "size": 500}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.others", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "text": "b's answer"}
+      },
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "d2", "own": true, "gate": "d2",
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ]
+    },
+    {"do": "media.get", "as": "b", "id": "{uuid1}", "expect": {"status": 403, "error": "sealed"}},
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.things", "key": "d1", "own": true, "gate": "d1",
+       "value": {"v": 1, "text": "b's answer"}
+      }
+     ],
+     "expect": {"reply": {"results": [{"id": "m3", "status": "applied", "code": "$absent", "record": "$any"}]}}
+    },
+    {
+     "do": "media.get", "as": "b", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/heic", "body": {"fill": 1, "size": 500}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [{"id": "m4", "op": "delete", "collection": "{ns}.things", "key": "d1", "own": true}],
+     "expect": {"reply": {"results": [{"id": "m4", "status": "applied", "code": "$absent", "record": "$any"}]}}
+    },
+    {
+     "do": "media.get", "as": "b", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/heic", "body": {"fill": 1, "size": 500}}
+    }
+   ]
+  },
+  {
+   "name": "media/delete-is-for-the-uploader",
+   "proves": "Only the member who uploaded media can delete it; deleting what is not there answers 204.",
+   "steps": [
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 7, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid1}", "size": 10}}
+    },
+    {"do": "media.delete", "as": "b", "id": "{uuid1}", "expect": {"status": 403, "error": "forbidden"}},
+    {
+     "do": "media.get", "as": "b", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 7, "size": 10}}
+    },
+    {"do": "media.delete", "as": "a", "id": "{uuid1}", "expect": {"status": 204}},
+    {"do": "media.get", "as": "a", "id": "{uuid1}", "expect": {"status": 404, "error": "not_found"}},
+    {"do": "media.delete", "as": "a", "id": "{uuid1}", "expect": {"status": 204}},
+    {"do": "media.delete", "as": "b", "id": "{uuid2}", "expect": {"status": 204}},
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 9, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid1}", "size": 10}}
+    },
+    {
+     "do": "media.get", "as": "b", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 9, "size": 10}}
+    }
+   ]
+  },
+  {
+   "name": "media/goes-when-its-record-is-deleted",
+   "proves": "Deleting a record removes the media uploaded for its collection and key, and no other.",
+   "steps": [
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid1}", "size": 10}}
+    },
+    {
+     "do": "media.put", "as": "b", "id": "{uuid2}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 2, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid2}", "size": 10}}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid3}", "collection": "{ns}.things", "key": "k2",
+     "type": "image/jpeg", "body": {"fill": 3, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid3}", "size": 10}}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid4}", "collection": "{ns}.others", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 4, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid4}", "size": 10}}
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1",
+       "value": {"v": 1, "photos": ["{uuid1}", "{uuid2}"]}
+      },
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k2", "own": true,
+       "value": {"v": 1, "photo": "{uuid3}"}
+      },
+      {
+       "id": "m3", "op": "put", "collection": "{ns}.others", "key": "k1",
+       "value": {"v": 1, "photo": "{uuid4}"}
+      }
+     ]
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "delete", "collection": "{ns}.things", "key": "k2", "own": true}],
+     "expect": {"reply": {"results": [{"id": "m1", "status": "unchanged", "code": "$absent", "record": "$absent"}]}}
+    },
+    {
+     "do": "media.get", "as": "b", "id": "{uuid3}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 3, "size": 10}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [{"id": "m2", "op": "delete", "collection": "{ns}.things", "key": "k1"}],
+     "expect": {"reply": {"results": [{"id": "m2", "status": "applied", "code": "$absent", "record": "$any"}]}}
+    },
+    {"do": "media.get", "as": "a", "id": "{uuid1}", "expect": {"status": 404, "error": "not_found"}},
+    {"do": "media.get", "as": "a", "id": "{uuid2}", "expect": {"status": 404, "error": "not_found"}},
+    {
+     "do": "media.get", "as": "a", "id": "{uuid3}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 3, "size": 10}}
+    },
+    {
+     "do": "media.get", "as": "a", "id": "{uuid4}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 4, "size": 10}}
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [{"id": "m4", "op": "delete", "collection": "{ns}.things", "key": "k2", "own": true}],
+     "expect": {"reply": {"results": [{"id": "m4", "status": "applied", "code": "$absent", "record": "$any"}]}}
+    },
+    {"do": "media.get", "as": "b", "id": "{uuid3}", "expect": {"status": 404, "error": "not_found"}},
+    {
+     "do": "media.get", "as": "b", "id": "{uuid4}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 4, "size": 10}}
+    }
+   ]
+  },
+  {
+   "name": "media/refusals",
+   "proves": "An upload that is too large, empty, of another type, or badly addressed is refused with its own status and stores nothing.",
+   "steps": [
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 600001},
+     "expect": {"status": 413, "error": "too_large"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 0},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/png", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 415, "error": "unsupported_type"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "application/json", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 415, "error": "unsupported_type"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "body": {"fill": 1, "size": 10}, "expect": {"status": 415, "error": "unsupported_type"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "not-a-uuid", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "key": "k1", "type": "image/jpeg",
+     "body": {"fill": 1, "size": 10}, "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "type": "image/jpeg",
+     "body": {"fill": 1, "size": 10}, "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.Bad", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "no good",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "gate": "no good", "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {"do": "media.get", "as": "a", "id": "{uuid1}", "expect": {"status": 404, "error": "not_found"}},
+    {"do": "media.get", "as": "a", "id": "not-a-uuid", "expect": {"status": 400, "error": "invalid_request"}},
+    {
+     "do": "media.delete", "as": "a", "id": "not-a-uuid",
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 600000},
+     "expect": {"status": 201, "reply": {"id": "{uuid1}", "size": 600000}}
+    },
+    {
+     "do": "media.get", "as": "b", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 1, "size": 600000}}
+    },
+    {"do": "media.delete", "as": "a", "id": "{uuid1}", "expect": {"status": 204}}
+   ]
+  },
+  {
+   "name": "media/uploads-no-record-names-are-swept",
+   "proves": "An upload older than a week that no live record names is removed by the next upload; one a record names, and a younger one, stay.",
+   "needs": ["clock"],
+   "steps": [
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "orphan",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid1}", "size": 10}}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid2}", "collection": "{ns}.things", "key": "named",
+     "type": "image/jpeg", "body": {"fill": 2, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid2}", "size": 10}}
+    },
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "named",
+       "value": {"v": 1, "photo": "{uuid2}"}
+      }
+     ]
+    },
+    {"do": "wait", "ms": 604800000},
+    {
+     "do": "media.put", "as": "a", "id": "{uuid3}", "collection": "{ns}.things", "key": "later",
+     "type": "image/jpeg", "body": {"fill": 3, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid3}", "size": 10}}
+    },
+    {
+     "do": "media.get", "as": "a", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 1, "size": 10}}
+    },
+    {"do": "wait", "ms": 1},
+    {
+     "do": "media.put", "as": "a", "id": "{uuid4}", "collection": "{ns}.things", "key": "latest",
+     "type": "image/jpeg", "body": {"fill": 4, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid4}", "size": 10}}
+    },
+    {"do": "media.get", "as": "a", "id": "{uuid1}", "expect": {"status": 404, "error": "not_found"}},
+    {
+     "do": "media.get", "as": "a", "id": "{uuid2}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 2, "size": 10}}
+    },
+    {
+     "do": "media.get", "as": "a", "id": "{uuid3}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 3, "size": 10}}
+    },
+    {
+     "do": "media.get", "as": "a", "id": "{uuid4}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 4, "size": 10}}
+    }
+   ]
+  },
+  {
+   "name": "media/cache-headers",
+   "proves": "Media bytes are served as immutable and private; a refusal is never cached.", "needs": ["http"],
+   "steps": [
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "d1", "gate": "d1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid1}", "size": 10}}
+    },
+    {
+     "do": "media.get", "as": "a", "id": "{uuid1}",
+     "expect": {
+      "status": 200, "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+      "headers": {"cache-control": "private, max-age=31536000, immutable", "content-length": "10"}
+     }
+    },
+    {
+     "do": "media.get", "as": "b", "id": "{uuid1}",
+     "expect": {"status": 403, "error": "sealed", "headers": {"cache-control": "no-store"}}
+    },
+    {
+     "do": "media.get", "as": "b", "id": "{uuid2}",
+     "expect": {"status": 404, "error": "not_found", "headers": {"cache-control": "no-store"}}
+    },
+    {"do": "media.delete", "as": "a", "id": "{uuid1}", "expect": {"status": 204}}
+   ]
+  },
+  {
+   "name": "rate/write-budget",
+   "proves": "Mutations spend 2 each from the space's 3,000 an hour, repeats and refused requests included; over it the request is refused whole with 429, pulls stay free, and the next hour starts a new budget.",
+   "needs": ["fresh", "clock"],
+   "steps": [
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "generate": {
+      "count": 50,
+      "mutation": {
+       "id": "m{i}", "op": "put", "collection": "{ns}.things", "key": "k{i}",
+       "value": {"v": 1, "text": "first"}
+      }
+     },
+     "times": 29
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "generate": {
+      "count": 49,
+      "mutation": {
+       "id": "m{i}", "op": "put", "collection": "{ns}.things", "key": "k{i}",
+       "value": {"v": 1, "text": "first"}
+      }
+     },
+     "expect": {"counts": {"results": 49, "records": 50}}
+    },
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "over", "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {"status": 429, "error": "rate_limited"}
+    },
+    {"do": "sync", "as": "b", "since": "$var:start", "expect": {"counts": {"records": 50}}},
+    {
+     "do": "sync", "as": "a", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "over", "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {"status": 429, "error": "rate_limited"}
+    },
+    {"do": "wait", "ms": 3600000},
+    {
+     "do": "sync", "as": "b", "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "over", "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {"results": [{"id": "m1", "status": "applied", "code": "$absent", "record": "$any"}]},
+      "counts": {"records": 51}
+     }
+    }
+   ]
+  },
+  {
+   "name": "rate/media-budget",
+   "proves": "A space uploads 60 times an hour, repeats included; the 61st is refused with 429 until the next hour.",
+   "needs": ["fresh", "clock"],
+   "steps": [
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid1}", "size": 10}}
+    },
+    {
+     "do": "media.put", "as": "a", "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 200, "reply": {"id": "{uuid1}", "size": 10}}, "times": 59
+    },
+    {
+     "do": "media.put", "as": "b", "id": "{uuid2}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 2, "size": 10}, "expect": {"status": 429, "error": "rate_limited"}
+    },
+    {
+     "do": "media.get", "as": "b", "id": "{uuid1}",
+     "expect": {"status": 200, "type": "image/jpeg", "body": {"fill": 1, "size": 10}}
+    },
+    {"do": "wait", "ms": 3600000},
+    {
+     "do": "media.put", "as": "b", "id": "{uuid2}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 2, "size": 10},
+     "expect": {"status": 201, "reply": {"id": "{uuid2}", "size": 10}}
+    }
+   ]
+  },
+  {
+   "name": "auth/no-credential-or-a-wrong-one",
+   "proves": "A request without a credential, with a wrong secret or with a malformed token is answered 401 unauthorized.",
+   "needs": ["http"],
+   "steps": [
+    {"do": "sync", "as": "nobody", "since": "$var:start", "expect": {"status": 401, "error": "unauthorized"}},
+    {
+     "do": "sync", "as": {"wrong": "invite"}, "since": "$var:start",
+     "expect": {"status": 401, "error": "unauthorized"}
+    },
+    {
+     "do": "sync", "as": {"bearer": "not-a-token"}, "since": "$var:start",
+     "expect": {"status": 401, "error": "unauthorized"}
+    },
+    {
+     "do": "sync", "as": {"bearer": "{uuid1}.{uuid2}.secret.more"}, "since": "$var:start",
+     "expect": {"status": 401, "error": "unauthorized"}
+    },
+    {
+     "do": "sync", "as": {"bearer": "{uuid1}.{repeat:x:43}"}, "since": "$var:start",
+     "expect": {"status": 401, "error": "unauthorized"}
+    },
+    {
+     "do": "sync", "as": {"bearer": "{uuid1}.{uuid2}.{repeat:x:43}"}, "since": "$var:start",
+     "expect": {"status": 401, "error": "unauthorized"}
+    },
+    {"do": "media.get", "as": "nobody", "id": "{uuid1}", "expect": {"status": 401, "error": "unauthorized"}},
+    {"do": "device.list", "as": "nobody", "expect": {"status": 401, "error": "unauthorized"}}
+   ]
+  },
+  {
+   "name": "auth/invite-names-a-stranger",
+   "proves": "An invite with an X-Member that is not a member of the space is answered 403 not_member on every route.",
+   "needs": ["http"],
+   "steps": [
+    {
+     "do": "sync", "as": {"invite": "{uuid1}"}, "since": "$var:start",
+     "expect": {"status": 403, "error": "not_member"}
+    },
+    {
+     "do": "sync", "as": {"invite": "not-a-uuid"}, "since": "$var:start",
+     "expect": {"status": 403, "error": "not_member"}
+    },
+    {
+     "do": "media.get", "as": {"invite": "{uuid1}"}, "id": "{uuid2}",
+     "expect": {"status": 403, "error": "not_member"}
+    },
+    {
+     "do": "device.enroll", "as": {"invite": "{uuid1}"}, "member": "$a", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "expect": {"status": 403, "error": "not_member"}
+    }
+   ]
+  },
+  {
+   "name": "auth/invite-form-on-record-routes",
+   "proves": "Until the app enrolls devices, records and media accept the invite with X-Member as that member, and refuse the invite alone.",
+   "needs": ["http", "header-auth"],
+   "steps": [
+    {
+     "do": "sync", "as": {"invite": "a"}, "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": {"invite": "b"}, "since": "$var:start",
+     "expect": {
+      "reply": {
+       "records": [
+        {
+         "collection": "{ns}.things", "owner": "$a", "key": "k1", "gate": "$absent", "once": false,
+         "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+         "by": "$a", "at": "$int", "seq": "$int"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": {"invite": null}, "since": "$var:start",
+     "expect": {"status": 403, "error": "forbidden"}
+    },
+    {
+     "do": "media.put", "as": {"invite": "b"}, "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 10}, "expect": {"status": 201}
+    },
+    {
+     "do": "media.get", "as": {"invite": null}, "id": "{uuid1}",
+     "expect": {"status": 403, "error": "forbidden"}
+    },
+    {"do": "media.delete", "as": {"invite": "b"}, "id": "{uuid1}", "expect": {"status": 204}}
+   ]
+  },
+  {
+   "name": "auth/device-only-on-record-routes",
+   "proves": "Once devices are required, records and media answer 403 device_required to the invite form.",
+   "needs": ["http", "device-only"],
+   "steps": [
+    {
+     "do": "sync", "as": {"invite": "a"}, "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {"status": 403, "error": "device_required"}
+    },
+    {
+     "do": "sync", "as": {"invite": null}, "since": "$var:start",
+     "expect": {"status": 403, "error": "device_required"}
+    },
+    {
+     "do": "media.get", "as": {"invite": "a"}, "id": "{uuid1}",
+     "expect": {"status": 403, "error": "device_required"}
+    },
+    {
+     "do": "media.put", "as": {"invite": "a"}, "id": "{uuid1}", "collection": "{ns}.things", "key": "k1",
+     "type": "image/jpeg", "body": {"fill": 1, "size": 10},
+     "expect": {"status": 403, "error": "device_required"}
+    },
+    {
+     "do": "media.delete", "as": {"invite": "a"}, "id": "{uuid1}",
+     "expect": {"status": 403, "error": "device_required"}
+    },
+    {"do": "sync", "as": "a", "since": "$var:start", "expect": {"reply": {"records": []}}}
+   ]
+  },
+  {
+   "name": "devices/enroll-and-act-as-the-member",
+   "proves": "The invite enrolls a device for a member; its token then acts as that member, whatever X-Member says.",
+   "needs": ["http"],
+   "steps": [
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "$b", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "save": "d1",
+     "expect": {
+      "status": 201,
+      "reply": {
+       "device": {
+        "id": "$device:d1", "member": "$b", "name": "Conformance phone", "platform": "ios", "build": 7,
+        "createdAt": "$int", "seenAt": "$int", "current": true, "pushToken": "$absent", "secret": "$absent"
+       },
+       "token": "$any"
+      }
+     }
+    },
+    {
+     "do": "sync", "as": {"device": "d1"}, "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "own": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$b", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$b", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": {"device": "d1", "member": "a"}, "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k2", "own": true,
+       "value": {"v": 1, "text": "first"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "$b", "key": "k2", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$b", "at": "$int", "seq": "$int"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": {"device": "d1", "member": "not-a-uuid"}, "since": "$var:start",
+     "expect": {"counts": {"records": 2}}
+    },
+    {
+     "do": "device.list", "as": {"device": "d1"},
+     "expect": {
+      "reply": {
+       "devices": [
+        {
+         "id": "$device:d1", "member": "$b", "name": "Conformance phone", "platform": "ios", "build": 7,
+         "createdAt": "$int", "seenAt": "$int", "current": true, "pushToken": "$absent", "secret": "$absent"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "device.list", "as": "a",
+     "expect": {
+      "reply": {
+       "devices": [
+        {
+         "id": "$device:d1", "member": "$b", "name": "Conformance phone", "platform": "ios", "build": 7,
+         "createdAt": "$int", "seenAt": "$int", "current": false, "pushToken": "$absent", "secret": "$absent"
+        }
+       ]
+      }
+     }
+    },
+    {"do": "device.remove", "as": {"device": "d1"}, "device": "d1", "expect": {"status": 204}}
+   ]
+  },
+  {
+   "name": "devices/removed-device-is-refused",
+   "proves": "Either member's device can remove any device of the space; the removed token is answered 401 from then on, and removing again is 204.",
+   "needs": ["http"],
+   "steps": [
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "$a", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "save": "d1", "expect": {"status": 201}
+    },
+    {
+     "do": "device.enroll", "as": {"invite": "b"}, "member": "$a", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "save": "d2", "expect": {"status": 201}
+    },
+    {"do": "sync", "as": {"device": "d1"}, "since": "$var:start", "expect": {"reply": {"results": []}}},
+    {
+     "do": "sync", "as": {"wrong": "device", "device": "d1"}, "since": "$var:start",
+     "expect": {"status": 401, "error": "unauthorized"}
+    },
+    {"do": "device.remove", "as": "b", "device": "d1", "expect": {"status": 204}},
+    {
+     "do": "sync", "as": {"device": "d1"}, "since": "$var:start",
+     "expect": {"status": 401, "error": "unauthorized"}
+    },
+    {"do": "device.list", "as": {"device": "d1"}, "expect": {"status": 401, "error": "unauthorized"}},
+    {
+     "do": "device.list", "as": "b",
+     "expect": {"reply": {"devices": [{"id": "$device:d2", "member": "$a", "current": false}]}, "without": ["d1"]}
+    },
+    {"do": "device.remove", "as": "b", "device": "d1", "expect": {"status": 204}},
+    {"do": "device.remove", "as": {"device": "d2"}, "device": "d2", "expect": {"status": 204}},
+    {
+     "do": "sync", "as": {"device": "d2"}, "since": "$var:start",
+     "expect": {"status": 401, "error": "unauthorized"}
+    },
+    {
+     "do": "device.remove", "as": "a", "id": "not-a-uuid",
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {"do": "device.remove", "as": "a", "id": "{uuid1}", "expect": {"status": 204}}
+   ]
+  },
+  {
+   "name": "devices/update-me",
+   "proves": "A device changes its own name, build and push token; the push token is never sent back.",
+   "needs": ["http"],
+   "steps": [
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "$b", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "save": "d1", "expect": {"status": 201}
+    },
+    {
+     "do": "device.update", "as": {"device": "d1"},
+     "body": {"name": "Renamed", "build": 202612200512, "pushToken": "abc123"},
+     "expect": {
+      "reply": {
+       "device": {
+        "id": "$device:d1", "member": "$b", "name": "Renamed", "platform": "ios", "build": 202612200512,
+        "createdAt": "$int", "seenAt": "$int", "current": true, "pushToken": "$absent", "secret": "$absent"
+       }
+      }
+     }
+    },
+    {
+     "do": "device.update", "as": {"device": "d1"}, "body": {"pushToken": null},
+     "expect": {
+      "reply": {
+       "device": {
+        "id": "$device:d1", "member": "$b", "name": "Renamed", "platform": "ios", "build": 202612200512,
+        "createdAt": "$int", "seenAt": "$int", "current": true, "pushToken": "$absent", "secret": "$absent"
+       }
+      }
+     }
+    },
+    {
+     "do": "device.update", "as": {"device": "d1"}, "body": {"build": 8, "future": true},
+     "expect": {
+      "reply": {
+       "device": {
+        "id": "$device:d1", "member": "$b", "name": "Renamed", "platform": "ios", "build": 8,
+        "createdAt": "$int", "seenAt": "$int", "current": true, "pushToken": "$absent", "secret": "$absent"
+       }
+      }
+     }
+    },
+    {
+     "do": "device.update", "as": {"device": "d1"}, "body": {},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "device.update", "as": {"device": "d1"}, "body": {"future": true},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "device.update", "as": {"device": "d1"}, "body": {"build": -1},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "device.update", "as": {"device": "d1"}, "body": {"name": ""},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "device.update", "as": {"device": "d1"}, "body": {"pushToken": ""},
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "device.list", "as": "b",
+     "expect": {
+      "reply": {
+       "devices": [
+        {
+         "id": "$device:d1", "member": "$b", "name": "Renamed", "platform": "ios", "build": 8,
+         "createdAt": "$int", "seenAt": "$int", "current": false, "pushToken": "$absent", "secret": "$absent"
+        }
+       ]
+      }
+     }
+    },
+    {"do": "device.remove", "as": "a", "device": "d1", "expect": {"status": 204}}
+   ]
+  },
+  {
+   "name": "devices/which-credential-opens-what",
+   "proves": "Enrolling needs the invite, the other device routes need a device token, and a member the space does not have cannot be enrolled.",
+   "needs": ["http"],
+   "steps": [
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "$a", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "save": "d1", "expect": {"status": 201}
+    },
+    {
+     "do": "device.enroll", "as": {"device": "d1"}, "member": "$a", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "expect": {"status": 403, "error": "forbidden"}
+    },
+    {"do": "device.list", "as": {"invite": "a"}, "expect": {"status": 403, "error": "device_required"}},
+    {"do": "device.list", "as": {"invite": null}, "expect": {"status": 403, "error": "device_required"}},
+    {
+     "do": "device.update", "as": {"invite": "a"}, "body": {"build": 9},
+     "expect": {"status": 403, "error": "device_required"}
+    },
+    {
+     "do": "device.remove", "as": {"invite": "a"}, "device": "d1",
+     "expect": {"status": 403, "error": "device_required"}
+    },
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "{uuid1}", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "expect": {"status": 403, "error": "not_member"}
+    },
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "not-a-uuid", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "$a", "name": "", "platform": "ios", "build": 7,
+     "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "$a", "name": "{repeat:n:61}", "platform": "ios",
+     "build": 7, "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "$a", "name": "Conformance phone",
+     "platform": "iOS 26", "build": 7, "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "$a", "name": "Conformance phone",
+     "platform": "ios", "build": -1, "expect": {"status": 400, "error": "invalid_request"}
+    },
+    {
+     "do": "device.list", "as": {"device": "d1"},
+     "expect": {"reply": {"devices": [{"id": "$device:d1", "member": "$a", "current": true}]}}
+    },
+    {"do": "device.remove", "as": {"device": "d1"}, "device": "d1", "expect": {"status": 204}}
+   ]
+  },
+  {
+   "name": "devices/the-writer-is-the-device",
+   "proves": "Two devices of one member are two writers: an older edit from the second is refused, one from the first lands.",
+   "needs": ["http"],
+   "steps": [
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "$a", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "save": "d1", "expect": {"status": 201}
+    },
+    {
+     "do": "device.enroll", "as": {"invite": null}, "member": "$a", "name": "Conformance phone",
+     "platform": "ios", "build": 7, "save": "d2", "expect": {"status": 201}
+    },
+    {
+     "do": "sync", "as": {"device": "d1"}, "since": "$var:start",
+     "mutations": [{"id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "value": {"v": 1, "text": "first"}}],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$save:t", "seq": "$save:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": {"device": "d2"}, "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m1", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 60000,
+       "value": {"v": 1, "text": "second"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m1", "status": "conflict", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "first"}, "notify": "$absent",
+          "by": "$a", "at": "$var:t", "seq": "$var:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "do": "sync", "as": {"device": "d1"}, "since": "$var:start",
+     "mutations": [
+      {
+       "id": "m2", "op": "put", "collection": "{ns}.things", "key": "k1", "age": 60000,
+       "value": {"v": 1, "text": "third"}
+      }
+     ],
+     "expect": {
+      "reply": {
+       "results": [
+        {
+         "id": "m2", "status": "applied", "code": "$absent",
+         "record": {
+          "collection": "{ns}.things", "owner": "", "key": "k1", "gate": "$absent", "once": false,
+          "deleted": false, "sealed": false, "value": {"v": 1, "text": "third"}, "notify": "$absent",
+          "by": "$a", "at": "$var:t", "seq": "$gt:s"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {"do": "device.remove", "as": "a", "device": "d1", "expect": {"status": 204}},
+    {"do": "device.remove", "as": "a", "device": "d2", "expect": {"status": 204}}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+# warmup | Warm-ups | Quick, light questions for busy days.
+o1 What was the best single bite you ate this week?
+o1 Which song would you play first if your partner handed you the speaker right now?
+o1 What tiny thing made you smile today?
+p1 Which would you take right now, no questions asked? | A long nap | A great snack
+o2 Name one small thing your partner does that you would miss if it stopped.
+o1 What did you spend too long looking at on your phone today?
+o1 Which piece of clothing would you wear every day if nobody noticed?
+p1 How do you like the room when you sleep? | Cold, lots of blankets | Warm and cozy
+o1 What word or phrase do you catch yourself saying too much lately?
+o1 Describe the dullest ten minutes of your day today.
+o1 What smell would make you stop walking and turn around?
+o1 What small thing did you buy recently that you are weirdly pleased with?
+p1 Which message from your partner lands better in the middle of your day? | A funny photo | A sweet line
+o1 Which plan this week would you be secretly relieved to see canceled?
+o1 What do you order so reliably that your partner could order it for you?
+o2 Which tiny habit of yours do you think your partner finds funny?
+o1 What was on your mind while you brushed your teeth this morning?
+p1 If dinner tonight were only up to you, which would it be? | Something homemade | Something delivered
+o1 What are you watching, reading or listening to that you'd like your partner to try?
+o1 Which everyday sound do you find oddly comforting?
+o1 What did you nod along to recently without really understanding it?
+o1 Which item on your to-do list do you keep quietly skipping?
+o2 When did your partner last pop into your head today, and what set it off?
+o1 What small luxury would you refuse to give up?
+p1 How is your battery at this exact moment? | Fully charged | Running on fumes
+o1 What snack would you hide from your partner if you thought you could get away with it?
+o1 What sound tells you your partner is nearby before you even see them?
+o1 Give today a score out of ten and name the thing that decided it.
+o1 What did you do today that deserves a very small medal?
+o1 Name a food your partner loves that you just don't get.
+p1 Your partner is running late. What do you do? | Wait it out happily | Text for updates
+o1 What is one thing under an hour you'd like the two of you to do this weekend?
+o1 After a long day, what meal fixes almost everything for you?
+p1 An unknown number calls you. What happens? | I pick up | I let it ring
+o2 What small rule do you live by that nobody asked you to follow?
+o2 Which photo on your phone do you look at more than you would admit?
+o1 If today were a movie, what would the title be?
+o1 What did your partner say recently that made you laugh?
+p1 When do you eat the best bite on your plate? | Right away | Saved for last
+o1 What tiny thing are you a little too competitive about?
+o1 What was the last thing you looked up out of pure curiosity?
+o2 What nickname for your partner exists only inside your head?
+
+# memory | Memory lane | Where you each came from and how the two of you began.
+o1 What is the first thing you remember noticing about your partner?
+o2 Which part of an early date with your partner do you replay most?
+o1 What smell takes you straight back to the home you grew up in?
+p1 Who made the first move? | I did | My partner did
+o2 Right after you met your partner, how did you describe them to someone else?
+o3 Where were you when you first thought this might be something serious?
+o1 Name a rule from your childhood home that you still half follow.
+o2 What were you nervous about before your first real date with your partner?
+o2 Describe a small moment from a trip together that never made it into a photo.
+o3 Who from your childhood do you wish your partner could have met?
+o1 What is the earliest time you remember your partner making you laugh hard?
+p2 Looking back, how did the start of you two feel? | Slow burn | All at once
+o2 In the first month, what did you get wrong about your partner?
+o1 What did you want to be at age ten, and what became of that plan?
+o2 Which place from your past would you most like to walk your partner through?
+o3 What did your partner say early on that you have never forgotten?
+o1 Tell the story of your worst travel mishap together in two sentences.
+p1 As a child, where were you more likely to be found? | Outside somewhere | Indoors with a project
+o2 What childhood afternoon can you still picture in detail?
+o1 What was the first thing you ever cooked or made for your partner?
+o2 The first time you two stayed up far too late talking, what was it about?
+o3 Which year of your life do you wish your partner had seen up close?
+o1 What story do people who knew you as a small child love to tell about you?
+p1 Which would you revisit for one evening? | Our first date | Our best trip
+o2 Think of your first real disagreement as a couple. What was it about?
+o2 Whose opinion of your partner mattered most to you at the start?
+o3 What ordinary day with your partner would you happily live one more time?
+o1 Where was the first photo of the two of you taken?
+o2 What do you remember about first meeting the people closest to your partner?
+p1 Which were you as a teenager? | Rule follower | Rule bender
+o3 What did you almost not do that led to you and your partner being together?
+o2 Describe yourself at fifteen in one honest sentence.
+o1 Which of your partner's old stories do you never get tired of hearing?
+o2 When did you first feel completely at ease around your partner?
+o2 What was your life like the year before you met your partner?
+p1 Who has the better memory for your shared history? | I do | My partner does
+o2 As a teenager, what did you believe about love that makes you smile now?
+o3 What did an adult say to you as a child that has stuck for good?
+o2 If you could reread one old message between you and your partner, which one?
+o3 What part of your life before your partner do you miss a little?
+o2 What was the first place that felt like it belonged to the two of you?
+p1 Which would you rather look through together tonight? | My childhood photos | Our earliest messages
+o2 What tiny detail from the day you met your partner has stayed oddly sharp?
+o3 What is the bravest thing you have watched your partner do?
+
+# dreams | Dreams and plans | The future you are building, from next year to old age.
+o2 Picture an ordinary Tuesday ten years from now. What are you doing at 7pm?
+o2 If work became optional tomorrow, how would you fill a regular weekday?
+p1 Where would you rather wake up ten years from now? | Near the sea | Near the mountains
+o2 Which of your partner's money habits do you quietly wish you had?
+o3 What is a goal you have never said out loud because it sounds too big?
+o1 Describe the view from the window of the home you daydream about.
+o1 Which journey would you rather do slowly, over a month, than rush in a week?
+o2 In ten years, what do you hope is exactly the same about the two of you?
+p1 A surprise windfall lands in your lap. What is your first instinct? | Save most of it | Spend it on a memory
+o2 Which part of your work would you keep doing even if nobody paid you for it?
+o3 How would you know, in everyday terms, that you had enough money?
+o1 If your partner started over tomorrow, what job would they be brilliant at?
+o3 When you picture a full table twenty years from now, who is sitting at it?
+o1 Ideally, what is within a ten-minute walk of your future front door?
+p2 Which sounds more like the later life you want? | Busy, full of people | Quiet and unhurried
+o2 What would you start putting money aside for tomorrow if your partner said yes?
+o1 Where do you picture the two of you celebrating an anniversary many years from now?
+o2 By this time next year, what do you want to be able to say you did?
+p1 How do you like a big trip to be planned? | Every day mapped out | Just the tickets
+o3 What did you learn about money growing up that you would like to unlearn?
+o2 Which dream of your partner's do you most want to help make happen?
+o1 If the two of you moved somewhere new for just one year, where would you vote for?
+o3 What risk would you take if you knew your partner was fully behind it?
+p2 Which would you choose for the next chapter? | Same place, deeper roots | Somewhere brand new
+o2 What would you love to be able to pay for, for someone else, one day?
+o1 In your ideal week ten years on, how many evenings are just the two of you?
+o3 When you imagine growing old together, what small scene comes to mind first?
+o1 What skill do you hope to be surprisingly good at by the time you are old?
+o2 How do you hope a guest would describe the home the two of you make?
+p2 If you had to pick one for the next ten years, which would you take? | More time | More money
+o2 What would you try for work if failing at it cost you nothing?
+o3 What is one decision about the future you wish the two of you would make soon?
+o2 What part of your current routine do you hope your future self has dropped?
+o2 Whose life at seventy looks like one you would happily copy?
+p1 How do you like to go after a big goal? | Slow and steady | All in, right now
+o3 Which money topic do you find hardest to bring up, even with your partner?
+o1 What small thing do you want on the calendar every week, ten years from now?
+o3 If a child in your life remembers one thing about time with you, what should it be?
+o2 What do you think your partner secretly wants to do with their life someday?
+p1 Which home would you pick if the price were the same? | Small, great location | Roomy, further out
+o3 What is one way you hope to be a better partner five years from now?
+o1 Finish this sentence: in ten years, I hope we finally have time to...
+
+# daily | Day to day | How the two of you run ordinary life together.
+o1 Which chore do you secretly not mind doing?
+o1 What errand is actually nicer when the two of you do it together?
+p1 When you are stressed, what helps more at first? | Talk it through | Quiet company
+o2 What small habit of your partner's quietly makes your days easier?
+o2 After a rough day, what is the first thing you want from your partner?
+o1 What task do you wish the two of you could hand to someone else forever?
+o2 How can your partner tell you are running on empty before you say it?
+p1 Which sounds better after a draining week? | A slow morning | An early night
+o2 Which of your routines would you be most upset to lose?
+o1 What time of day are you easiest to talk to about plans and logistics?
+o3 When you go quiet under stress, what do you hope your partner does?
+o1 What everyday job do you think you do better than your partner?
+p1 How do you prefer to tackle a big tidy-up? | All at once | A bit each day
+o3 What do you do for the two of you that you suspect goes unnoticed?
+o2 Which small daily moment with your partner would you never want to rush?
+o3 What is the kindest thing your partner can say when you are overwhelmed?
+o2 What habit of yours has your partner patiently learned to live with?
+o1 How do you like to be greeted after a long day apart?
+p1 When your partner vents about their day, what is your first instinct? | Fix it | Just listen
+o1 What would make your mornings ten percent better?
+o2 What tiny ritual do the two of you have that nobody else would understand?
+o1 Which recurring decision are you most tired of making?
+o3 What is on your mind this week that your partner might not know about?
+o2 When your partner is stressed, what do you do that you think actually helps?
+o1 What chore swap would you offer your partner right now?
+o1 What do you tend to put off until your partner reminds you?
+p1 Heading out the door, which are you more likely to be? | Ten minutes early | Five minutes late
+o2 How much time alone do you need in a normal week to feel like yourself?
+o1 What meal would you gladly eat every week without complaint?
+o1 Which task will you and your partner never agree on the right way to do?
+o1 In the first ten minutes after you wake up, what do you need most?
+o2 What routine would you like the two of you to start this month?
+p1 A free hour appears out of nowhere. What do you do with it? | Get things done | Do nothing at all
+o3 Think of a chaotic day you two handled well. What made it work?
+o2 If your partner had a free afternoon to themselves, what do you hope they would do with it?
+o3 How should your partner bring it up when something about your daily habits bothers them?
+o1 What is your favorite way to spend twenty unplanned minutes together?
+o2 What makes you feel looked after on a completely unremarkable day?
+p1 Which would you rather take on for a meal together? | Cooking | Cleaning up after
+o2 What unwritten rule do the two of you follow without ever having discussed it?
+o2 What do you do differently now because of how your partner likes it?
+
+# deep | The deep end | Bigger questions about fears, family and what you each need.
+o3 What did your family never say out loud that you wish someone had?
+o2 After a disagreement, what small thing from your partner tells you the two of you are okay again?
+o2 What can you handle now that would have flattened you five years ago?
+p2 After an argument, what do you need first? | Space to cool off | To talk it through
+o2 Without knowing it, your partner does something that makes you feel safe. What is it?
+o3 What fear do you rarely mention because it sounds too small or too silly?
+o3 Which of your moves in an argument did you pick up from watching someone else?
+o2 What are you proud of that you almost never get to talk about?
+p3 Which feels more like love to you? | Being known | Being chosen
+o3 What is something you find hard to ask for, even from your partner?
+o2 What did your family get right that you want to carry into your life with your partner?
+o2 Think of an apology from your partner that really landed. What made it work?
+o3 Where in your life do you still feel like you are pretending to be braver than you are?
+o2 How can your partner tell the difference between you needing space and you needing company?
+p2 Which is harder for you to say? | I was wrong | I need help
+o3 What part of how you were raised are you working hard not to repeat?
+o2 Since the two of you got together, what have you stopped being afraid of?
+o3 Which worry about the future visits you more often than you admit?
+o2 When you feel criticized, what do you most need to hear first?
+o3 What question are you still waiting for your partner to ask you?
+p2 When you are hurting, what helps more from your partner? | Being held | Being heard
+o3 As a teenager, what did you need more of that you are still a little hungry for?
+o2 Describe a mistake you made with your partner that taught you something you still use.
+o3 Name one thing you would stand firm on even if everyone you love disagreed.
+o2 What do you do for your partner that you hope they read as love, even if you never say so?
+o3 What did the relationships you watched growing up teach you to expect from love?
+p3 Growing up, which was more true in your home? | Feelings were shown | Feelings were kept in
+o2 Who showed you the most about how to treat people?
+o3 The hardest season of your life left something behind in you. What is it?
+o2 What has your partner taught you about yourself without ever sitting you down to say it?
+o3 When you are scared, what do you do that looks like something else from the outside?
+p2 When your partner is upset with you, which is harder to sit through? | Their silence | Their words
+o3 What would make a hard topic easier for you to bring up with your partner?
+o2 On a day when you have failed at something, what do you need from your partner?
+o2 What did you once feel certain about that being with your partner has made you rethink?
+o3 What about getting older quietly scares you?
+o2 Describe a time your partner was gentle with you when you expected otherwise.
+p3 Which matters more to you in the long run? | Feeling free | Feeling secure
+o3 What is one thing your partner believes about you that you are still learning to believe?
+o2 Which of your habits in conflict would you most like to retire?
+o1 What would the ten-year-old you find hardest to believe about the life you have now?
+o2 What did you once want badly that no longer matters to you?
+p3 Which do you find harder? | Forgiving | Asking to be forgiven
+
+# thanks | Thank you notes | Notice the good things and say them out loud.
+o1 Name one thing your partner took off your plate lately without being asked.
+p1 How do you most like to be thanked? | With words | With a gesture
+o2 Which thing does your partner do so often that you have stopped thanking them for it?
+o2 When did your partner last surprise you by remembering something you had said?
+o2 Describe a moment this year when you felt lucky to have your partner next to you.
+o2 What did your partner teach you that you now use all the time?
+p1 Between the two of you, who says thank you more often? | I do | My partner does
+o1 Which of your partner's skills do you secretly wish you had?
+o3 What hard stretch did your partner help you through that you never properly thanked them for?
+o1 Which meal that your partner made or picked do you still think about?
+o3 How has your partner made you braver?
+p1 Which would you rather get from your partner tonight? | A handwritten note | A long hug
+o2 What is the kindest thing you have seen your partner do for someone else?
+o2 What did your partner put up with from you this month that deserves a thank you?
+o2 When your partner walks into a room, what do they bring that nobody else does?
+o1 How does your partner look after you when you are sick or worn out?
+o3 What has your partner given up for the two of you that you have not forgotten?
+p2 Which thank you from your partner would mean more to you today? | For what I do | For who I am
+o3 Finish this for your partner: I never told you, but thank you for the time you...
+o1 What does your partner handle so well that you never have to worry about it?
+o2 Which of your partner's quirks puzzled you at first and has since won you over?
+o2 Who did your partner bring into your life that you are glad to know?
+o1 What does your partner make look easy that you know is not?
+p1 On a rough day, what does your partner do best for you? | Makes me laugh | Calms me down
+o2 What is the best gift your partner gave you that cost little or nothing?
+o3 Tell the story of a time your partner believed in you before you did.
+o2 Early on, what did your partner do that made you think you should hold on to them?
+o1 What boring chore does your partner do that you hope you never have to take over?
+o1 If you left your partner a thank you note for today only, what would it say?
+p2 Which is harder for you? | Saying thank you | Being thanked
+o2 When did your partner last listen to you in exactly the way you needed?
+o2 What does your partner do for your family or friends that you are grateful for?
+o2 What is the nicest thing someone else has said to you about your partner?
+o1 What do you enjoy now only because your partner introduced you to it?
+p1 What deserves the bigger thank you from you this week? | Something they did | Something they said
+o2 Which trait of your partner's do you hope rubs off on you?
+o2 What does your partner do for you that they probably think you have not noticed?
+o2 What choice did your partner push for that you are now glad the two of you made?
+o2 What does your partner say to you often that still lands every time?
+p1 Which lands better with you? | A private thank you | Praise in public
+o2 Lately, which ordinary moment with your partner made you think: this is good?
+o3 What effort of your partner's deserves far more credit than it gets from the world?
+o3 What did your partner do a while ago that you are only now grateful for?
+
+# play | Just for fun | Silly hypotheticals made to get a laugh.
+o1 If your partner were a kitchen appliance, which one would they be?
+o1 What small inconvenience would finally turn your partner into a supervillain?
+o1 The two of you open a tiny shop. What does it sell?
+p1 Which would you rather have follow you around all day? | A tiny cheering crowd | A dramatic narrator
+o1 What is the most ridiculous thing your partner is weirdly good at?
+o1 Which animal would beat your partner in a staring contest?
+o1 A documentary is made about your partner's mornings. What is it called?
+o1 Your partner gets to rename you for a day. What name do you think they pick?
+o1 What food would your partner defend in a court of law?
+p1 Who would crack first during a week without phones? | Me | My partner
+o1 In a heist crew, what would your partner's job be?
+o1 Your partner becomes a pro wrestler overnight. What is their ring name?
+o1 Which of your partner's habits deserves its own museum exhibit?
+o1 What would your partner be famous for in a town of 200 people?
+o1 A ghost starts following the two of you around. What does it complain about first?
+p1 Which trade would you make for life? | Never wait in line again | Never get lost again
+o1 What is the worst gift your partner would still pretend to love?
+o1 Your partner narrates your day like a nature documentary. What is the opening line?
+o1 What snack would your partner smuggle into a place that bans snacks?
+o1 Your partner runs for mayor of a very small island. What is their one promise?
+o1 Where are the two of you most likely to be politely asked to leave?
+p1 Which would be the better pet for the two of you? | A polite dragon | A rude unicorn
+o1 If your partner were today's weather forecast, what would it say?
+o1 What invention would your partner pitch with total confidence and zero research?
+o1 You two are contestants on a cooking show. What goes wrong first?
+o2 What is the silliest thing the two of you have debated with complete seriousness?
+o1 Aliens study only your partner. What wrong conclusion do they reach about humans?
+p1 How would you rather travel everywhere from now on? | Slow hot air balloon | Fast shopping cart
+o1 In which movie would your partner last less than ten minutes?
+o1 If you two had a secret handshake, what would the final move be?
+o2 What is your partner's most confident wrong opinion?
+o1 You can pass one law that only your partner must obey. What is it?
+o1 What job would your partner be gloriously bad at?
+p1 Which button would you install on your partner? | A pause button | A replay button
+o1 A pigeon watches the two of you for an hour. What does it tell its friends?
+o1 Give your partner one completely useless superpower. What is it?
+o1 Your partner comes in a box. What does the fine print on the side say?
+o1 What dance move sums up your partner's whole personality?
+p1 Who would last longer in total silence? | Me | My partner
+o1 In a town where tiny annoyances are crimes, what are you doing time for?
+o2 What is the least impressive thing about you that your partner still finds impressive?
+o1 What movie genre is your partner when they are running late?
+o1 Your partner gets a parrot. What phrase does it learn first?
+o1 Invent a holiday your partner would celebrate with full commitment. What is it called?
+p1 Which curse would you accept to spare your partner? | Hiccups every hour | Squeaky shoes forever
+o2 What do you do that makes your partner laugh even when they are trying not to?
+o1 What would the two of you overpack for a one-night trip?
+
+# forever | Rings and forever | For the engaged and newly married: the wedding, the families, the first year.
+o1 Which single moment of the wedding day matters most to you?
+o2 What promise would you make your partner that no standard vow covers?
+p1 Which part of a wedding is more your thing? | The ceremony | The party
+o2 Which tradition from your own family do you hope the two of you keep going?
+o1 Which wedding tradition would you happily drop without a second thought?
+o3 What does being married change for you that being together did not?
+o3 Who do you wish could be, or could have been, at your wedding?
+o2 What is one thing your partner's family does that you would like to borrow?
+o3 What part of joining your partner's family has taken the most getting used to?
+o2 Name one habit you want the two of you to build in your first year of marriage.
+p1 Vows: which sounds more like you? | Written by me | The classic words
+o3 What did you see in a marriage growing up that you want to do differently?
+o2 What is one thing a married couple you know does that you want to steal?
+o2 When did you first feel sure you wanted to marry your partner?
+o1 What do you most like calling your partner when you introduce them to someone?
+o1 Which one song has to be part of your wedding story?
+p1 Which honeymoon would you pick? | Do nothing by the sea | Explore a new city
+o3 What worry about marriage have you not said out loud yet?
+o2 How should the two of you split holidays between your families?
+o1 Which small detail of the wedding do you care about more than anyone would guess?
+o3 What does the word forever mean to you on an ordinary Tuesday?
+o2 What did the word marriage make you picture when you were a child?
+p1 Guest list: which feels right to you? | Small and close | Everyone we love
+o2 What do you wish your family understood better about your partner?
+o1 How do you picture the two of you spending your first anniversary?
+o2 What does wearing a ring, or choosing not to, mean to you?
+o1 What part of the wedding would you gladly let someone else decide?
+p2 Names after marriage: where do you lean? | Keep our own | Share one
+o1 Which of your partner's relatives did you click with first?
+o3 Where would you most want your partner to back you up with your own family?
+o2 What has planning a wedding taught you about your partner?
+o2 Which kind of decision should the two of you never make alone?
+p1 Anniversaries: what suits you? | A big gesture | A quiet ritual
+o1 What is the funniest thing that has happened on the way to getting married?
+o2 What new tradition should the two of you invent that belongs only to you?
+o3 What does your family expect of your marriage that does not fit you?
+o1 What piece of marriage advice have you decided to ignore?
+p2 When a relative oversteps, who should speak up? | Whoever's family it is | Both of us together
+o1 What would you put in a box today to open on your tenth anniversary?
+o3 Which line from your vows, real or imagined, will be hardest to live up to?
+o2 What do you hope your partner never stops doing once married life feels normal?
+o1 Which wedding photo, taken or still imagined, would you frame first?
+p1 Dancing at a wedding: where are you? | First on the floor | Watching from a chair
+
+# spark | Spark | Flirting, dates and what makes each of you feel wanted.
+o1 What was your partner doing the last time you caught yourself staring at them?
+o1 Which outfit of your partner's makes you look twice?
+o2 When did your partner last flirt with you in a way that really worked?
+p1 How would you rather be told you look good? | Out loud | With a look
+o1 Describe a date the two of you could have this week that costs nothing.
+o2 What do you remember about how your partner looked the first time you felt drawn to them?
+o2 What small thing does your partner do without thinking that you find quietly attractive?
+o3 When did you last feel completely wanted by your partner?
+o1 What text from your partner would make you smile in the middle of a dull day?
+p2 Which kind of kiss do you want more of? | Quick and often | Slow and unhurried
+o2 Which compliment from your partner has stuck with you the longest?
+o1 What does your partner's face do when they are flirting with you?
+o2 Where do you most like a passing touch: your back, your shoulder, somewhere else?
+o1 Name a setting where you would love to kiss your partner, like a rooftop or in the rain.
+o2 What would you write on a note to slip into your partner's pocket today?
+p1 Who is the bigger flirt? | I am | My partner is
+o3 Finish this for your partner: I feel most attractive when you...
+o2 What romantic gesture do you secretly like, even though you might roll your eyes at it?
+o1 What scent instantly makes you think of your partner?
+o2 If you planned an evening just to spoil your partner, what would the first hour look like?
+p1 Which date would you choose for the two of you next? | Dressed up dinner | Picnic somewhere quiet
+o3 What does your partner say or do that makes you feel chosen, not just loved?
+o1 What did you do to impress your partner early on that you can admit to now?
+o2 Which date with your partner went wrong in a way you now love remembering?
+o1 What do you like your partner to call you when it is just the two of you?
+o2 What has your partner done that was deeply romantic, though they probably did not mean it to be?
+o2 What would you want your partner to whisper to you in a crowded room?
+p2 When do you find your partner most attractive? | Dressed up | Relaxed and messy
+o3 What do you find attractive about your partner now that you did not notice at the start?
+o2 What part of an ordinary day with your partner feels more romantic than it has any right to?
+o2 What helps you switch from a busy day into a romantic mood?
+o3 When did you last want to reach for your partner but hold back?
+o1 What have the two of you never done on a date that you would like to try?
+p1 A surprise date: which role do you want? | Planning it | Being surprised
+o3 What do you wish your partner knew about how you like to be flirted with?
+o2 What is your partner really good at that you find attractive to watch?
+o2 How can you tell your partner wants to be close before they say anything?
+o3 What compliment would you love to hear from your partner that you rarely get?
+o2 If you two had one hour alone tonight with no phones, how would you want to spend it?
+p1 Which sounds better for tonight? | Slow dance at home | Walk under the stars
+o2 What could you do this week to make your partner feel pursued?
+o3 What is one romantic thing you have been too shy to ask your partner for?

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FEBD6"/><stop offset="1" stop-color="#2FB6C9"/></linearGradient><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1590B8"/><stop offset="1" stop-color="#0A4F86"/></linearGradient><g id="duck">
+  <circle cx="583" cy="345" r="158" fill="#fff"/>
+  <path d="M517 487 C500 520 470 525 440 520 C300 500 185 540 185 650 C185 770 300 835 440 835 C620 835 730 740 730 600 C730 540 722 480 710 438 Z" fill="#fff"/>
+  <path d="M732 334 L834 372 L738 422 Z" fill="#FF7A1A" stroke="#FF7A1A" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="616" cy="318" r="27" fill="#26303A"/>
+  <path d="M291 652 Q370 760 487 711" fill="none" stroke="#BFEDE6" stroke-width="28" stroke-linecap="round"/>
+</g>
+<clipPath id="above"><rect x="0" y="0" width="1024" height="700"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#sky)"/>
+<g clip-path="url(#above)">
+  <use href="#duck" transform="translate(-59.120000000000005 170.19999999999993) scale(0.68)"/>
+  <use href="#duck" transform="translate(1083.12 170.19999999999993) scale(-0.68 0.68)"/>
+</g>
+<rect x="0" y="700" width="1024" height="324" fill="url(#water)"/>
+<g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="26">
+  <path d="M120 792 H440" opacity=".6"/>
+  <path d="M584 792 H904" opacity=".6"/>
+  <path d="M250 888 H774" opacity=".3"/>
+</g>
+</svg>

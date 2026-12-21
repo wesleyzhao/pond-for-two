@@ -1,0 +1,26 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+.build/
+*.xcresult
+node_modules/
+.env
+.env.*
+!.env.example
+.vercel/
+build/
+*.ipa
+*.dSYM.zip
+.claude/worktrees/
+ios/*.xcodeproj
+ios/Config/*-Info.plist
+__pycache__/
+# Notes the setup helper keeps next to itself (no secrets, but they are this Mac's own).
+scripts/setup/status.json
+scripts/setup/config.json
+scripts/setup/setup.log
+scripts/setup/HANDOFF.md
+# Written into a tree unpacked for a build to say which commit it is; never part of a commit.
+/SOURCE_COMMIT
+# Pictures copied out by scripts/snapshots_local.sh.
+/snapshots/

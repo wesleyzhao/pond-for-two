@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "if [ \"$VERCEL_ENV\" = production ]; then npm run migrate; else echo \"not a production build: the schema is left alone\"; fi",
+  "outputDirectory": "public",
+  "regions": ["sfo1"],
+  "functions": {
+    "api/index.ts": {
+      "maxDuration": 60,
+      "includeFiles": "{src/db/schema.sql,node_modules/@electric-sql/pglite/dist/*.{wasm,data}}"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
+}
