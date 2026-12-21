@@ -18,6 +18,7 @@ import stat
 import struct
 import tempfile
 import unittest
+import warnings
 import zipfile
 import zlib
 
@@ -27,13 +28,23 @@ import ios_verify_results as results
 ADDRESS = "pat.lee" + "@" + "mailhost.net"
 
 
-def png(width=2, height=2):
-    def chunk(kind, data):
-        body = kind + data
-        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
-    rows = (b"\x00" + b"\x20\x60\xa0" * width) * height
-    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
-            + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+def chunk(kind, data):
+    body = kind + data
+    return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+
+def png(width=2, height=2, extra=(), rows=None, interlace=0):
+    """A PNG of one colour. `extra` chunks go after IHDR."""
+    rows = (b"\x00" + b"\x20\x60\xa0" * width) * height if rows is None else rows
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, interlace))
+            + b"".join(extra) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+
+
+def screenshot(width=4, height=6):
+    """Shaped like the simulator's: IHDR, sRGB, eXIf, pHYs, iDOT, IDAT, IEND (December 2026)."""
+    return png(width, height, extra=[
+        chunk(b"sRGB", b"\x00"), chunk(b"eXIf", b"MM\x00*" + b"\x00" * 40),
+        chunk(b"pHYs", struct.pack(">IIB", 5669, 5669, 1)), chunk(b"iDOT", b"\x00" * 28)])
 
 
 class Base(unittest.TestCase):
@@ -168,6 +179,113 @@ class HandOverTests(Base):
         self.assertEqual(printed[1:4], ["::stop-commands::" + stop, "::error::from a log", "::%s::" % stop])
 
 
+class PictureTests(Base):
+    """A picture is taken apart: only whole, plain PNGs, with only the chunks a picture needs."""
+
+    def kinds(self, data):
+        found, at = [], 8
+        while at < len(data):
+            length, = struct.unpack(">I", data[at:at + 4])
+            found.append(data[at + 4:at + 8].decode())
+            at += 12 + length
+        return found
+
+    def test_a_screenshot_keeps_its_pixels_and_loses_its_exif_and_idot(self):
+        incoming = self.zipped([("summary.txt", b"RESULT: PASS\n"), ("png/feed.png", screenshot())])
+        code, printed = self.run_main("publish", incoming, self.out, "success")
+        self.assertEqual(code, 0, printed)
+        kept = self.read("png/feed.png")
+        self.assertEqual(self.kinds(screenshot()), ["IHDR", "sRGB", "eXIf", "pHYs", "iDOT", "IDAT", "IEND"])
+        self.assertEqual(self.kinds(kept), ["IHDR", "sRGB", "pHYs", "IDAT", "IEND"])
+        self.assertEqual(kept, png(4, 6, extra=[chunk(b"sRGB", b"\x00"), chunk(b"pHYs", struct.pack(">IIB", 5669, 5669, 1))]))
+        self.assertEqual(self.read("SHA256SUMS").decode(), "%s  png/feed.png\n" % hashlib.sha256(kept).hexdigest())
+        # Taken apart once more, it is the same.
+        self.assertEqual(results.png_only(kept), kept)
+
+    def test_text_chunks_are_taken_out(self):
+        text = [chunk(b"tEXt", b"Comment\x00" + ADDRESS.encode()), chunk(b"zTXt", b"k\x00\x00" + zlib.compress(b"x")),
+                chunk(b"iTXt", b"k\x00\x00\x00\x00\x00x"), chunk(b"iCCP", b"profile\x00\x00" + zlib.compress(b"x"))]
+        self.assertEqual(results.png_only(png(extra=text)), png())
+
+    def test_what_is_not_a_whole_plain_png_is_left_out_and_named_by_rule(self):
+        good = png()
+        idat_at = good.index(b"IDAT") - 4
+        broken_crc = bytearray(good)
+        broken_crc[idat_at + 9] ^= 1
+        cases = {
+            "a.png": (b"GIF89a" + good, "not a PNG"),
+            "b.png": (good + b"hidden after the end", "something after the end of the PNG"),
+            "c.png": (bytes(broken_crc), "a PNG chunk whose checksum is wrong"),
+            "d.png": (png(extra=[chunk(b"ABCD", b"x")]), "a PNG chunk that is not allowed"),
+            "e.png": (good[:-12], "not a whole PNG"),
+            "f.png": (png(rows=b"\x00" * 100), "a PNG whose image data is not what its header says"),
+            "g.png": (png(interlace=1), "a PNG of a kind the pictures are not"),
+            "h.png": (good[:8] + chunk(b"sRGB", b"\x00") + good[8:], "a PNG whose header is not its first chunk, or is there twice"),
+            "i.png": (png(rows=b"\x00"), "a PNG whose image data is not what its header says"),
+            "j.png": (good.replace(zlib.compress((b"\x00" + b"\x20\x60\xa0" * 2) * 2), b"\x78\x9c\xff"), None),
+        }
+        members = [("summary.txt", b"RESULT: PASS\n"), ("png/ok.png", good)] + [("png/" + name, data) for name, (data, _) in cases.items()]
+        code, printed = self.run_main("publish", self.zipped(members), self.out, "success")
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(self.listed(), ["SHA256SUMS", "png/ok.png", "summary.txt"])
+        left = dict(line.split(": ", 1) for line in self.part("LEFT OUT"))
+        for name, (_, why) in cases.items():
+            self.assertIn("png/" + name, left)
+            if why is not None:
+                self.assertEqual(left["png/" + name], why, name)
+        self.assertNotIn(ADDRESS, printed)
+
+    def test_the_mac_job_takes_pictures_apart_the_same_way(self):
+        source = self.folder({"summary.txt": b"RESULT: PASS\n", "png/feed.png": screenshot(), "png/tail.png": png() + b"x"})
+        code, printed = self.run_main("hand-over", source, self.out)
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(self.listed(), ["SHA256SUMS", "png/feed.png", "summary.txt"])
+        self.assertEqual(self.part("LEFT OUT"), ["png/tail.png: something after the end of the PNG"])
+
+
+class FirstLineTests(Base):
+    """The summary on the branch starts with RESULT: PASS only when the Mac job succeeded."""
+
+    def publish(self, summary, verify="success", members=None):
+        incoming = self.zipped(members if members is not None else [("summary.txt", summary)])
+        code, printed = self.run_main("publish", incoming, self.out, verify)
+        self.assertEqual(code, 0, printed)
+        return self.read("summary.txt").decode()
+
+    def test_a_pass_of_a_job_that_succeeded_stays(self):
+        self.assertEqual(self.publish(b"RESULT: PASS\n\ncommit: x\n"), "RESULT: PASS\n\ncommit: x\n")
+
+    def test_a_pass_of_a_job_that_did_not_succeed_becomes_a_fail_and_keeps_the_rest(self):
+        for verify in ("failure", "cancelled", "skipped"):
+            shutil.rmtree(self.out, ignore_errors=True)
+            shutil.rmtree(os.path.join(self.top, "incoming"), ignore_errors=True)
+            self.assertEqual(self.publish(b"RESULT: PASS\n\ncommit: x\n", verify),
+                             "RESULT: FAIL\nwhy: the Mac job did not succeed (its result: %s), whatever the rest of this"
+                             " summary says\n\ncommit: x\n" % verify)
+
+    def test_a_result_that_is_not_a_word_is_not_written_into_the_summary(self):
+        summary = self.publish(b"RESULT: PASS\n", "fail; " + ADDRESS)
+        self.assertTrue(summary.startswith("RESULT: FAIL\nwhy: the Mac job did not succeed (its result: not given)"), summary)
+        shutil.rmtree(self.out)
+        incoming = os.path.join(self.top, "incoming")
+        code, printed = self.run_main("publish", incoming, self.out)
+        self.assertEqual(code, 0, printed)
+        self.assertTrue(self.read("summary.txt").startswith(b"RESULT: FAIL\nwhy: the Mac job did not succeed (its result: not given)"))
+
+    def test_a_fail_stays_a_fail(self):
+        self.assertEqual(self.publish(b"RESULT: FAIL\nwhy: x\n", "failure"), "RESULT: FAIL\nwhy: x\n")
+
+    def test_a_summary_that_starts_with_anything_else_gets_a_fail_in_front(self):
+        summary = self.publish(b"all good\nRESULT: PASS\n")
+        self.assertEqual(summary, "RESULT: FAIL\nwhy: the summary that came with the results does not start with a result\n"
+                                  "\nall good\nRESULT: PASS\n")
+
+    def test_no_artifact_is_a_fail(self):
+        code, printed = self.run_main("publish", os.path.join(self.top, "nothing"), self.out, "success")
+        self.assertEqual(code, 0, printed)
+        self.assertTrue(self.read("summary.txt").startswith(b"RESULT: FAIL\nwhy: no summary came with the results"))
+
+
 class PublishTests(Base):
     def test_a_clean_zip_is_taken(self):
         incoming = self.zipped([("summary.txt", b"RESULT: PASS\n"), ("png/", b""), ("png/feed.png", png()),
@@ -252,6 +370,76 @@ class PublishTests(Base):
         code, printed = self.run_main("publish", incoming, self.out)
         self.assertEqual(code, 0, printed)
         self.assertEqual(self.part("LEFT OUT"), ["logs/bomb.log: it could not be unpacked to be checked"])
+
+    def test_a_member_larger_than_it_says_is_read_no_further_than_the_limit(self):
+        # The zip says 50 bytes; the member unpacks to 4000. No read asks for more than the
+        # limit and one byte, and the file is left out, not taken short.
+        self.addCleanup(setattr, results, "MAX_FILE", results.MAX_FILE)
+        results.MAX_FILE = 100
+        folder = os.path.join(self.top, "incoming")
+        os.makedirs(folder)
+        path = os.path.join(folder, "ios-verify-results.zip")
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("summary.txt", b"RESULT: PASS\n")
+            archive.writestr("logs/long.log.gz", b"\x1f\x8b" + b"x" * 3998)
+        with open(path, "rb") as file:
+            data = file.read()
+        # The size is in the member's local header and in the central directory.
+        packed = struct.pack("<I", 4000)
+        self.assertEqual(data.count(packed), 2)
+        with open(path, "wb") as file:
+            file.write(data.replace(packed, struct.pack("<I", 50)))
+        asked = []
+        original = zipfile.ZipExtFile.read
+        def read(self_, n=-1):
+            asked.append(n)
+            return original(self_, n)
+        zipfile.ZipExtFile.read = read
+        self.addCleanup(setattr, zipfile.ZipExtFile, "read", original)
+        code, printed = self.run_main("publish", folder, self.out, "success")
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(self.listed(), ["SHA256SUMS", "summary.txt"])
+        self.assertEqual(self.part("LEFT OUT"), ["logs/long.log.gz: it could not be read from the zip"])
+        # One read each: the summary's to its own limit, the log's to the limit of a file.
+        self.assertEqual(asked, [results.MAX_SUMMARY + 1, results.MAX_FILE + 1])
+
+    def test_the_total_holds(self):
+        incoming = self.zipped([("summary.txt", b"RESULT: PASS\n")] +
+                               [("logs/%d.log.gz" % index, gzip.compress(b"x" * 10)) for index in range(3)])
+        self.addCleanup(setattr, results, "MAX_TOTAL", results.MAX_TOTAL)
+        size = len(gzip.compress(b"x" * 10))
+        results.MAX_TOTAL = len(b"RESULT: PASS\n") + 2 * size
+        code, printed = self.run_main("publish", incoming, self.out, "success")
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(self.part("LEFT OUT"), ["logs/2.log.gz: too large"])
+
+    def test_a_zip_of_too_many_members_is_not_read_at_all(self):
+        self.addCleanup(setattr, results, "MAX_FILES", results.MAX_FILES)
+        results.MAX_FILES = 3
+        incoming = self.zipped([("summary.txt", b"RESULT: PASS\n")] + [("png/%d.png" % index, png()) for index in range(6)])
+        code, printed = self.run_main("publish", incoming, self.out, "success")
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(self.listed(), ["SHA256SUMS", "summary.txt"])
+        self.assertTrue(self.read("summary.txt").startswith(b"RESULT: FAIL\nwhy: no summary came with the results"))
+        self.assertEqual(self.part("LEFT OUT"), ["download: too many files in the zip"])
+
+    def test_a_second_member_of_the_same_name_is_left_out_and_the_first_kept(self):
+        # A zip may hold one name twice; which one an unzip tool shows differs. The first is
+        # taken and checked like any file, the others are named and left out: the run's
+        # results still go out.
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # zipfile warns of the duplicate it is asked to write
+            incoming = self.zipped([("summary.txt", b"RESULT: PASS\n"), ("logs/test.log.gz", gzip.compress(b"first\n")),
+                                    ("logs/test.log.gz", gzip.compress(("second " + ADDRESS + "\n").encode())),
+                                    ("summary.txt", b"RESULT: PASS\nsecond\n")])
+        code, printed = self.run_main("publish", incoming, self.out, "success")
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(self.listed(), ["SHA256SUMS", "logs/test.log.gz", "summary.txt"])
+        self.assertEqual(gzip.decompress(self.read("logs/test.log.gz")), b"first\n")
+        self.assertTrue(self.read("summary.txt").startswith(b"RESULT: PASS\n\nLEFT OUT"))
+        self.assertEqual(self.part("LEFT OUT"), ["logs/test.log.gz: a second file of the same name",
+                                                 "summary.txt: a second file of the same name"])
+        self.assertNotIn(ADDRESS, printed)
 
     def test_too_many_files_stop_at_the_limit(self):
         incoming = self.zipped([("summary.txt", b"RESULT: PASS\n")] + [("png/%d.png" % index, png()) for index in range(5)])

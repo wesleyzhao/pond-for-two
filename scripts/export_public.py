@@ -4,9 +4,10 @@
     python3 scripts/export_public.py DEST --name "Pond" --email 1+pond@users.noreply.github.com
     python3 scripts/export_public.py DEST --name N --email E --commit origin/main --date 2026-12-20T00:00:00Z
 
-This repository can never itself be made public: its history and its old pull-request refs hold
-private data that the tree at main no longer does. So the public repository starts from a copy
-of one commit's tree with history of its own, made here. docs/PUBLIC.md is the runbook around it.
+The repository Pond came from could never itself be made public: its history and its old
+pull-request refs held private data that its tree no longer did. So this public repository
+started from a copy of one commit's tree with history of its own, made here. docs/PUBLIC.md is
+the record of how.
 
 What it does, in order:
 

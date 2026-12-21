@@ -2,7 +2,7 @@
 """What .github/workflows/ios-verify.yml does to a run's results before they leave a machine.
 
     python3 -I scripts/ios_verify_results.py hand-over <results dir> <out dir> [<short.json> <shown.json>]
-    python3 -I scripts/ios_verify_results.py publish <download dir> <out dir>
+    python3 -I scripts/ios_verify_results.py publish <download dir> <out dir> <result of the Mac job>
     python3 -I scripts/ios_verify_results.py show <shown.json>
 
 The workflow has two jobs. The Mac job builds a commit and runs its code, so it holds only a
@@ -15,7 +15,10 @@ it pushes <out dir> to a results branch. Both are fetched by the workflow from i
 Both commands do the same two things:
 
   take    copy what the results may hold, and nothing else, into <out dir>, which must not be
-          there yet: summary.txt, png/<name>.png (a PNG by its first bytes) and logs/<name>.gz.
+          there yet: summary.txt, png/<name>.png and logs/<name>.gz. A picture is taken apart
+          (png_only): a whole PNG with nothing after its end, image data that is what its
+          header says, and only the chunks in PNG_KEPT; the others that may carry text are
+          taken out, and a picture that is anything else is left out.
           Only regular files with plain names: no link, no other folder, no "..", no absolute
           path, no name that check_public flags, no file or total past the limits below. What is
           left out is named in summary.txt and the job log, by a name that passes the check or
@@ -24,26 +27,30 @@ Both commands do the same two things:
   clean   replace in summary.txt and every log what check_public flags by [redacted:<rule>]
           (check_public.redact_bytes), leave out a log still flagged after that, say both in
           summary.txt (how many per file and rule; never the text), write SHA256SUMS, and run
-          the check over everything. With <short.json>, the short form of the summary and the
+          the check over everything. `publish` first makes summary.txt start with "RESULT: FAIL"
+          and why, unless the Mac job's result is success (first_line_says). With <short.json>, the short form of the summary and the
           annotations that report.py left are redacted the same way into <shown.json>, a line
           still flagged after that replaced by "[not shown: still flagged: <rules>]".
 
 The exit code is 0 when <out dir> can go out, 1 when summary.txt is still flagged (nothing may
 go out: there is no run's summary without it), and 2 when this script itself stopped, which it
 says by the kind of error only: the message of an error, and a traceback, can quote what was
-being read. Pictures are not read; summary.txt is the one file that is always kept.
+being read. summary.txt is the one file that is always kept.
 Standard library only.
 """
 
 import gzip
+import hashlib
 import io
 import json
 import os
 import re
 import stat
+import struct
 import sys
 import uuid
 import zipfile
+import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_public  # noqa: E402  (beside this file, from the same commit)
@@ -51,6 +58,14 @@ import check_public  # noqa: E402  (beside this file, from the same commit)
 SUMMARY = "summary.txt"
 SUMS = "SHA256SUMS"
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+# The chunks a picture keeps. Every other ancillary chunk (its type starts with a small letter:
+# tEXt, zTXt, iTXt, eXIf, iCCP, Apple's iDOT, ...) is taken out, since it can carry text; any
+# other critical one refuses the picture. The simulator's screenshots carry IHDR, sRGB, eXIf,
+# pHYs, iDOT, IDAT and IEND (the 150 of the first run in this repository, December 2026).
+PNG_KEPT = {b"IHDR", b"PLTE", b"IDAT", b"IEND", b"sRGB", b"gAMA", b"cHRM", b"pHYs", b"sBIT"}
+PNG_CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+PNG_DEPTHS = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8), 4: (8, 16), 6: (8, 16)}
+PNG_MAX_SIDE = 8192
 # A file's own name: a letter or digit, then letters, digits, ".", "_" and "-".
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,119}\Z")
 MAX_FILES = 2000
@@ -77,6 +92,56 @@ def shown(path):
     if (len(parts) == 1 or (len(parts) == 2 and parts[0] in ("png", "logs"))) and NAME.match(parts[-1]):
         return path
     return "a file with a name that is not shown"
+
+
+def png_only(data):
+    """The picture with only the chunks in PNG_KEPT, or Refused with why, in words that quote
+    nothing of it. The image data must be one zlib stream that unpacks to exactly the rows the
+    header says, and nothing may follow IEND."""
+    if not data.startswith(PNG_MAGIC):
+        raise Refused("not a PNG")
+    chunks, at, header, image = [], len(PNG_MAGIC), None, []
+    while True:
+        if at + 12 > len(data):
+            raise Refused("not a whole PNG")
+        length, = struct.unpack(">I", data[at:at + 4])
+        kind_ = data[at + 4:at + 8]
+        end = at + 12 + length
+        if length > 0x7FFFFFFF or end > len(data) or not kind_.isalpha():
+            raise Refused("not a whole PNG")
+        body = data[at + 8:at + 8 + length]
+        if struct.unpack(">I", data[at + 8 + length:end])[0] != zlib.crc32(kind_ + body) & 0xFFFFFFFF:
+            raise Refused("a PNG chunk whose checksum is wrong")
+        if (kind_ == b"IHDR") != (not chunks):
+            raise Refused("a PNG whose header is not its first chunk, or is there twice")
+        if kind_ in PNG_KEPT:
+            chunks.append(data[at:end])
+        elif kind_[:1].isupper():
+            raise Refused("a PNG chunk that is not allowed")
+        if kind_ == b"IHDR":
+            header = body
+        elif kind_ == b"IDAT":
+            image.append(body)
+        at = end
+        if kind_ == b"IEND":
+            break
+    if at != len(data):
+        raise Refused("something after the end of the PNG")
+    if len(header) != 13:
+        raise Refused("not a whole PNG")
+    width, height, depth, colour, compression, filtering, interlace = struct.unpack(">IIBBBBB", header)
+    if not (0 < width <= PNG_MAX_SIDE and 0 < height <= PNG_MAX_SIDE) or depth not in PNG_DEPTHS.get(colour, ()) \
+            or (compression, filtering, interlace) != (0, 0, 0) or not image:
+        raise Refused("a PNG of a kind the pictures are not")
+    rows = height * (1 + (width * depth * PNG_CHANNELS[colour] + 7) // 8)
+    unpack = zlib.decompressobj()
+    try:
+        unpacked = unpack.decompress(b"".join(image), rows + 1)
+    except zlib.error:
+        raise Refused("a PNG whose image data cannot be read") from None
+    if len(unpacked) != rows or not unpack.eof or unpack.unused_data or unpack.unconsumed_tail:
+        raise Refused("a PNG whose image data is not what its header says")
+    return PNG_MAGIC + b"".join(chunks)
 
 
 def kind(path):
@@ -121,8 +186,9 @@ class Taker:
             data = read(limit + 1)
             if len(data) > limit or len(data) != size:
                 raise Refused("not the size it says")
-            if what == "png" and not data.startswith(PNG_MAGIC):
-                raise Refused("not a PNG")
+            if what == "png":
+                data = png_only(data)
+                size = len(data)
         except Refused as why:
             self.refuse(path, str(why))
             return
@@ -244,9 +310,18 @@ def as_checked(full, path):
     return path, data
 
 
+_FOUND = {}
+
+
 def findings(path, data):
-    text = check_public.decode_text(data)
-    return [] if text is None else check_public.scan_text(path, text)
+    """check_public's findings in a file as the check reads it. A large log is read more than
+    once by clean() (to leave it out or not, then the check of everything): the same bytes
+    under the same path are read once."""
+    key = (path, hashlib.sha256(data).digest())
+    if key not in _FOUND:
+        text = check_public.decode_text(data)
+        _FOUND[key] = [] if text is None else check_public.scan_text(path, text)
+    return _FOUND[key]
 
 
 def clean(root, left_out):
@@ -288,7 +363,7 @@ def clean(root, left_out):
         with open(os.path.join(root, SUMMARY), "a", encoding="utf-8") as file:
             if redacted:
                 file.write("\nREDACTED (what check_public.py flags, each replaced by [redacted:<rule>];"
-                           " the pictures are not read)\n")
+                           " the pictures are only taken apart, see png_only)\n")
                 for path, rule, count in redacted:
                     file.write("  %s: %d %s\n" % (path, count, rule))
             if left_out:
@@ -312,7 +387,6 @@ def clean(root, left_out):
 
 def write_sums(root):
     """SHA256SUMS of the pictures that are there, as `shasum -a 256 -c SHA256SUMS` reads it."""
-    import hashlib
     lines = []
     folder = os.path.join(root, "png")
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
@@ -326,6 +400,27 @@ def no_summary(root):
     with open(os.path.join(root, SUMMARY), "w", encoding="utf-8") as file:
         file.write("RESULT: FAIL\nwhy: no summary came with the results: the Mac job handed over none,"
                    " or it was left out (see LEFT OUT below)\n")
+
+
+def first_line_says(root, verify_result):
+    """Makes sure summary.txt starts with "RESULT: PASS" only when the Mac job succeeded: else
+    its first line becomes "RESULT: FAIL" and a line that says why, the rest kept below. A
+    summary that starts with neither result gets both lines in front of it."""
+    if not re.fullmatch(r"[a-z_]{1,20}", verify_result or ""):
+        verify_result = "not given"
+    path = os.path.join(root, SUMMARY)
+    with open(path, "rb") as file:
+        data = file.read()
+    first, newline, rest = data.partition(b"\n")
+    if first == b"RESULT: PASS" and verify_result != "success":
+        data = (b"RESULT: FAIL\nwhy: the Mac job did not succeed (its result: %s), whatever the rest of this"
+                b" summary says\n" % verify_result.encode()) + rest
+    elif first not in (b"RESULT: PASS", b"RESULT: FAIL"):
+        data = b"RESULT: FAIL\nwhy: the summary that came with the results does not start with a result\n\n" + data
+    else:
+        return
+    with open(path, "wb") as file:
+        file.write(data)
 
 
 def redact_short_form(source, target):
@@ -380,16 +475,19 @@ def main(argv):
         if argv[:1] == ["show"] and len(argv) == 2:
             show(argv[1])
             return 0
-        if argv[:1] in (["hand-over"], ["publish"]) and len(argv) in (3, 5):
+        if (argv[:1] == ["hand-over"] and len(argv) in (3, 5)) or (argv[:1] == ["publish"] and len(argv) in (3, 4)):
             take = take_folder if argv[0] == "hand-over" else take_zip
             left_out = take(argv[1], argv[2])
             if not os.path.isfile(os.path.join(argv[2], SUMMARY)):
                 no_summary(argv[2])
+            if argv[0] == "publish":
+                first_line_says(argv[2], argv[3] if len(argv) == 4 else None)
             found = clean(argv[2], left_out)
             if len(argv) == 5 and os.path.isfile(argv[3]):
                 redact_short_form(argv[3], argv[4])
             return 1 if found else 0
-        print("usage: ios_verify_results.py hand-over|publish <from> <to> [<short.json> <shown.json>] | show <shown.json>")
+        print("usage: ios_verify_results.py hand-over <from> <to> [<short.json> <shown.json>]"
+              " | publish <from> <to> [<result of the Mac job>] | show <shown.json>")
         return 2
     except Exception as problem:
         # Its kind only: a message or a traceback can quote what was being read.

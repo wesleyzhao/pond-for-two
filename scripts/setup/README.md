@@ -2,8 +2,8 @@
 
 What gets Pond from this repository into TestFlight, and keeps sending builds, with as few
 clicks by a person as Apple allows. Everything here runs on the Mac of the Apple Developer
-account holder and costs nothing. When that Mac is shut, the same upload script runs on one of
-GitHub's Macs instead, for money and only when someone starts it: see "Sending a build to
+account holder. When that Mac is shut, the same upload script runs on one of GitHub's Macs
+instead, only when someone starts it (free, as the repository is public): see "Sending a build to
 TestFlight from GitHub's Macs" in the [README at the top](../../README.md). The other workflow
 there, `ios-verify.yml`, only compiles a commit for a simulator when a person starts it, and
 reads no Apple key.
@@ -15,7 +15,7 @@ Which app the repository holds is said by `testflight.json` at its top.
 | `scripts/setup/ios_setup.py` | One-time setup: opens a page with the steps only a signed-in person can do, does the rest through Apple's API, then builds and uploads the first build |
 | `scripts/testflight_local.sh` | Builds, signs and uploads. Every build that reaches Apple goes through it: the helper runs it, and so does the workflow on GitHub's Macs |
 | `scripts/testflight_status.py` | Asks Apple where the builds stand (`--wait` until the newest is processed). Runs on Linux too: it needs `python3`, `openssl` and `curl` |
-| `scripts/testflight_report.py` | Only the workflow uses it: checks the repository secrets before a Mac is paid for, and says what a run did as annotations, which can be read without the run's logs |
+| `scripts/testflight_report.py` | Only the workflow uses it: checks the repository secrets before a Mac is started, and says what a run did as annotations, which can be read without the run's logs |
 | `scripts/ui_tests_local.sh` | Runs the app's UI tests on a simulator and saves their screenshots, using `scripts/export_screenshots.py`. The one tool here that needs a simulator runtime; nothing installs one for you |
 | `scripts/setup/app.sh` | Shared by the shell scripts: reads `testflight.json`, runs XcodeGen, finds the project |
 | `scripts/setup/notes.py` | Shared by the upload and status scripts: reads the key id, the Issuer ID and the team id from the helper's notes |
@@ -108,7 +108,7 @@ started the helper to read.
 {
   "name": "Pond",
   "bundleId": "com.wesleyzhao.pond",
-  "repo": "wesleyzhao/pond",
+  "repo": "wesleyzhao/pond-for-two",
   "sku": "pond",
   "nameIfTaken": "Pond for Two",
   "iosDir": "ios",

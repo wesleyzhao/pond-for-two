@@ -40,27 +40,29 @@ ios/Packages/PondKit/          everything that is not a view, as one Swift packa
                                Pure Swift; builds and is tested on Linux
 ios/PondUITests/               UI tests against a made-up couple
 ios/PondSnapshotTests/         draws each screen from the made-up couple into a PNG, for reading
-ios/ci_scripts/                what Xcode Cloud runs after its clone: ci_post_clone.sh makes the
-                               project (see "Running the app")
+ios/ci_scripts/                what Xcode Cloud would run after its clone: ci_post_clone.sh makes
+                               the project (optional, see "Running the app")
 backend/                       Vercel Functions and Postgres (backend/README.md)
 design/icon/                   the source of the app icon
 scripts/check.sh               every free check in one command
 scripts/check_boundaries.py    which Swift module may import which
 scripts/check_public.py        no tracked file holds private-looking data
 scripts/public_scrub_decisions.py  the copy of decisions.tsv for a public export
-scripts/export_public.py       one commit as a new one-commit repository, checked, for going
-                               public (docs/PUBLIC.md is the runbook)
+scripts/export_public.py       one commit as a new one-commit repository, checked: how this
+                               public repository was made (docs/PUBLIC.md is the record)
 scripts/pre_push.py            the pre-push hook of the public repository (--install,
                                --verify-installed): no push publishes a private-looking value
 scripts/check_workflows.py     what a GitHub Actions workflow here may and may not do
+scripts/ios_verify_results.py  what ios-verify.yml does to a run's results before they leave a
+                               machine (pictures taken apart, logs redacted, all checked)
 scripts/snapshots_local.sh     renders every registered screen to a PNG on the owner's Mac
 scripts/testflight_local.sh    builds and uploads to TestFlight: on the owner's Mac, or on one
                                of GitHub's when testflight.yml runs it
 scripts/testflight_report.py   what testflight.yml says about a run, as annotations
 scripts/setup/                 the one-time TestFlight setup helper (scripts/setup/README.md)
 testflight.json                which app this repository holds
-.github/workflows/ios-verify.yml   one commit built on a GitHub Mac, by hand only, for money
-.github/workflows/testflight.yml   an upload from a GitHub Mac, by hand only, for money
+.github/workflows/ios-verify.yml   one commit built on a GitHub Mac, by hand only
+.github/workflows/testflight.yml   an upload from a GitHub Mac, by hand only
 ```
 
 Only `InstaDuckCore` and `PondCore` hold code so far; the other targets are placeholders until
@@ -88,8 +90,8 @@ It prints one line per check with PASS or FAIL and the time it took, keeps the f
 Python 3, Node 22 and Swift 6 (on Linux it also looks for Swift in `/opt/swift/usr/bin`).
 
 What it cannot check is anything that needs Xcode: that the app compiles, and what the screens
-look like. That happens on the owner's Mac, for free; `docs/PLAN.md` says which pull requests
-need it. When the Mac cannot be used, the next sections are the other way, and it costs money.
+look like. That happens on the owner's Mac, or on one of GitHub's Macs started by hand (the next
+sections); `docs/PLAN.md` says which pull requests need it.
 
 ## Two workflows, started by hand
 
@@ -100,18 +102,21 @@ and draw its screens (`scripts/snapshots_local.sh`) and to send a build to Apple
 (`scripts/testflight_local.sh`, see [`scripts/setup/README.md`](scripts/setup/README.md)).
 
 For the days that Mac is shut there are two workflow files. Each runs only when a person
-starts it, and does its Mac work on one of GitHub's Macs, for money:
+starts it, and does its Mac work on one of GitHub's Macs. The repository is public, so GitHub's
+standard runners, the Macs included, cost nothing; the rules stay all the same (hand-started,
+a time limit on every job, a run started again cancels the one still going), because a Mac
+minute is still the scarcest thing this repository uses:
 
 | File | What it is for | Stored keys |
 |---|---|---|
 | [`.github/workflows/ios-verify.yml`](.github/workflows/ios-verify.yml) | compiles one commit and, when asked, draws its screens on an iPhone simulator (next section) | none |
 | [`.github/workflows/testflight.yml`](.github/workflows/testflight.yml) | sends a build to TestFlight with the same upload script the Mac runs ("Sending a build to TestFlight from GitHub's Macs" below) | the four App Store Connect secrets |
 
-## Checking a commit on GitHub's Macs (costs money)
+## Checking a commit on GitHub's Macs
 
 `ios-verify.yml` builds one commit in a job on a GitHub Mac (the `macos-26` image, Xcode 26.6,
-an iPhone simulator), then publishes the results from a second, short job on Linux. That can be any commit of this repository, also one on a branch that
-does not have the workflow file. What the job does is chosen with `what`:
+an iPhone simulator), then publishes the results from a second, short job on Linux. That can be
+any commit of this repository, also one on a branch that does not have the workflow file. What the job does is chosen with `what`:
 
 | `what` | The job |
 |---|---|
@@ -120,17 +125,18 @@ does not have the workflow file. What the job does is chosen with `what`:
 
 It reads no stored key and cannot sign for or upload to Apple; that is `testflight.yml`'s job.
 
-**The price.** The repository is private, so a macOS runner costs $0.062 a minute, about ten
-times a Linux one, and every minute that was started counts. The Mac job is stopped after 45
-minutes at the latest, which is $2.79; the Linux job that publishes has 5 (the snapshot step alone may take 22, room for a suite
-twice the size of December 2026's). Run `scripts/check.sh` on the commit first: what fails
-there fails on the Mac too, for money.
+**How long.** Free, as the repository is public, but not quick: the first run here took 23
+minutes on the Mac (370 s to build, 807 s to draw 150 pictures) and 11 seconds to publish. The
+Mac job is stopped after 45 minutes at the latest (the snapshot step alone may take 22, room
+for a suite twice the size of December 2026's on a fast runner), the Linux job that publishes
+after 6. Run `scripts/check.sh` on the commit first: what fails there fails on the Mac too,
+only later.
 
 **Starting it.** On GitHub: Actions > ios-verify > Run workflow, with the full 40-character
 sha of the commit. Or with the REST API:
 
 ```sh
-gh api -X POST repos/wesleyzhao/pond/actions/workflows/ios-verify.yml/dispatches \
+gh api -X POST repos/wesleyzhao/pond-for-two/actions/workflows/ios-verify.yml/dispatches \
   -f ref=main -f 'inputs[commit]=<the full 40-character sha>' -f 'inputs[what]=snapshots'
 ```
 
@@ -152,18 +158,24 @@ as the workflow's own commit has them (`GITHUB_WORKFLOW_SHA`, never the built co
 use them on the results before they leave their machine:
 
 - The Mac job's step "Redact the results" runs whatever happened before it. It copies only what
-  the results may hold into a new folder, and, with the logs unpacked first, replaces every span
-  the check would flag in every file but the pictures by `[redacted:<rule>]`, noting in
+  the results may hold into a new folder. Each picture is taken apart: only a whole PNG with
+  nothing after its end, image data that is what its header says, and the chunks a picture
+  needs (IHDR, PLTE, IDAT, IEND, sRGB, gAMA, cHRM, pHYs, sBIT) are kept; text chunks, Exif and
+  the like are taken out, and a picture that is anything else is left out and named by why.
+  With the logs unpacked first, it replaces every span the check would flag in every other
+  file by `[redacted:<rule>]`, noting in
   `summary.txt` how many per file and rule; a log still flagged after that, or a file whose name
   is flagged, is left out and named (by the rule only, when it is the name). Then it runs the
   check over all of it. Only a clean folder is uploaded, as the artifact `ios-verify-results`,
   kept one day. No step prints a line of a log to the job log before that: the summary's short
   form and the annotations are printed by this step, redacted.
 - The job that publishes downloads the artifact as the one zip it is and reads it member by
-  member: only `summary.txt`, `png/<name>.png` that are PNGs and `logs/<name>.gz`, never a link,
-  a `..` or absolute path, a flagged name, or past a size or a count. It redacts and checks
-  everything again, writes `SHA256SUMS` itself from the pictures that are there, and calls the
-  run a PASS only when the summary says so and the Mac job succeeded. A summary that is still
+  member: only `summary.txt`, `png/<name>.png` and `logs/<name>.gz`, never a link, a `..` or
+  absolute path, a flagged name, or past a size or a count; a second file of the same name is
+  left out and named. It takes the pictures apart and redacts and checks everything again,
+  writes `SHA256SUMS` itself from the pictures that are there, and calls the run a PASS only
+  when the summary says so and the Mac job succeeded; otherwise `summary.txt` is made to start
+  with `RESULT: FAIL` and a line that says why, the rest kept below. A summary that is still
   not clean, or a check that cannot be fetched or run, pushes nothing and fails the job; the
   job log says which file and rule, never the text. With no artifact at all, it pushes a
   summary that says so.
@@ -192,12 +204,13 @@ the push is refused when a ruleset or a branch protection rule covers `ci-result
 
 Every step has a time limit of its own, and the limits of the Mac job's steps add up to 44
 minutes, so a build or a test run that hangs is stopped with the minutes still there to redact
-and hand over what there is. A suite cut off by its limit is said so in `summary.txt`: how many tests had
-passed and which one was running.
+and hand over what there is. The step that redacts has 3 minutes: two logs of 95 MB each (the
+largest the summary script packs is 100 MB) took about a minute on a Linux machine. A suite
+cut off by its limit is said so in `summary.txt`: how many tests had passed and which one was
+running.
 
-**Removing old results.** A results branch is only there to be read. Delete it when it has
-been, and all of them before the repository is made public: the logs show the build's output
-and the runner's paths.
+**Removing old results.** A results branch is only there to be read, and it is public like
+every branch here. Delete it when it has been read.
 
 ```sh
 git push origin --delete ci-results/<first 12 of the sha>-<run number>
@@ -218,10 +231,9 @@ runs, on one of GitHub's Macs. It takes one input, `what`:
 | `upload` (the default) | `preflight` on Linux, then `upload` on a Mac | Linux first: are the four secrets there and shaped like what they are, does `testflight.json` name an app, does Apple take the key and know the app. Only then the Mac: build, sign, send. It does not wait for Apple to process the build |
 | `status` | `status` on Linux | One look at the newest builds in App Store Connect (`scripts/testflight_status.py`), no waiting |
 
-**What it costs.** A minute on a GitHub Mac is $0.062, about ten times a Linux minute, and every
-job is rounded up to a whole minute. The same upload of InstaDuck took 3 minutes 19 seconds, which
-is $0.25; what Pond's takes is known after its first run. The Mac job is stopped after 30 minutes
-at the latest ($1.86) and its build step after 24. The Linux job takes seconds. A newer run takes
+**How long.** Free, as the repository is public. The same upload of InstaDuck took 3 minutes
+19 seconds; what Pond's takes is known after its first run. The Mac job is stopped after 30
+minutes at the latest and its build step after 24. The Linux job takes seconds. A newer run takes
 the place of an older one of the same kind, and a `status` run never stops an upload.
 
 **Which Mac.** `macos-26`, the standard Apple silicon runner, by its name and not as
@@ -303,14 +315,14 @@ and Nuke (12.9.0) in `ios/project.yml`, which `scripts/test_ios_packages.py` hol
 XcodeGen comes from Homebrew, as on any Mac without it.
 
 **Somewhere else.** The workflow names no repository and needs only `ios/`, `scripts/`,
-`testflight.json` and its own file, so those four can be copied into another private repository
-that has the secrets and be started there. A file `SOURCE_COMMIT` at the top of such a copy says
+`testflight.json` and its own file, so those four can be copied into another repository that has
+the secrets and be started there. A file `SOURCE_COMMIT` at the top of such a copy says
 which commit of this repository it is, and the build carries that instead of the other
 repository's commit.
 
-**The Mac route stays, and stays free.** `scripts/testflight_local.sh` on the owner's Mac does the
-same and costs nothing; see [`scripts/setup/README.md`](scripts/setup/README.md). Use GitHub's
-Macs when that Mac is shut.
+**The Mac route stays.** `scripts/testflight_local.sh` on the owner's Mac does the same; see
+[`scripts/setup/README.md`](scripts/setup/README.md). TestFlight uploads otherwise go through
+`testflight.yml`, started by hand. Xcode Cloud is not the route any more (below).
 
 ## The rules for every workflow
 
@@ -325,7 +337,7 @@ Macs when that Mac is shut.
 
 `scripts/check_workflows.py` holds what of this a script can check, for every file in
 `.github/workflows`; its top says exactly what. Its tests are part of `scripts/check.sh`, so a
-workflow that breaks a rule fails the free check before it can cost anything.
+workflow that breaks a rule fails the check before it can run.
 `scripts/test_ios_verify_workflow.py` runs the steps of `ios-verify.yml` themselves, against
 stand-ins for Xcode's tools, and `scripts/test_testflight_report.py` holds what `testflight.yml`
 reports.
@@ -336,8 +348,10 @@ reports.
 cd ios && xcodegen generate && open Pond.xcodeproj    # brew install xcodegen
 ```
 
-The Xcode project is not committed: XcodeGen makes it from `ios/project.yml`. On Xcode Cloud
-that is done by `ios/ci_scripts/ci_post_clone.sh`, which Xcode Cloud runs right after its clone.
+The Xcode project is not committed: XcodeGen makes it from `ios/project.yml`. Builds reach
+TestFlight through `testflight.yml` or the owner's Mac. Xcode Cloud is no longer the build route:
+it still points at the older private repository Pond came from, and is optional. Should it be
+pointed here, `ios/ci_scripts/ci_post_clone.sh` is what it runs right after its clone.
 It writes the build number (the UTC time, as `scripts/testflight_local.sh` numbers builds) and
 the commit into Xcode Cloud's copy of `project.yml`, runs `xcodegen generate`, then turns
 automatic package resolution back on and resolves the packages once, because Xcode Cloud builds

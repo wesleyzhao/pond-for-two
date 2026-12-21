@@ -1426,7 +1426,12 @@ class ArtifactTests(Rehearsal):
             return [(info, data.replace(b"RESULT: FAIL", b"RESULT: PASS", 1) if info.filename == "summary.txt" else data)
                     for info, data in members]
         self.rehearse(build="fail", tamper=self.rewrite(change))
-        self.assertTrue(self.summary().startswith("RESULT: PASS\n"))
+        # The summary on the branch says FAIL too, and why, with the rest of it below.
+        summary = self.summary()
+        self.assertTrue(summary.startswith(
+            "RESULT: FAIL\nwhy: the Mac job did not succeed (its result: failure), whatever the rest of this summary says\n"
+            "why: The build of the scheme PondSnapshots failed"), summary)
+        self.assertNotIn("RESULT: PASS", summary)
         self.assertEqual(self.codes()[-1], 1)
         self.assertEqual(self.git("log", "-1", "--format=%s", "ci-results/0123456789ab-5").decode().strip(),
                          "ci-results: 0123456789ab snapshots, run 5: FAIL")
@@ -1445,7 +1450,7 @@ class FileTests(Rehearsal):
     def test_one_job_on_a_mac_for_three_quarters_of_an_hour_at_most_and_one_on_linux(self):
         self.assertEqual(list(self.workflow["jobs"]), ["verify", "publish"])
         self.assertEqual(self.publisher["runs-on"], "ubuntu-latest")
-        self.assertLessEqual(self.publisher["timeout-minutes"], 5)
+        self.assertLessEqual(self.publisher["timeout-minutes"], 6)
         self.assertNotIn("strategy", self.publisher)
         self.assertEqual(self.job["runs-on"], "macos-26")
         self.assertEqual(self.job["timeout-minutes"], 45)

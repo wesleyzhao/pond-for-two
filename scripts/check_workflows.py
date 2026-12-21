@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Checks that no GitHub Actions workflow in this repository can spend money by itself.
+"""Checks that no GitHub Actions workflow in this repository can run, or run long, by itself.
 
     python3 scripts/check_workflows.py              # this repository
     python3 scripts/check_workflows.py --root DIR   # another tree
 
-A macOS runner in a private repository costs $0.062 a minute, about ten times a Linux one. So
-every file in .github/workflows (*.yml and *.yaml, the files GitHub reads) has to keep these
+The repository is public, so GitHub's standard runners cost nothing; but a Mac minute is still
+the scarcest thing it uses (a few at a time per account), and in a public repository a workflow
+that ran on a pull request would run a stranger's code. So every file in .github/workflows (*.yml and *.yaml, the files GitHub reads) has to keep these
 rules, and scripts/test_check_workflows.py, which scripts/check.sh runs, fails when one does not:
 
   1. The only trigger is workflow_dispatch: a run starts when a person starts it. No push,
@@ -19,7 +20,7 @@ rules, and scripts/test_check_workflows.py, which scripts/check.sh runs, fails w
      One job may go past 30 on macOS, by the number written for it in LONGER_MACOS_LIMITS
      below: the job verify of .github/workflows/ios-verify.yml (that exact path), 45, because
      drawing every screen takes longer than the rest.
-  5. A macOS job has no strategy: a matrix would multiply the price.
+  5. A macOS job has no strategy: a matrix would multiply the Mac minutes.
   6. No stored key is read, unless the file is named in MAY_READ_STORED_KEYS below. That list
      holds one file, testflight.yml, which signs the app and sends it to TestFlight with the
      team's App Store Connect key; every other file is refused. What is looked for is the word
@@ -419,7 +420,7 @@ def check(root):
 
 
 def main(arguments=None):
-    parser = argparse.ArgumentParser(description="Checks that no workflow can spend money by itself.")
+    parser = argparse.ArgumentParser(description="Checks that no workflow can run, or run long, by itself.")
     parser.add_argument("--root", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     options = parser.parse_args(arguments)
     count, found = check(options.root)

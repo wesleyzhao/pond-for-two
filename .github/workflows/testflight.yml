@@ -2,12 +2,15 @@ name: testflight
 # Sends a build of the app named in testflight.json to TestFlight from one of GitHub's Macs, with
 # the script a Mac of your own runs (scripts/testflight_local.sh), or asks Apple where the builds
 # stand. It starts only when a person or a session starts it: never on a push, a pull request, a
-# tag or a schedule.
+# tag or a schedule. The repository is public, so GitHub's standard runners cost nothing; the
+# rules stay (started by hand, time limits, a concurrency that cancels), as a Mac minute is still
+# the scarcest thing it uses. This, or scripts/testflight_local.sh on a Mac of your own, is how a
+# build reaches TestFlight: Xcode Cloud is not the route any more.
 #
 #   what=upload   "preflight" on Linux: are the four secrets there and shaped right, does
 #                 testflight.json name an app, does Apple take the key and know the app. Only
-#                 then "upload" on a Mac, which costs about ten times a Linux minute: build,
-#                 sign, send. It does not wait for Apple to process the build.
+#                 then "upload" on a Mac, the scarcer runner: build, sign, send. It does not
+#                 wait for Apple to process the build.
 #   what=status   one job on Linux, the same one, under the name "status": one look at the
 #                 newest builds, no waiting.
 #
@@ -35,7 +38,7 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "upload: build on a GitHub Mac and send to TestFlight (paid Mac minutes). status: ask Apple where the builds stand (Linux, seconds)."
+        description: "upload: build on a GitHub Mac and send to TestFlight (minutes). status: ask Apple where the builds stand (Linux, seconds)."
         type: choice
         default: upload
         options:
@@ -70,7 +73,7 @@ jobs:
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: python3 scripts/testflight_report.py preflight "$WHAT"
-      # Free, and it answers before a Mac is paid for: a key Apple does not take, or an app
+      # Free, and it answers before a Mac is started: a key Apple does not take, or an app
       # Apple does not know, would otherwise fail at the very end of the build.
       - name: Ask Apple where the builds stand
         env:

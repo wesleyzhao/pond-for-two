@@ -182,7 +182,7 @@ The Mac never holds a checkout of this repository. A bare mirror is fetched, and
 `scripts/` and `testflight.json` of a named commit are unpacked into a build folder.
 
 Nothing on GitHub runs by itself, on purpose: no workflow runs on a push, a pull request, a tag
-or a schedule, so nothing can start a paid runner by itself. Since 2026-12-20 there are two
+or a schedule, so nothing can start a runner by itself. Since 2026-12-20 there are two
 workflows, both started only by hand, for when the owner's Mac cannot be used:
 
 - `.github/workflows/testflight.yml` sends a build to TestFlight from a GitHub Mac. It is the one
@@ -190,6 +190,7 @@ workflows, both started only by hand, for when the owner's Mac cannot be used:
 - `.github/workflows/ios-verify.yml` compiles one commit on a GitHub Mac and, when asked, draws
   the snapshots on an iPhone simulator. It reads no stored key.
 
-A GitHub Mac costs $0.062 a minute. The README says how to start each, what it costs and where
+The repository is public, so a GitHub Mac costs nothing, but each stays hand-started. The README
+says how to start each, how long it takes and where
 its results land, and `scripts/check_workflows.py`, whose tests are in `scripts/check.sh`, keeps
 every workflow to that (only `testflight.yml` is let through to read a stored key).
